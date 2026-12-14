@@ -1,0 +1,26 @@
+# 可选扩展依赖（按需安装）
+# 使用方式：pip install -r requirements-optional.txt
+
+# 生产级 WSGI 服务器 & HTTP 客户端
+waitress>=3.0.0
+httpx>=0.27.0
+psutil>=6.0.0
+
+# LLM / AI 推理客户端
+openai>=1.50.0
+
+# 语音合成 / 字幕 / 中文文本处理
+edge-tts>=6.1.12
+pypinyin>=0.53.0
+json5>=0.9.25
+
+# 文档、网页与表格解析（政策抓取 / 图纸清单 / 知识库）
+beautifulsoup4>=4.12.3
+pypdf>=5.0.0
+python-docx>=1.1.2
+xlrd>=2.0.1
+
+# 视觉与科学计算（按需用于抽帧/图像/音频处理）
+numpy>=1.26.0
+opencv-python-headless>=4.10.0
+soundfile>=0.12.1
