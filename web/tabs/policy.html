@@ -1,0 +1,63 @@
+<div id="policy-workflow" class="tab-content">
+    <div style="margin-bottom:20px; padding:15px; background:rgba(251,191,36,0.1); border-radius:12px; border:1px solid rgba(251,191,36,0.2)">
+        <p style="color:rgba(251,191,36,1); font-weight:600; margin-bottom:4px">📜 模式：农业政策解读与资源创编</p>
+        <p style="color:var(--dim); font-size:13px">场景：输入政策 URL 或农业资源情况，AI 自动拆解全案或生成带货口播文案。</p>
+    </div>
+
+    <div class="step active" id="policy_s1">
+        <div class="step-header">
+            <div class="step-num">1</div>
+            <div class="step-title">输入政策 URL 或全文</div>
+        </div>
+        <div class="step-body">
+            <div style="font-size:12px; color:var(--dim); margin-bottom:4px;">1. 项目名称（用于桌面文件夹命名）：</div>
+            <input type="text" id="policyName" placeholder="例如：四川大豆补贴解析_2024" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--card2); color:var(--accent); outline:none; margin-bottom:12px; font-size:14px; font-weight:600;">
+            <div style="font-size:12px; color:var(--dim); margin-bottom:4px;">2. 请输入或粘贴完整的政策文件/新闻内容：</div>
+            <textarea id="policyInput" placeholder="在此粘贴政策全文，或者输入政策详情页 URL..." style="width:100%; height:120px; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--card2); color:var(--text); outline:none; margin-bottom:12px; font-size:14px; resize:vertical;"></textarea>
+            
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                <span style="font-size:12px; color:var(--dim)">3. 计划生成全案数量：</span>
+                <input type="number" id="policyPlanCount" value="12" min="1" max="30" style="width:80px; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:var(--card2); color:var(--accent); outline:none; font-size:14px;">
+                <button class="btn btn-primary" id="btnParsePolicy" onclick="parsePolicy()" style="background:linear-gradient(135deg,#fbbf24,#f59e0b); flex:1">✨ 自动解析并生成全案</button>
+            </div>
+            <div style="font-size:12px; color:var(--dim); margin-bottom:10px;">4. 💡 或者输入农业资源项目（根据资源生成口播文案）：</div>
+            <textarea id="resourceInput" placeholder="例如：我有500亩高标准农田，临近水源，适合规模化种植；或者描述大棚、农机设备等资源..." style="width:100%; height:80px; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--card2); color:var(--text); outline:none; margin-bottom:12px; font-size:14px; resize:vertical;"></textarea>
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                <span style="font-size:12px; color:var(--dim)">生成篇数：</span>
+                <input type="number" id="resourceCount" value="3" min="1" max="10" style="width:80px; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:var(--card2); color:var(--accent2); outline:none; font-size:14px;">
+                <button class="btn btn-primary" id="btnGenResourceScript" onclick="generateResourceScript()" style="flex:1; background:linear-gradient(135deg,var(--accent2),var(--accent))">🚀 生成资源口播文案</button>
+            </div>
+            
+            <div id="resourceScriptResult" class="result-box" style="display:none; margin-top:16px; border-color:var(--accent2)">
+              <div class="label" style="color:var(--accent2)">🎙️ 资源口播脚本预案</div>
+              <textarea id="resourceScriptText" rows="6" style="background:var(--bg); border-color:var(--accent2); color:var(--text); font-size:14px"></textarea>
+              <p style="font-size:11px; color:var(--dim); margin-top:5px">提示：您可以将此文案复制到“农技工作流”中进行生图 and 视频合成。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="step locked" id="policy_s2">
+        <div class="step-header">
+            <div class="step-num">2</div>
+            <div class="step-title" id="policyPlansTitle">视频策划全案</div>
+        </div>
+        <div class="step-body">
+            <div id="policyPlansTableContainer" style="display:none; margin-bottom:20px; border:1px solid var(--border); border-radius:12px; overflow:hidden">
+                <table style="width:100%; border-collapse:collapse; background:var(--card); font-size:13px; text-align:left">
+                    <thead style="background:rgba(251,191,36,0.1); color:rgba(251,191,36,1)">
+                        <tr>
+                            <th style="padding:12px; border-bottom:1px solid var(--border); width:50px">序号</th>
+                            <th style="padding:12px; border-bottom:1px solid var(--border); width:200px">标题</th>
+                            <th style="padding:12px; border-bottom:1px solid var(--border)">文案</th>
+                            <th style="padding:12px; border-bottom:1px solid var(--border); width:150px">标签</th>
+                        </tr>
+                    </thead>
+                    <tbody id="policyPlansBody"></tbody>
+                </table>
+            </div>
+            <div style="display:flex; gap:10px">
+                <button class="btn btn-secondary" onclick="exportPolicyExcel()" id="btnExportPolicy" style="width:100%" disabled>📊 导出到 Excel 全案表</button>
+            </div>
+        </div>
+    </div>
+</div>

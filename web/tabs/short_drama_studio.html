@@ -1,0 +1,813 @@
+<!-- ==========================================
+     🎬 产业短剧平台（Short Drama）顶层工作台模块
+     风格：与 8899 工作台暗黑控制台完全一致
+     ========================================== -->
+<div class="tab-content short-drama-container" style="padding: 20px 24px; color: var(--text);">
+<style>
+/* =========================================================
+   🎬 产业短剧平台（Short Drama）- 8899 统一农业绿清新质感规范
+   与工作台全局保持 100% 视觉协调：清爽自然、对比清晰、层级分明
+   ========================================================= */
+.short-drama-container {
+  color: var(--text) !important;
+  background: transparent !important;
+}
+
+/* 统一面板卡片：与工作台一致的清新白底/淡卡片底 + 柔和边界与立体投影（排除头像框与黑底播放器容器） */
+.short-drama-container .sd-subpanel > div,
+.short-drama-container div[style*="background: #111827"],
+.short-drama-container div[style*="background: rgba(30, 41, 59"],
+.short-drama-container div[style*="background: #030712"],
+.short-drama-container div[style*="background: rgba(15, 23, 42"] {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow) !important;
+}
+
+@media (max-width: 960px) {
+  .short-drama-banner > div[style*="grid-template-columns: repeat(4"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 640px) {
+  .short-drama-banner > div[style*="grid-template-columns: repeat(4"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 输入框、多行文本域、下拉选择框：工作台标准清新质感 + 极高文字清晰度 */
+.short-drama-container textarea,
+.short-drama-container input[type="text"],
+.short-drama-container input[type="number"],
+.short-drama-container select {
+  background: var(--card2, #eef3ef) !important;
+  color: var(--text, #1c2a22) !important;
+  -webkit-text-fill-color: var(--text, #1c2a22) !important;
+  border: 1px solid var(--border, #d7e2d9) !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+}
+
+.short-drama-container textarea:focus,
+.short-drama-container input[type="text"]:focus,
+.short-drama-container input[type="number"]:focus,
+.short-drama-container select:focus {
+  border-color: var(--accent, #15803d) !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15) !important;
+  outline: none !important;
+}
+
+.short-drama-container textarea::placeholder,
+.short-drama-container input::placeholder {
+  color: var(--dim, #5c6b63) !important;
+}
+
+/* 正文段落与弱提示文字 */
+.short-drama-container p,
+.short-drama-container span,
+.short-drama-container label,
+.short-drama-container div,
+.short-drama-container li {
+  color: var(--text);
+}
+
+.short-drama-container .text-dim,
+.short-drama-container span[style*="color: #94a3b8"],
+.short-drama-container div[style*="color: #94a3b8"],
+.short-drama-container span[style*="color: #cbd5e1"],
+.short-drama-container div[style*="color: #cbd5e1"],
+.short-drama-container span[style*="color: #e2e8f0"],
+.short-drama-container div[style*="color: #e2e8f0"],
+.short-drama-container span[style*="color: #f8fafc"],
+.short-drama-container p[style*="color: #f8fafc"] {
+  color: var(--dim, #5c6b63) !important;
+}
+
+/* 标题与重点文字：墨绿深黑高对比 */
+.short-drama-container h1,
+.short-drama-container h2,
+.short-drama-container h3,
+.short-drama-container h4,
+.short-drama-container strong,
+.short-drama-container b {
+  color: var(--text, #1c2a22) !important;
+}
+
+/* 顶部常驻固定核心宪章横幅：与工作台风格完全一致的优雅清新微透渐变卡片 */
+.short-drama-banner {
+  background: linear-gradient(135deg, rgba(21, 128, 61, 0.08), rgba(15, 118, 110, 0.06)) !important;
+  border: 1px solid rgba(21, 128, 61, 0.25) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* 针对分镜代码块与提示词文本框：采用清爽浅墨蓝底，确保文字极易阅读 */
+.short-drama-container pre,
+.short-drama-container code {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* 弹窗样式与工作台统一 */
+#sd-ai-modal > div {
+  background: var(--card, #ffffff) !important;
+  border: 1px solid var(--border, #d7e2d9) !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2) !important;
+  color: var(--text, #1c2a22) !important;
+}
+#sd-ai-modal h3 {
+  color: var(--text, #1c2a22) !important;
+}
+</style>
+
+
+  <!-- 顶部常驻固定栏：短剧制作及生成的【核心宪章】 -->
+  <div class="short-drama-banner" style="padding: 18px 24px; margin-bottom: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); padding-bottom: 14px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 26px;">📜</span>
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #15803d; letter-spacing: 0.5px;">产业短剧平台 · 制作与生成核心宪章</h2>
+            <span style="background: rgba(21, 128, 61, 0.1); color: #15803d; border: 1px solid rgba(21, 128, 61, 0.3); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;">顶层不可违背铁律</span>
+            
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 1.5px solid #15803d; padding: 4px 10px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+              <span style="font-size: 12px; font-weight: 700; color: #15803d;">🎬 当前剧目:</span>
+              <select id="sd-project-select" onchange="window.switchDramaProject(this.value)" style="background: transparent; color: #15803d; border: none; font-weight: 800; font-size: 13px; outline: none; cursor: pointer; padding: 0;">
+                <option value="SD04_灵地" selected>SD04《灵地》</option>
+                <option value="SD01_破局">SD01《破局》</option>
+                <option value="SD02_秋收夺网">SD02《秋收夺网》</option>
+                <option value="SD03_茶山突围">SD03《茶山突围》</option>
+              </select>
+              <span style="color: #cbd5e1;">|</span>
+              <span style="font-size: 12px; font-weight: 700; color: #0284c7;">集数:</span>
+              <select id="sd-episode-select" onchange="window.switchDramaEpisode(this.value)" style="background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; font-weight: 800; font-size: 12px; outline: none; cursor: pointer; padding: 2px 6px; border-radius: 6px;">
+                <option value="EP01" selected>EP01《一地两价》</option>
+                <option value="EP02">EP02《缝隙》</option>
+                <option value="EP03">EP03《首评》</option>
+                <option value="EP04">EP04《两万定金》</option>
+                <option value="EP05">EP05《0佣金》</option>
+                <option value="EP06">EP06《烫手地块》</option>
+                <option value="EP07">EP07《三查》</option>
+                <option value="EP08">EP08《免费三天》</option>
+                <option value="EP09">EP09《坝坝会》</option>
+                <option value="EP10">EP10《糊涂合同》</option>
+                <option value="EP11">EP11《晒账本》</option>
+                <option value="EP12">EP12《站台》</option>
+                <option value="EP13">EP13《一枚公章》</option>
+                <option value="EP14">EP14《想通了》</option>
+                <option value="EP15">EP15《敬不收钱》</option>
+                <option value="EP16">EP16《出川》</option>
+              </select>
+            </div>
+
+            <button onclick="window.promptCreateNewDrama()" style="background: #eef7ee; border: 1px dashed #15803d; color: #15803d; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <span>➕</span><span>新建剧目</span>
+            </button>
+          </div>
+          <p style="margin: 4px 0 0 0; font-size: 12px; color: var(--text);">
+            当前执行项目：<strong id="sd-current-project-badge" style="color: #075985;">SD04《灵地》EP01</strong> ｜ <span id="sd-current-project-desc">一地两价与农业信息透明破局 ｜ 9:16 竖屏正能量喜剧</span>
+          </p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button id="btn-trigger-ai-modal" onclick="window.openDramaAIModal()" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; font-weight: 700; font-size: 13px; border: none; padding: 7px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(139,92,246,0.4);">
+          <span>✨</span> CLIProxyAPI 智创
+        </button>
+        <button onclick="window.refreshDramaStatus()" style="background: #334155; color: #f8fafc; font-size: 12px; border: 1px solid #334155; padding: 7px 12px; border-radius: 8px; cursor: pointer;">
+          🔄 刷新资产
+        </button>
+      </div>
+    </div>
+
+    <!-- 核心宪章四大支柱 -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px;">
+      <!-- 宪章 1: 外部素材驱动 -->
+      <div style="background: rgba(16, 185, 129, 0.15); border: 1.5px solid #10b981; border: 1px solid rgba(16, 185, 129, 0.3); border-left: 4px solid #10b981; padding: 10px 12px; border-radius: 6px;">
+        <div style="font-weight: 700; color: #047857; font-size: 12px; display: flex; align-items: center; gap: 5px;">
+          <span>🌐</span> 宪章一：外部素材驱动 (Google Flow)
+        </div>
+        <div style="font-size: 11px; color: var(--text); margin-top: 4px; line-height: 1.5;">
+          AI生图（Nano Banana）与生视频（Veo）全由外部工具完成；本地专职负责分镜物料下发、素材质检入库与 FFmpeg 影视合流，零计费 GPU 浪费。
+        </div>
+      </div>
+
+      <!-- 宪章 2: 反派人设底线 -->
+      <div style="background: rgba(56, 189, 248, 0.15); border: 1.5px solid #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); border-left: 4px solid #38bdf8; padding: 10px 12px; border-radius: 6px;">
+        <div style="font-weight: 700; color: #0e7490; font-size: 12px; display: flex; align-items: center; gap: 5px;">
+          <span>👔</span> 宪章二：反派人设底线（拒绝脸谱化）
+        </div>
+        <div style="font-size: 11px; color: var(--text); margin-top: 4px; line-height: 1.5;">
+          反派不是地痞恶霸！无论剧目如何更换，反派外表端正体面、衣着讲究甚至态度客气随和，依靠商业规则、合同陷阱与不可抗力钝刀子割肉，严禁恶魔笑或凶相横肉。
+        </div>
+      </div>
+
+      <!-- 宪章 3: 题材自适应与动态道具沙箱 -->
+      <div style="background: rgba(239, 68, 68, 0.15); border: 1.5px solid #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); border-left: 4px solid #ef4444; padding: 10px 12px; border-radius: 6px;">
+        <div style="font-weight: 700; color: #b91c1c; font-size: 12px; display: flex; align-items: center; gap: 5px;">
+          <span>🔓</span> 宪章三：题材自适应（角色道具不设限）
+        </div>
+        <div style="font-size: 11px; color: var(--text); margin-top: 4px; line-height: 1.5;">
+          <strong>剧本、角色与道具绝不固定死板绑定！</strong> 无论是流转合同纠纷、农机收割断链还是冷库压价，系统根据题材自适应生成全新角色与专属沙箱，换剧本必换道具！
+        </div>
+      </div>
+
+      <!-- 宪章 4: 视听语速与硬门禁 -->
+      <div style="background: rgba(245, 158, 11, 0.15); border: 1.5px solid #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); border-left: 4px solid #f59e0b; padding: 10px 12px; border-radius: 6px;">
+        <div style="font-weight: 700; color: #b45309; font-size: 12px; display: flex; align-items: center; gap: 5px;">
+          <span>⏱️</span> 宪章四：9:16黄金语速与完整对白硬门禁
+        </div>
+        <div style="font-size: 11px; color: var(--text); margin-top: 4px; line-height: 1.5;">
+          单镜台词严格匹配 3.2~3.5 字/秒，镜头时长随台词自适应，严禁剪断台词气口；成片强制 720×1280 24fps yuv420p，依法合规标注【AI生成内容 · 依规公示】，严禁未经人工审核自动发布。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 1: AI分镜与物料生成 (自适应分镜) -->
+  <div id="sd-panel-prompts" class="sd-subpanel" style="display: none;">
+    <div style="background: var(--card, #ffffff); border: 1px solid var(--border, #d7e2d9); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 20px;">🎬</span>
+        <div>
+          <div style="font-size: 15px; font-weight: 800; color: #15803d;" id="sd-shots-header-title">
+            EP01 分镜头物料工场 · 底层视觉控制指令与素材库
+          </div>
+          <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
+            <span id="sd-shots-binding-desc">已与当前剧本及角色道具沙箱完成深度上下文强绑定</span> ｜ <span id="sd-shots-badge" style="background: rgba(21, 128, 61, 0.1); color: #15803d; font-size: 11px; padding: 2px 8px; border-radius: 12px; border: 1px solid rgba(21, 128, 61, 0.2); font-weight: 700;">自适应动态分镜</span>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button onclick="window.manualAddDramaShot()" style="background: #ffffff; color: #15803d; font-weight: 700; font-size: 13px; border: 1.5px solid #15803d; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+          ➕ 手动新增分镜
+        </button>
+        <button onclick="window.openDramaAIModal('shots')" style="background: linear-gradient(135deg, #15803d, #166534); color: #fff; font-weight: 700; font-size: 13px; border: none; padding: 9px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 3px 10px rgba(21, 128, 61, 0.3);">
+          ✨ Gemini 4 智创分镜与提示词
+        </button>
+      </div>
+    </div>
+
+    <!-- 快速上传视频素材抽屉式卡片 -->
+    <div style="background: var(--card2); border: 1px solid var(--border, #d7e2d9); border: 2px dashed rgba(56, 189, 248, 0.4); border-radius: 10px; padding: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 28px;">📤</span>
+        <div>
+          <div style="font-size: 14px; font-weight: 700; color: var(--text);">上传 AI 生成的视频素材（按镜号自动归档入库）</div>
+          <div style="font-size: 12px; color: var(--text); margin-top: 2px;">支持按当前集数动态选择对应分镜（SHOT_01 ~ SHOT_N），上传后自动存入待质检库并联动合流</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <select id="sd-upload-shot-select" style="background: var(--card2, #f8fafc); color: var(--text); border: 1px solid var(--border, #d7e2d9); padding: 7px 10px; border-radius: 6px; font-size: 12px; outline: none;">
+          <option value="SHOT_01">🎬 SHOT_01 (按当前集数分镜动态同步)</option>
+        </select>
+        <input type="file" id="sd-footage-file-input" accept="video/mp4,video/quicktime,video/webm" style="display: none;" onchange="window.handleDramaFootageUpload(this)">
+        <button onclick="document.getElementById('sd-footage-file-input').click()" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-weight: 700; font-size: 13px; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(2,132,199,0.4);">
+          <span>📁</span> 选择视频并上传
+        </button>
+        <span id="sd-upload-msg" style="font-size: 12px; color: var(--text);"></span>
+      </div>
+    </div>
+
+    <!-- 镜头网格 -->
+    <div id="sd-shots-container" style="display: flex; flex-direction: column; gap: 18px;">
+      <!-- 动态加载当前项目的分镜 -->
+    </div>
+    
+    <div style="text-align: right; margin-top: 20px; margin-bottom: 24px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+      <button onclick="window.switchDramaSubTab('gates')" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-weight: 700; font-size: 14px; border: none; padding: 10px 22px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(37,99,235,0.3);">
+        🎬 前往第四步：导演闸门审核与出片 →
+      </button>
+      <button onclick="window.switchDramaSubTab('qa')" style="background: linear-gradient(135deg, #15803d, #166534); color: #fff; font-weight: 700; font-size: 13px; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(21,128,61,0.25);">
+        🛡️ 前往第五步：L4质检验收与发布 →
+      </button>
+    </div>
+  </div>
+
+  <!-- PANEL 2: 角色与资产沙箱 (反派重构实录) -->
+  <div id="sd-panel-actors" class="sd-subpanel" style="display: none;">
+    <!-- 动态道具与角色沙箱 -->
+    <div style="margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <label style="display: block; font-weight: 700; color: #15803d; font-size: 14px;">
+          【🎭 角色定妆三视图母盘与核心物理道具沙箱（作用域严格隔离）】
+        </label>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-generate-drama-assets" onclick="window.inferDramaAssets(this)" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-weight: 700; font-size: 12px; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+            ✨ 智能推演本剧角色与道具沙箱
+          </button>
+          <button onclick="window.openDramaAIModal('assets')" style="background: var(--card2, #eef3ef); color: var(--text); border: 1px solid var(--border, #d7e2d9); font-weight: 600; font-size: 12px; padding: 6px 12px; border-radius: 6px; cursor: pointer;">
+            ⚙️ 高级微调
+          </button>
+        </div>
+      </div>
+      <div style="font-size: 11px; color: var(--text); margin-bottom: 12px; line-height: 1.4;">
+        🔒 <strong>角色一致性与三视图铁律</strong>：当前剧目（<span id="sd-assets-project-name" style="font-weight: 600; color: #10b981;">未选定</span>）的核心角色定妆照与三视图母盘必须在此锁死，后续分镜视频生成将以此为唯一视觉参考底模，彻底杜绝跨镜头换脸漂移与道具穿帮。
+      </div>
+
+      <!-- 角色定妆照与三视图母盘展示看板 -->
+      <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h4 style="margin: 0; font-size: 13px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 6px;">
+            <span>👥</span><span>核心角色定妆照与三视图母盘库 (Character Turnaround Sheets)</span>
+          </h4>
+          <span id="sd-actors-count-badge" style="font-size: 11px; color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 2px 8px; border-radius: 4px; font-weight: 700;">
+            🔒 剧本动态角色档案（数量完全由剧本决定）
+          </span>
+        </div>
+        <div id="sd-actors-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;">
+          <!-- 动态注入角色卡片 -->
+          <div style="padding: 20px; text-align: center; color: #64748b; font-size: 12px; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">
+            ⏳ 正在加载角色定妆与三视图档案...
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景片场空镜库展示看板 (Miller 资产三件套之二：正打/反打/站位大全景 + 同场光影锁) -->
+      <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h4 style="margin: 0; font-size: 13px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 6px;">
+            <span>🏞️</span><span>场景片场空镜库 (Scenes Sandbox - 正打/反打/站位大全景 · 禁出现人物 · 同场光影四要素锁)</span>
+          </h4>
+          <span id="sd-scenes-count-badge" style="font-size: 11px; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 2px 8px; border-radius: 4px; font-weight: 700;">
+            🎥 正打喂正打 · 反打喂反打（每次只喂单张对应角度空镜）
+          </span>
+        </div>
+        <div id="sd-scenes-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;">
+          <div style="padding: 16px; text-align: center; color: #64748b; font-size: 12px; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">
+            ⏳ 正在加载场景片场空镜库...
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心物理道具展示看板 -->
+      <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h4 style="margin: 0; font-size: 13px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 6px;">
+            <span>📦</span><span>核心物理道具沙箱 (Props Sandbox - 真实厘米尺寸锁 · 剧本级强隔离)</span>
+          </h4>
+          <span id="sd-props-count-badge" style="font-size: 11px; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 4px; font-weight: 700;">
+            🛡️ 道具物理尺寸锁（写死厘米尺寸防忽大忽小）
+          </span>
+        </div>
+        <div id="sd-props-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;">
+          <!-- 动态注入道具卡片 -->
+          <div style="padding: 16px; text-align: center; color: #64748b; font-size: 12px; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">
+            ⏳ 正在加载核心道具沙箱...
+          </div>
+        </div>
+      </div>
+
+      <!-- 资产文本总览与推演源 -->
+      <details style="margin-top: 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
+        <summary style="font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; user-select: none;">
+          📝 查看/编辑完整角色与道具推演文本 (高级推演源)
+        </summary>
+        <div style="margin-top: 10px;">
+          <textarea id="sd-assets-text-input" placeholder="点击右上角 ✨ 智能推演本剧角色与道具沙箱，或手动输入正反派角色设定及 1~3 件核心物理道具..." style="width: 100%; height: 200px; background: var(--card2, #f8fafc); color: var(--text); border: 1px solid var(--border, #d7e2d9); padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; resize: vertical; box-sizing: border-box;"></textarea>
+        </div>
+      </details>
+    </div>
+    
+    <div style="text-align: right; margin-bottom: 24px; display: flex; justify-content: flex-end; gap: 10px;">
+      <button id="btn-save-drama-assets" onclick="window.saveDramaAssets()" style="background: linear-gradient(135deg, #15803d, #166534); color: #fff; font-weight: 700; font-size: 14px; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer;">
+        💾 保存角色与道具沙箱
+      </button>
+      <button onclick="window.switchDramaSubTab('prompts')" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-weight: 700; font-size: 14px; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(2,132,199,0.3);">
+        🎬 前往第三步：AI分镜与物料生成 →
+      </button>
+    </div>
+
+  </div>
+
+  <!-- PANEL 3: 剧本视听大纲 -->
+  <div id="sd-panel-script" class="sd-subpanel" style="display: block;">
+    <div style="background: var(--card); border: 1px solid var(--border, #d7e2d9); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 10px; padding: 18px; line-height: 1.7; font-size: 13px; color: var(--text);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <input type="text" id="sd-script-title-input" value="SD04《灵地》EP01《一地两价》" style="background: var(--card2, #eef3ef); color: var(--text); border: 1px solid var(--border, #d7e2d9); padding: 6px 12px; border-radius: 6px; font-size: 15px; font-weight: 700; width: 380px; outline: none;">
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button onclick="window.saveDramaScriptToLocal()" style="background: #10b981; color: #064e3b; font-weight: 700; font-size: 12px; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer;">
+            💾 保存剧本修改
+          </button>
+          <button onclick="window.switchDramaSubTab('actors')" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-weight: 700; font-size: 12px; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+            👥 前往【角色与道具沙箱】 →
+          </button>
+          <button onclick="window.openDramaAIModal('script')" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; font-weight: 700; font-size: 12px; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer;">
+            ✨ Gemini 4 智创重构剧本
+          </button>
+        </div>
+      </div>
+      
+      <!-- 故事梗概可编辑文本框 -->
+      <div style="margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <label style="display: block; font-weight: 700; color: #0284c7; font-size: 13px; margin: 0;">
+            【故事梗概与核心冲突设定】(支持在下方直接修改或粘贴新剧本):
+          </label>
+        </div>
+        <textarea id="sd-script-synopsis-input" placeholder="请输入或点击上方【✨ Gemini 4 智创重构剧本】生成本剧故事梗概与核心冲突设定..." style="width: 100%; min-height: 110px; background: var(--card2, #eef3ef); color: var(--text); border: 1px solid var(--border, #d7e2d9); border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.6; resize: vertical; box-sizing: border-box; outline: none;"></textarea>
+      </div>
+      
+      <!-- 戏剧节拍与情绪曲线可编辑框 -->
+      <div style="border-top: 1px solid rgba(148, 163, 184, 0.15); margin: 12px 0; padding-top: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+          <label style="display: block; font-weight: 700; color: #0284c7; font-size: 13px; margin: 0;">
+            【分秒戏剧节拍与情绪曲线】(五段式黄金节奏，支持在下方直接微调):
+          </label>
+          <div style="display: flex; gap: 8px;">
+            <button onclick="window.switchDramaSubTab('actors')" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-weight: 700; font-size: 12px; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+              👥 前往第二步：角色与道具沙箱 →
+            </button>
+            <button id="btn-generate-drama-beats" onclick="window.generateDramaBeatsFromSynopsis(this)" style="background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-weight: 700; font-size: 12px; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+              ✨ 根据上方梗概智能提炼节拍
+            </button>
+            <button onclick="window.openDramaAIModal('beats')" style="background: var(--card2, #eef3ef); color: var(--text); border: 1px solid var(--border, #d7e2d9); font-weight: 600; font-size: 12px; padding: 6px 12px; border-radius: 6px; cursor: pointer;">
+              ⚙️ Gemini 4 智创节拍
+            </button>
+          </div>
+        </div>
+        <textarea id="sd-script-beats-input" placeholder="请点击上方【✨ 根据上方梗概智能提炼节拍】或手动输入本剧专属分秒节拍与情绪走向..." style="width: 100%; min-height: 140px; background: var(--card2, #eef3ef); color: var(--text); border: 1px solid var(--border, #d7e2d9); border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.6; font-family: monospace; resize: vertical; box-sizing: border-box; outline: none;"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 4: 质检验收、L4工业合成与成片放映 -->
+  <div id="sd-panel-qa" class="sd-subpanel" style="display: none;">
+    <!-- 🎬 L4 级短剧自主运行控制台与视听放映室 -->
+    <div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85)); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.4);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); padding-bottom: 12px; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 24px;">⚡</span>
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: var(--text);">短剧 L4 全自动剪辑、质检与运营交接总控中心</h3>
+              <span style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid #38bdf8; font-size: 11px; padding: 1px 6px; border-radius: 4px; font-weight: 700;">L4 级自治运行</span>
+            </div>
+            <div id="sd-pipeline-status-text" style="font-size: 12px; color: var(--text); margin-top: 3px;">
+              <span style="color: #4ade80;">● 就绪</span> ｜ 活跃剧本: <strong id="sd-active-project-tag">SD04_灵地</strong> ｜ 8900 依赖已废弃，直接由 8899 独立闭环生产与矩阵推送
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <label style="font-size:12px;color:var(--text);display:flex;align-items:center;gap:4px;" title="按分镜实取时长与起点，自动切除首帧过锐与尾帧跳变（能剪就剪）"><input type="checkbox" id="sd-opt-trim" checked> 头尾精剪</label>
+          <label style="font-size:12px;color:var(--text);display:flex;align-items:center;gap:4px;" title="长对白声音不断，画面自动切入1.3s听者无声反应镜头 (J/L-Cut)"><input type="checkbox" id="sd-opt-jlcut" checked> J/L反应覆叠</label>
+          <label style="font-size:12px;color:var(--text);display:flex;align-items:center;gap:4px;" title="生成片段越往后越暗、越淡时，按片段开头把亮度和彩度拉回来（有上限，不动色相）"><input type="checkbox" id="sd-opt-grade" checked> 片段内校色</label>
+          <label style="font-size:12px;color:var(--text);display:flex;align-items:center;gap:4px;" title="每个切点前后各取 3 帧，查黑帧、闪帧和明暗跳变"><input type="checkbox" id="sd-opt-cutcheck" checked> 切点抽查</label>
+          <label style="font-size:12px;color:var(--text);display:flex;align-items:center;gap:4px;" title="720×1280 母带不变，另出一份 lanczos 放大的 1080×1920"><input type="checkbox" id="sd-opt-1080"> 另出 1080 版</label>
+          <button id="btn-run-render" onclick="window.runDramaRender()" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-weight: 700; font-size: 13px; border: none; padding: 8px 18px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(37,99,235,0.4); transition: all 0.2s;">
+            <span>⚡</span> L4 一键合成 (分层字幕+响度统一+BGM闪避)
+          </button>
+          <button id="btn-run-qa" onclick="window.runDramaQA()" style="background: linear-gradient(135deg, #059669, #047857); color: #fff; font-weight: 700; font-size: 13px; border: none; padding: 8px 18px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(5,150,105,0.4); transition: all 0.2s;">
+            <span>🛡️</span> 一键自动化探针质检
+          </button>
+          <button id="btn-handover-matrix" onclick="window.handoverToMatrix()" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-weight: 700; font-size: 13px; border: none; padding: 8px 18px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(245,158,11,0.4); transition: all 0.2s;">
+            <span>🚀</span> 一键推入 8899 矩阵待发布
+          </button>
+          <button onclick="window.refreshDramaStatus()" style="background: #334155; color: var(--text); font-size: 12px; border: 1px solid var(--border, #d7e2d9); padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+            🔄 刷新资产
+          </button>
+        </div>
+      </div>
+
+      <!-- 视听放映室与态势诊断双栏 -->
+      <div style="display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start;">
+        <!-- 左栏：9:16 影视成片内嵌播放器 -->
+        <div style="background: var(--card2, #f8fafc); padding: 14px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.2); display: flex; flex-direction: column; align-items: center;">
+          <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 12px; font-weight: 700; color: #38bdf8;">🎬 9:16 实测成片点播</span>
+            <span style="font-size: 10px; background: rgba(74, 222, 128, 0.2); color: #4ade80; padding: 1px 6px; border-radius: 4px;">720x1280 24fps</span>
+          </div>
+          <div style="position: relative; width: 100%;">
+            <video id="sd-video-player" controls playsinline preload="metadata" style="width: 100%; height: 380px; border-radius: 8px; background: #0b1324; box-shadow: 0 4px 16px rgba(0,0,0,0.45); object-fit: contain;">
+              <source id="sd-video-source" src="" type="video/mp4">
+            </video>
+            <div id="sd-video-empty-hint" style="display: none; position: absolute; inset: 0; border-radius: 8px; background: #0f172a; color: #94a3b8; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; pointer-events: none;">
+              <div style="font-size: 28px; margin-bottom: 8px;">🎞️</div>
+              <div style="font-size: 12.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 4px;">当前剧目暂无已挂载成片</div>
+              <div style="font-size: 11px; color: #94a3b8; line-height: 1.5;">上传分镜视频后点击右上角【⚡ L4 一键合成】生成母带</div>
+            </div>
+          </div>
+          <div style="width: 100%; margin-top: 10px;">
+            <label style="font-size: 11px; color: var(--text); display: block; margin-bottom: 4px;">切换成片 / 试片版本：</label>
+            <select id="sd-video-selector" onchange="window.switchDramaVideo(this.value)" style="width: 100%; background: var(--card2, #f8fafc); color: var(--text); border: 1px solid var(--border, #d7e2d9); padding: 6px 8px; border-radius: 6px; font-size: 11px; outline: none;">
+              <option value="">-- 点击【刷新资产】扫描当前项目成片 --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 右栏：自动化探针质检验收与工程态势面板 -->
+        <div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;">
+            <div style="background: var(--card); border: 1px solid var(--border, #d7e2d9); border: 1px solid rgba(148, 163, 184, 0.15); padding: 12px; border-radius: 8px;">
+              <div style="font-size: 11px; color: var(--text);">已合格镜头资产</div>
+              <div id="sd-stat-passed" style="font-size: 20px; font-weight: 800; color: #4ade80; margin-top: 2px;">0</div>
+              <div id="sd-stat-passed-desc" style="font-size: 10px; color: #cbd5e1; margin-top: 2px;">当前项目已合格镜头</div>
+            </div>
+            <div style="background: var(--card); border: 1px solid var(--border, #d7e2d9); border: 1px solid rgba(148, 163, 184, 0.15); padding: 12px; border-radius: 8px;">
+              <div style="font-size: 11px; color: var(--text);">待质检 / 自愈隔离镜头</div>
+              <div id="sd-stat-pending" style="font-size: 20px; font-weight: 800; color: #facc15; margin-top: 2px;">0</div>
+              <div id="sd-stat-pending-desc" style="font-size: 10px; color: #cbd5e1; margin-top: 2px;">待质检 / 自愈隔离件</div>
+            </div>
+            <div style="background: var(--card); border: 1px solid var(--border, #d7e2d9); border: 1px solid rgba(148, 163, 184, 0.15); padding: 12px; border-radius: 8px;">
+              <div style="font-size: 11px; color: var(--text);">执行状态与调度模式</div>
+              <div style="font-size: 20px; font-weight: 800; color: #38bdf8; margin-top: 2px;">L4 全自治</div>
+              <div style="font-size: 10px; color: #cbd5e1; margin-top: 2px;">Whisper+BGM+矩阵直通</div>
+            </div>
+          </div>
+
+          <!-- 自动化质检验收结果呈现卡片 -->
+          <div style="background: var(--card2); border: 1px solid var(--border, #d7e2d9); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 13px; font-weight: 700; color: #f1f5f9; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <span>🛡️ 自动化制片质检探针诊断 (Live QA Probe)</span>
+              <span style="font-size: 11px; color: var(--text);">ffprobe 工业级探针深度复核</span>
+            </div>
+            <div id="sd-qa-result-box">
+              <div style="padding: 24px 16px; text-align: center; color: var(--dim, #64748b); font-size: 13px; background: var(--card2, #f8fafc); border-radius: 8px; border: 1px dashed var(--border, #cbd5e1);">
+                <div style="font-size: 24px; margin-bottom: 8px;">🛡️</div>
+                <div style="font-weight: 700; color: #334155; margin-bottom: 4px;">当前尚未执行探针质检</div>
+                <div style="font-size: 11.5px; color: #64748b;">请点击右上角【<span>🛡️</span> 一键自动化探针质检】启动 ffprobe 真实流分析、合规审查与第34条AI标识门禁复核。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 质检实录与自愈记录 -->
+    <div style="background: var(--card); border: 1px solid var(--border, #d7e2d9); border: 1px solid rgba(148, 163, 184, 0.15); border-radius: 10px; padding: 18px;">
+      <div style="font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <span>🛡️ 制片端视听与技术质检验收门禁规范</span>
+        <span id="sd-qa-report-id" style="font-size: 11px; font-weight: 600; color: #0284c7; background: #e0f2fe; padding: 2px 8px; border-radius: 4px;">门禁标准已就绪 · 待探针实测</span>
+      </div>
+
+      <div id="sd-qa-history-summary" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div style="background: var(--card2); border: 1px solid var(--border, #d7e2d9); border: 1px solid rgba(74, 222, 128, 0.3); border-radius: 8px; padding: 12px;">
+          <div id="sd-qa-tech-gate-title" style="color: #15803d; font-weight: 700; font-size: 13px; margin-bottom: 6px;">📐 工业级技术验收硬门禁标准</div>
+          <div id="sd-qa-passed-summary-text" style="font-size: 12px; color: var(--text); line-height: 1.6;">
+            • <strong>分辨率与画幅</strong>：9:16 竖屏（720x1280 或 1080x1920）<br>
+            • <strong>工业基准帧率</strong>：24fps yuv420p H.264 影视编码<br>
+            • <strong>原生音频规格</strong>：AAC 立体声或双声道<br>
+            • <strong>合规安全门禁</strong>：第34条微短剧AI生成标识已纳入质检
+          </div>
+        </div>
+
+        <div style="background: var(--card2); border: 1px solid var(--border, #d7e2d9); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 12px;">
+          <div style="color: #38bdf8; font-weight: 700; font-size: 13px; margin-bottom: 6px;">🔍 人工复核与安全公示门禁</div>
+          <div id="sd-qa-compliance-summary-text" style="font-size: 12px; color: var(--text); line-height: 1.6;">
+            • <strong>法规依据</strong>：2026-09-01施行《微短剧发展管理办法》第34条<br>
+            • <strong>公示标识</strong>：片头与封面标注【AI生成内容 · 依规公示】<br>
+            • <strong>对白保护</strong>：对白镜保留完整时长，禁止剪断台词气口<br>
+            • <strong>资产锁定</strong>：主配角三视图母盘已挂载，杜绝换脸穿帮
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模块 4b：导演闸门（故事 → 首尾帧 → 提交前预审 → 成片终审 + Flow 点数预算） -->
+  <div id="sd-panel-gates" class="sd-subpanel" style="display: none;">
+    <div class="sdg-card">
+      <div class="sdg-head">
+        <div>
+          <h3 class="sdg-title">🎬 导演闸门</h3>
+          <div class="sdg-sub">每一关由独立审核员判「通过 / 不通过」。提交前预审没过的镜头不会提交 Flow，不消耗点数。</div>
+          <div class="sdg-sub" id="sdg-routes">模型路由加载中…</div>
+        </div>
+        <div class="sdg-row">
+          <span class="sdg-sub">项目 <strong id="sdg-project">—</strong></span>
+          <label class="sdg-sub">Flow 点数预算 <input id="sdg-budget" type="number" min="0" step="10" class="sdg-input" style="width:90px"></label>
+          <button class="sdg-btn" onclick="window.saveDramaGateBudget()">保存预算</button>
+          <span class="sdg-sub" id="sdg-budget-text"></span>
+          <button class="sdg-btn sdg-ghost" onclick="window.loadDramaGates()">刷新</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sdg-card">
+      <h4 class="sdg-h4">镜头闸门状态</h4>
+      <div id="sdg-status" class="sdg-sub">加载中…</div>
+    </div>
+
+    <div class="sdg-card">
+      <h4 class="sdg-h4">发起审核 / 提交生成</h4>
+      <div class="sdg-grid">
+        <label>闸门
+          <select id="sdg-stage" class="sdg-input" onchange="window.dramaGateStageChanged()">
+            <option value="story">① 故事审核（文字）</option>
+            <option value="board">①b 分镜审核（机位、构图、色表、七段式）</option>
+            <option value="frames">② 首尾帧审核（图片）</option>
+            <option value="contrast">②b 构图明暗检查（彩色 + 黑白 + 38/62 线）</option>
+            <option value="presubmit">③ 提交前预审（提示词 + 首尾帧）</option>
+            <option value="final">④ 成片终审（视频 + 声音）</option>
+          </select>
+        </label>
+        <label>镜头
+          <select id="sdg-shot" class="sdg-input" onchange="window.dramaGateShotChanged()"></select>
+        </label>
+        <label>画幅
+          <select id="sdg-aspect" class="sdg-input"><option>9:16</option><option>16:9</option></select>
+        </label>
+        <label>时长（秒）
+          <select id="sdg-duration" class="sdg-input"><option value="">默认</option><option>4</option><option>6</option><option selected>8</option><option>10</option></select>
+        </label>
+        <label class="sdg-frames">首帧
+          <select id="sdg-first" class="sdg-input"></select>
+        </label>
+        <label class="sdg-frames">尾帧
+          <select id="sdg-last" class="sdg-input"></select>
+        </label>
+        <label class="sdg-contrast" style="grid-column: span 2;">其他关键帧（可多选，最多 6 张，按住 ⌘ 点选）
+          <select id="sdg-extra" class="sdg-input" multiple size="4"></select>
+        </label>
+        <label class="sdg-video" style="grid-column: span 2;">成片 / 镜头视频
+          <select id="sdg-video" class="sdg-input"></select>
+        </label>
+      </div>
+      <!-- 首尾帧工具链 & 穿帮截帧补拍快捷栏 -->
+      <div class="sdg-row" style="margin-top:8px;padding:8px 10px;background:rgba(15,23,42,0.04);border:1px dashed var(--border,#cbd5e1);border-radius:8px;flex-wrap:wrap;gap:8px;">
+        <span class="sdg-sub" style="font-weight:700;">🛠 制片工具：</span>
+        <button class="sdg-btn" onclick="window.makeDramaGatePushinLastFrame()" title="推近镜头尾帧直接从首帧按80%画幅裁切并Lanczos放大生成，100%保证同机位不跑偏">📐 首帧裁切生成同机位推近尾帧</button>
+        <button class="sdg-btn" onclick="window.runDramaGateFrameDiff()" title="把首帧与尾帧做50/50半透明叠影+像素差异热力图对比，查背景静物和道具尺寸是否跑偏">🔬 首尾帧 50/50 叠影对比</button>
+        <span class="sdg-sub">｜</span>
+        <label class="sdg-sub">🩹 穿帮截帧补拍（秒数）
+          <input id="sdg-patch-sec" type="number" step="0.1" min="0" value="2.5" class="sdg-input" style="width:65px" title="填写穿帮发生前一刻的秒数，截取高清无穿帮帧作为新首帧，只重拍后半段">
+        </label>
+        <button class="sdg-btn" onclick="window.extractDramaGatePatchFrame()" title="在上方选中的『成片/镜头视频』指定秒数截取高清静帧存入待质检库，自动设为首帧">截取补拍首帧</button>
+      </div>
+
+      <label class="sdg-sub" style="display:block;margin-top:10px;">待审内容（支持 Eian 七段式【画风…约束】 或 Miller H3 六段式【素材段落/参考@图片@音频/站位/画面/声音/禁止】）</label>
+      <textarea id="sdg-content" class="sdg-input" rows="8" style="width:100%;font-family:inherit;"></textarea>
+      <div class="sdg-row" style="margin-top:10px;flex-wrap:wrap;gap:8px;">
+        <button class="sdg-btn sdg-ghost" onclick="window.loadDramaGateBoard()">载入本集分镜</button>
+        <button class="sdg-btn sdg-ghost" onclick="window.loadDramaGateShotPrompt('p7')" title="载入当前选中镜头的 Eian 七段式视频提示词">载入本镜七段式</button>
+        <button class="sdg-btn sdg-ghost" onclick="window.loadDramaGateShotPrompt('h3')" title="载入当前选中镜头的 Miller H3 六段式 (@图片/@音频) 提示词">载入本镜 H3 六段词 (@素材)</button>
+        <span class="sdg-sub" id="sdg-board-info"></span>
+        <button class="sdg-btn sdg-primary" id="sdg-run" onclick="window.runDramaGateReview()">运行四线程审核 (主审+监督+代理)</button>
+        <span class="sdg-sub">｜</span>
+        <label class="sdg-sub">出片平台
+          <select id="sdg-provider-mode" class="sdg-input">
+            <option value="flow">Google Flow (Veo 3.1)</option>
+            <option value="h3_runninghub">RunningHub / 海螺 H3 (多图@素材+声纹)</option>
+          </select>
+        </label>
+        <label class="sdg-sub">Flow模型
+          <select id="sdg-model" class="sdg-input">
+            <option value="Veo 3.1 - Fast">Veo 3.1 - Fast</option>
+            <option value="Veo 3.1 - Lite">Veo 3.1 - Lite</option>
+            <option value="Veo 3.1 - Quality">Veo 3.1 - Quality</option>
+            <option value="Omni 1.1 Flash">Omni 1.1 Flash</option>
+          </select>
+        </label>
+        <label class="sdg-sub">H3档位
+          <select id="sdg-h3-tier" class="sdg-input">
+            <option value="1920p_pro">主力精细档 (1920p超分 · ~185币/3毛 · 推荐)</option>
+            <option value="640p_eco">省钱走位档 (640p · ~100币/2毛)</option>
+            <option value="2pass_ultra">特写重头戏档 (二采 · ~795币/1.5元)</option>
+          </select>
+        </label>
+        <button class="sdg-btn sdg-warn" id="sdg-pack" onclick="window.makeDramaGatePack()">生成人工提交包（需预审通过）</button>
+      </div>
+      <div id="sdg-result" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="sdg-card" id="sdg-manual" style="display:none">
+      <h4 class="sdg-h4" id="sdg-m-title">🖐 人工提交出片包 (Flow / RunningHub H3)</h4>
+      <div class="sdg-sub">为防浏览器自动化风控并精准核对多图/@音频绑定，最后一下请在你平时用的 Chrome 里点生成。</div>
+      <div id="sdg-m-h3-bindings" style="margin:8px 0;"></div>
+      <ol class="sdg-sub" style="margin:8px 0 10px 18px;padding:0">
+        <li><a id="sdg-m-flow" href="#" target="_blank" rel="noopener">打开出片工作台</a>，新建任务，设置条调成：<strong id="sdg-m-settings"></strong></li>
+        <li>点「开始」帧位上传首帧：<code id="sdg-m-first"></code> <button class="sdg-btn" onclick="window.revealDramaGateFrame('first')">在访达中显示</button>
+          <span id="sdg-m-last-wrap">；「结束」帧位上传尾帧：<code id="sdg-m-last"></code> <button class="sdg-btn" onclick="window.revealDramaGateFrame('last')">在访达中显示</button></span></li>
+        <li>复制下面的提示词粘进输入框 <button class="sdg-btn" onclick="window.copyDramaGatePrompt()">复制提示词</button> <span id="sdg-m-copied" class="sdg-sub"></span></li>
+        <li>先用 5 秒预览看走位与表情，不对就换随机种子（Seed）重抽；确认无误后下载存进「下载」文件夹。</li>
+        <li>回到这里接收下载：
+          <label class="sdg-sub">实际消耗点数/币 <input id="sdg-m-credits" type="number" min="0" class="sdg-input" style="width:70px"></label>
+          <label class="sdg-sub"><input id="sdg-m-final" type="checkbox" checked> 入库后直接成片终审（官方 API，几分钱）</label>
+          <button class="sdg-btn sdg-primary" id="sdg-m-ingest" onclick="window.ingestDramaGateDownload()">接收下载</button></li>
+      </ol>
+      <textarea id="sdg-m-prompt" class="sdg-input" rows="7" readonly style="width:100%;font-family:inherit;"></textarea>
+      <div id="sdg-m-result" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="sdg-card">
+      <h4 class="sdg-h4">🧠 四线程导演监督员 & 剧组错题防呆经验库 (pitfalls_bank.jsonl)</h4>
+      <div id="sdg-pitfalls" class="sdg-sub">加载中…</div>
+    </div>
+
+    <div class="sdg-card">
+      <h4 class="sdg-h4">最近闸门记录</h4>
+      <div id="sdg-records" class="sdg-sub"></div>
+    </div>
+    <div style="text-align: right; margin-top: 12px; margin-bottom: 20px;">
+      <button onclick="window.switchDramaSubTab('qa')" style="background: linear-gradient(135deg, #15803d, #166534); color: #fff; font-weight: 700; font-size: 14px; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(21,128,61,0.3);">
+        🛡️ 前往第五步：质检验收与终审发布 →
+      </button>
+    </div>
+  </div>
+
+  <!-- 模块 5：完整运行历史 (对标老程造价管理与外贸 5 列全息执行台账) -->
+  <div id="sd-panel-history" class="sd-subpanel" style="display: none;">
+    <div id="sd-history-ledger-mount"></div>
+  </div>
+
+<!-- CLIProxyAPI 智创弹窗 Modal -->
+<div id="sd-ai-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 9999; justify-content: center; align-items: center;">
+  <div style="background: var(--card, #ffffff) !important; color: var(--text, #1c2a22); border: 1px solid #8b5cf6; border-radius: 12px; width: 680px; max-width: 90vw; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.8);">
+    <div style="padding: 16px 20px; background: var(--card2, #f8fafc) !important; color: var(--text, #1c2a22); border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span style="font-size: 20px;">✨</span>
+        <h3 style="margin: 0; font-size: 16px; color: var(--text, #1c2a22) !important; font-weight: 700;">短剧剧本与分镜智创工坊</h3>
+        <span style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(59, 130, 246, 0.15)); color: #7c3aed; border: 1px solid rgba(124, 58, 237, 0.35); font-size: 11px; padding: 2px 10px; border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
+          🧠 锁定 Gemini 4 Argon · 深度思考
+        </span>
+      </div>
+      <button onclick="window.closeDramaAIModal()" style="background: transparent !important; border: none; color: var(--text); font-size: 20px; cursor: pointer;">✕</button>
+    </div>
+    <div style="padding: 20px; background: var(--card, #ffffff) !important; color: var(--text, #1c2a22); overflow-y: auto; flex: 1;">
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 12px; color: var(--text); margin-bottom: 6px;">智创目标板块：</label>
+        <select id="sd-ai-target-select" style="width: 100%; background: var(--card2, #f8fafc) !important; color: var(--text, #1c2a22); color: var(--text); border: 1px solid var(--border, #d7e2d9); padding: 8px 12px; border-radius: 6px; font-size: 13px;">
+          <option value="script">实战剧本正文与场景对白 (自适应生成全新故事与剧情)</option>
+          <option value="beats">戏剧节拍表与情绪走向曲线 (商业短剧五段式)</option>
+          <option value="characters">自适应全新角色人设与小传 (根据题材定制正派/反派/苦主)</option>
+          <option value="props">自适应题材核心道具物理沙箱与排他词清单</option>
+          <option value="shots">全量分镜头物料控制指令包 (自适应动态镜数)</option>
+        </select>
+      </div>
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 12px; color: var(--text); margin-bottom: 6px;">输入题材、选题、故事大纲或 ASR 爆款语料（角色与道具完全自适应推演）：</label>
+        <textarea id="sd-ai-instruction-input" placeholder="支持输入任意题材，例如：&#10;1. 【土地承包】：返乡创业青年租荒山遇上暗藏生态红线合同陷阱，村集体与黑中介踢皮球；&#10;2. 【农机收割】：跨区麦收农机手被黑心油贩与本地恶霸半路拦截扣押收割机；&#10;3. 【农资打脸】：农技专家用便携试剂当场揭露假化肥烧苗骗局；&#10;系统将根据您的输入，动态全新生成角色姓名、性格特征与专属道具沙箱！" style="width: 100%; height: 95px; background: var(--card2, #f8fafc); color: var(--text); border: 1px solid var(--border, #d7e2d9); padding: 10px; border-radius: 6px; font-size: 12px; resize: vertical; box-sizing: border-box;"></textarea>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 11px; color: var(--muted, #64748b); display: flex; align-items: center; gap: 4px;">
+          🔒 专线直连 CLIProxyAPI ｜ 纯正 Gemini 4 深度构思不降级
+        </span>
+        <button id="sd-btn-ai-submit" onclick="window.submitDramaAIGenerate()" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; font-weight: 700; font-size: 13px; border: none; padding: 9px 22px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25);">
+          🚀 启动 Gemini 4 深度智创
+        </button>
+      </div>
+      <div id="sd-ai-result-container" style="display: none; background: var(--card2, #f8fafc); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 8px; padding: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
+          <span id="sd-ai-result-meta" style="font-size: 11px; color: #7c3aed; font-weight: 600;"></span>
+          <div id="sd-ai-action-row" style="display: flex; gap: 8px; align-items: center;">
+            <button onclick="window.copyDramaAIResult()" style="background: #10b981; color: #ffffff; font-size: 11px; font-weight: 700; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">📋 复制生成结果</button>
+          </div>
+        </div>
+        <pre id="sd-ai-result-text" style="margin: 0; white-space: pre-wrap; font-family: monospace; font-size: 12px; color: var(--text); max-height: 260px; overflow-y: auto; background: var(--card, #fff); padding: 10px; border-radius: 6px; border: 1px solid var(--border, #e2e8f0);"></pre>
+        <div id="sd-ai-result-footer" style="margin-top: 10px; display: none;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 控制脚本 -->
+<script>
+function switchSdTab(btn, panelId) {
+  const container = btn.closest('.short-drama-container');
+  container.querySelectorAll('.workflow-sub-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  container.querySelectorAll('.sd-subpanel').forEach(p => p.style.display = 'none');
+  const target = document.getElementById(panelId);
+  if (target) {
+    target.style.display = 'block';
+    if (panelId === 'sd-panel-history' && !window.SHORT_DRAMA_HISTORY_LEDGER) {
+      if (typeof window.createUniversalHistoryLedger === 'function') {
+        window.SHORT_DRAMA_HISTORY_LEDGER = window.createUniversalHistoryLedger({
+          mountId: 'sd-history-ledger-mount',
+          botId: 'short-drama',
+          botName: '产业短剧平台 (短剧制片官)',
+          themeColor: '#e11d48',
+          lightBg: '#fff1f2'
+        });
+      }
+    }
+  }
+}
+
+function copySdPrompt(btn, elemId) {
+  const text = document.getElementById(elemId).innerText.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const oldText = btn.innerText;
+    btn.innerText = '✅ 已复制!';
+    btn.style.background = '#059669';
+    btn.style.color = '#ffffff';
+    setTimeout(() => {
+      btn.innerText = oldText;
+      btn.style.background = '#10b981';
+      btn.style.color = '#064e3b';
+    }, 1500);
+  }).catch(err => {
+    alert('复制失败，请手动选取复制');
+  });
+}
+</script>

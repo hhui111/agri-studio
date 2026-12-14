@@ -1,0 +1,164 @@
+<!-- 👴 老照片工坊（Old Photo Studio）页签 -->
+<div class="old-photo-container" style="padding: 20px; max-width: 1400px; margin: 0 auto; color: #f1f5f9;">
+  
+  <!-- 顶部状态栏与标语 -->
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <div>
+      <h2 style="margin:0; font-size: 22px; font-weight: 700; color: #f8fafc; display:flex; align-items:center; gap: 10px;">
+        <span>🎞️ 老照片修复与纪念短视频工坊</span>
+        <span style="font-size: 12px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.3);">本地 AI 修复</span>
+      </h2>
+      <p style="margin: 6px 0 0 0; font-size: 13px; color: #94a3b8;">
+        全部本地运行，不调付费接口 · 去划痕 + 人脸修复（GPEN）+ 整图放大 2 倍 + 黑白照上色（DDColor）· Edge-TTS 旁白 + FFmpeg 推镜短视频
+      </p>
+    </div>
+    <div style="display:flex; gap: 10px;">
+      <a href="/static/old_photo/samples/xianyu_cover_real.jpg" download="闲鱼主图_老照片修复_1080.jpg" class="btn btn-primary" style="padding: 6px 14px; font-size: 13px; text-decoration: none; background: #e11d48; border-color: #e11d48;">
+        📥 下载闲鱼主图
+      </a>
+      <button class="btn btn-secondary" onclick="loadOldPhotoSamples()" style="padding: 6px 14px; font-size: 13px;">
+        🔄 加载示例资产
+      </button>
+    </div>
+  </div>
+
+  <!-- 主操作网格：左右分栏 -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+    
+    <!-- 左栏：原图上传与修复控制 -->
+    <div style="background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid rgba(255,255,255,0.08);">
+      <h3 style="margin-top:0; font-size: 16px; color: #e2e8f0; display:flex; align-items:center; gap: 8px;">
+        <span>📸 第一步：老照片修复</span>
+      </h3>
+      
+      <!-- 上传拖拽区域 -->
+      <div id="dropZone" style="border: 2px dashed rgba(255,255,255,0.2); border-radius: 8px; padding: 30px; text-align: center; cursor: pointer; transition: all 0.2s; background: rgba(15, 23, 42, 0.4);"
+           onclick="document.getElementById('photoFileInput').click()">
+        <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoSelect(event)">
+        <div style="font-size: 36px; margin-bottom: 8px;">📤</div>
+        <div style="font-size: 14px; color: #cbd5e1; font-weight: 500;">点击上传或拖拽老照片至此</div>
+        <div style="font-size: 12px; color: #64748b; margin-top: 4px;">支持 JPG, PNG, WEBP (建议平铺光线充足下拍照)</div>
+      </div>
+
+      <!-- 参数调整 -->
+      <div style="margin-top: 20px; display:flex; flex-wrap: wrap; gap: 10px 16px; align-items:center;">
+        <label style="font-size: 13px; color: #94a3b8;">修复方式：
+          <select id="restoreEngine" style="background: #0f172a; border: 1px solid rgba(255,255,255,0.15); color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 13px;" onchange="document.getElementById('basicLevelWrap').style.display = this.value === 'basic' ? '' : 'none'">
+            <option value="ai" selected>AI 修复（去划痕+人脸修复+放大2倍）</option>
+            <option value="basic">基础调色（只调对比度和锐化，几秒出图）</option>
+          </select>
+        </label>
+        <label style="font-size: 13px; color: #94a3b8;">上色：
+          <select id="restoreColorize" style="background: #0f172a; border: 1px solid rgba(255,255,255,0.15); color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 13px;">
+            <option value="auto" selected>自动（黑白/泛黄照才上色）</option>
+            <option value="yes">强制上色</option>
+            <option value="no">不上色</option>
+          </select>
+        </label>
+        <label style="font-size: 13px; color: #94a3b8;">清晰度：
+          <select id="restoreQuality" style="background: #0f172a; border: 1px solid rgba(255,255,255,0.15); color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 13px;">
+            <option value="hd" selected>高清（长边约 3200 像素，约 30 秒）</option>
+            <option value="4k">4K（长边约 3840 像素，更慢）</option>
+          </select>
+        </label>
+        <label id="basicLevelWrap" style="font-size: 13px; color: #94a3b8; display:none;">强度：
+          <select id="enhancementLevel" style="background: #0f172a; border: 1px solid rgba(255,255,255,0.15); color: #f8fafc; padding: 6px 10px; border-radius: 6px; font-size: 13px;">
+            <option value="mild">轻度</option>
+            <option value="balanced" selected>标准</option>
+            <option value="deep">深度</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" id="btnRestorePhoto" onclick="triggerRestorePhoto()" style="padding: 6px 18px; font-size: 13px; margin-left: auto;">
+          ✨ 开始修复
+        </button>
+      </div>
+      <div style="margin-top: 8px; font-size: 12px; color: #64748b;">
+        说明：人脸修复会让五官更清晰，但细节由模型补出，和本人会有细微差别；上色颜色是模型推测的，不代表当年真实颜色。照片里大面积缺损（撕掉一角、整块霉斑）目前补不好。
+      </div>
+
+      <!-- 图片对比预览区 -->
+      <div style="margin-top: 24px;">
+        <div style="font-size: 13px; color: #94a3b8; margin-bottom: 8px;">🖼️ 修复前后对比预览：</div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div style="background: #0f172a; border-radius: 8px; overflow:hidden; text-align:center; border: 1px solid rgba(255,255,255,0.05);">
+            <div style="padding: 6px; font-size: 12px; color: #94a3b8; background: rgba(0,0,0,0.3);">修复前 (原图)</div>
+            <img id="previewOriginalImg" src="/static/old_photo/samples/ai_vintage_beauty_damaged.png" style="max-height: 280px; width: 100%; object-fit: contain; padding: 8px;" alt="原图">
+          </div>
+          <div style="background: #0f172a; border-radius: 8px; overflow:hidden; text-align:center; border: 1px solid rgba(56, 189, 248, 0.3);">
+            <div style="padding: 6px; font-size: 12px; color: #38bdf8; background: rgba(56, 189, 248, 0.1);">修复后</div>
+            <img id="previewRestoredImg" src="/static/old_photo/samples/real_restored_demo.jpg?v=20261109" style="max-height: 280px; width: 100%; object-fit: contain; padding: 8px;" alt="修复后">
+          </div>
+        </div>
+        <div id="restoreStatusTip" style="margin-top: 8px; font-size: 12px; color: #10b981; display:none;">
+          ✅ 修复完成。
+        </div>
+        <div id="restoreDownloadRow" style="margin-top: 8px; display:none; gap: 8px; flex-wrap: wrap; align-items:center;">
+          <a id="btnDownloadPreview" href="#" download="修复效果预览_带水印.jpg" class="btn btn-secondary" style="font-size: 12px; padding: 4px 12px; text-decoration: none;">👀 下载带水印预览（先发买家）</a>
+          <a id="btnDownloadRestored" href="#" download="修复高清原图.jpg" class="btn btn-secondary" style="font-size: 12px; padding: 4px 12px; text-decoration: none;">📥 下载高清原图（付款后发）</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：怀旧纪念视频渲染 -->
+    <div style="background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid rgba(255,255,255,0.08); display:flex; flex-direction:column;">
+      <h3 style="margin-top:0; font-size: 16px; color: #e2e8f0; display:flex; align-items:center; gap: 8px;">
+        <span>🎬 第二步：纪念短视频（照片缓慢推镜 + 配音旁白）</span>
+      </h3>
+
+      <!-- 旁白文案与音色 -->
+      <div style="margin-top: 10px;">
+        <label style="font-size: 13px; color: #94a3b8; display:block; margin-bottom: 6px;">走心纪念旁白配文：</label>
+        <textarea id="videoNarrationText" rows="3" style="width: 100%; background: #0f172a; border: 1px solid rgba(255,255,255,0.15); color: #f8fafc; padding: 10px; border-radius: 6px; font-size: 13px; box-sizing: border-box; resize: vertical;" placeholder="例如：岁月从不败容颜，时光深处是故人。定格最美芳华，愿爱常伴左右。">岁月从不败容颜，时光深处是故人。定格最美芳华，愿爱常伴左右。</textarea>
+      </div>
+
+      <div style="margin-top: 14px; display:flex; gap: 16px; align-items:center;">
+        <label style="font-size: 13px; color: #94a3b8;">情感旁白音色：</label>
+        <select id="videoVoiceSelect" style="background: #0f172a; border: 1px solid rgba(255,255,255,0.15); color: #f8fafc; padding: 6px 12px; border-radius: 6px; font-size: 13px;">
+          <option value="zh-CN-XiaoxiaoNeural" selected>晓晓 (温暖·抒情·走心)</option>
+          <option value="zh-CN-YunyangNeural">云扬 (沉稳·大气·纪实)</option>
+          <option value="zh-CN-YunxiNeural">云希 (阳光·青春·回忆)</option>
+          <option value="zh-CN-XiaoyiNeural">晓伊 (轻柔·叙事)</option>
+        </select>
+        <button class="btn btn-primary" id="btnMakeVideo" onclick="triggerMakeVideo()" style="padding: 6px 18px; font-size: 13px; margin-left: auto; background: #6366f1; border-color: #6366f1;">
+          🎞️ 渲染电影级纪念视频
+        </button>
+      </div>
+
+      <!-- 视频预览区 -->
+      <div style="margin-top: 20px; flex: 1; display:flex; flex-direction:column;">
+        <div style="font-size: 13px; color: #94a3b8; margin-bottom: 8px;">📺 成品竖屏短视频 (720x1280)：</div>
+        <div style="background: #0f172a; border-radius: 8px; overflow:hidden; text-align:center; padding: 12px; flex: 1; display:flex; align-items:center; justify-content:center; border: 1px solid rgba(255,255,255,0.05);">
+          <video id="previewVideoPlayer" controls style="max-height: 280px; width: auto; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);" src="/static/old_photo/samples/test_video.mp4">
+            您的浏览器不支持视频播放
+          </video>
+        </div>
+        <div style="margin-top: 12px; display:flex; justify-content:space-between; align-items:center;">
+          <span id="videoStatusTip" style="font-size: 12px; color: #94a3b8;">
+            状态：默认展示实测样片
+          </span>
+          <a id="btnDownloadVideo" href="/static/old_photo/samples/test_video.mp4" download="怀旧纪念视频.mp4" class="btn btn-secondary" style="font-size: 12px; padding: 4px 12px; text-decoration: none;">
+            ⬇️ 下载交付客户
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 底部：闲鱼履约话术与商机说明 -->
+  <div style="margin-top: 24px; background: rgba(15, 23, 42, 0.6); border-radius: 12px; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.08); display:flex; gap: 30px; align-items:center;">
+    <div style="flex: 1;">
+      <div style="font-size: 14px; font-weight: 600; color: #f8fafc; margin-bottom: 4px;">💬 闲鱼拍下即发自动应答（提高咨询转化率）：</div>
+      <div style="font-size: 12px; color: #94a3b8; line-height: 1.6;">
+        “您好！请直接把老照片平铺在光线充足的地方，手机垂直拍照发我，或者发扫描件原图（尽量发‘原图’保证清晰度）。我会先为您免费出局部高清对比效果，满意后再确认交付，请放心把珍贵记忆交给我！”
+      </div>
+    </div>
+    <div>
+      <button class="btn btn-secondary" onclick="copyAutoReplyText()" style="padding: 6px 14px; font-size: 12px; white-space:nowrap;">
+        📋 一键复制话术
+      </button>
+    </div>
+  </div>
+
+</div>

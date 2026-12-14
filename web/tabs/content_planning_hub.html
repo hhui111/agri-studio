@@ -1,0 +1,51 @@
+<div class="tab-content active" id="contentPlanningHub">
+  <div style="padding:18px;border:1px solid rgba(34,211,238,.25);border-radius:14px;background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(139,92,246,.05));margin-bottom:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#0891b2,#7c3aed);font-size:20px">✍️</div>
+        <div>
+          <div style="font-size:18px;font-weight:800;color:var(--text)">选题脚本</div>
+          <div style="font-size:12px;color:var(--dim);margin-top:3px">选一个内容模板，在本页完成选题、标题、口播和审证。分镜请去 ③，日更工厂请去 ①。</div>
+        </div>
+      </div>
+      <div id="planningHubChrome" style="display:none;align-items:center;gap:8px;flex-wrap:wrap">
+        <span id="planningHubTemplateTitle" style="font-size:13px;font-weight:700;color:var(--text)"></span>
+        <button class="btn btn-secondary btn-small" type="button" onclick="planningHubShowGallery()">← 返回模板</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="planningHubGallery">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
+      <button type="button" onclick="planningHubOpenTemplate('hotspot-collection')" style="text-align:left;padding:16px;border:1px solid rgba(251,146,60,.35);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer">
+        <div style="font-size:15px;font-weight:800;color:#fb923c">🔥 热点二创</div>
+        <div style="font-size:12px;color:var(--dim);margin-top:7px;line-height:1.6">热点采集、低粉爆款拆解、同款选题和参考提示词。</div>
+        <div style="font-size:11px;color:#fb923c;margin-top:10px">打开模板 →</div>
+      </button>
+      <button type="button" onclick="planningHubOpenTemplate('agri-tech')" style="text-align:left;padding:16px;border:1px solid rgba(52,211,153,.35);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer">
+        <div style="font-size:15px;font-weight:800;color:#34d399">🌾 农技科普</div>
+        <div style="font-size:12px;color:var(--dim);margin-top:7px;line-height:1.6">农技主题、三段式脚本、分镜建议、审证与溯源。</div>
+        <div style="font-size:11px;color:#34d399;margin-top:10px">打开模板 →</div>
+      </button>
+      <button type="button" onclick="planningHubOpenTemplate('promo-workflow')" style="text-align:left;padding:16px;border:1px solid rgba(96,165,250,.35);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer">
+        <div style="font-size:15px;font-weight:800;color:#60a5fa">🏡 资源宣传</div>
+        <div style="font-size:12px;color:var(--dim);margin-top:7px;line-height:1.6">土地、大棚、农房等资源策划、口播和业主素材规划。</div>
+        <div style="font-size:11px;color:#60a5fa;margin-top:10px">打开模板 →</div>
+      </button>
+    </div>
+    <div style="margin-top:16px;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card2)">
+      <div style="font-size:13px;font-weight:800;color:var(--text)">统一交付标准</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px;font-size:11px;color:var(--dim)">
+        <div>① 标题与账号定位绑定</div>
+        <div>② 口播文案通过审证</div>
+        <div>③ 话题与内容一致</div>
+        <div>④ 去 ③ 分镜素材 生成画面</div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-secondary btn-small" type="button" onclick="goMatrixSub('asr-video-pipeline')">去 ③ 分镜素材（ASR / 主题文本）</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="planningHubWorkspace" style="display:none"></div>
+</div>

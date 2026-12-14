@@ -1,0 +1,692 @@
+<div class="ft-page" data-foreign-trade-root>
+  <style>
+    .ft-page{--ft-blue:#38bdf8;--ft-cyan:#22d3ee;--ft-green:#4ade80;--ft-amber:#fbbf24;--ft-red:#fb7185;display:flex;flex-direction:column;gap:12px}
+    .ft-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ft-cyan);font-weight:800}
+    .ft-shell{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;border:0;background:none}
+    .ft-shell>*{min-width:0;min-height:118px;display:flex;flex-direction:column;overflow:hidden}
+    .ft-shell-now{display:flex;align-items:center;gap:8px;color:#d9f5ff;font-size:13px;margin-top:4px;min-width:0}
+    .ft-shell-now b{font-size:16px;font-weight:850;line-height:1.25}
+    .ft-shell-next{margin-top:6px;font-size:12px;color:#7dd3fc;line-height:1.4}
+    .ft-shell-next:empty{display:none}
+    .ft-shell-action,.ft-flag-meta,.ft-flag-reason,.ft-shell .ft-safety-reason{overflow-wrap:anywhere;word-break:break-word}
+    .ft-shell-action{margin-top:8px;font-size:12px;line-height:1.5;color:#9fb5c8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .ft-flag{padding:12px 13px;border-radius:12px;border:1px solid rgba(148,163,184,.18);background:rgba(2,6,23,.45)}
+    .ft-flag.pass{border-color:rgba(74,222,128,.45);background:linear-gradient(135deg,rgba(5,46,22,.48),rgba(15,23,42,.86));box-shadow:inset 4px 0 0 var(--ft-green)}
+    .ft-flag.block{border-color:rgba(251,113,133,.48);background:linear-gradient(135deg,rgba(76,5,25,.42),rgba(15,23,42,.86));box-shadow:inset 4px 0 0 var(--ft-red)}
+    .ft-flag-title{font-size:12px;font-weight:800;color:#e8f1fa;min-width:0}
+    .ft-flag.pass .ft-flag-title{color:#86efac}
+    .ft-flag.block .ft-flag-title{color:#fda4af}
+    .ft-flag-meta{font-size:11px;color:#7f8fa4;margin-top:6px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .ft-flag.pass .ft-flag-meta{color:#86efac}
+    .ft-flag-reason{font-size:11px;color:#fda4af;margin-top:6px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .ft-flag.pass .ft-flag-reason{color:#bbf7d0}
+    .ft-shell .ft-safety{padding:12px 13px;border-radius:12px}
+    .ft-shell .ft-safety-state{font-size:15px;margin:6px 0 4px;line-height:1.3}
+    .ft-shell .ft-safety-reason{font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .ft-sel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+    .ft-sel-grid .ft-capabilities{grid-template-columns:repeat(2,1fr)}
+    .ft-sel-grid .ft-cap p{min-height:0}
+    #ftUqdValidation{display:flex;flex-direction:column;gap:10px}
+    .ft-sel-grid .ft-uqd-kpis{grid-template-columns:repeat(2,1fr)}
+    .ft-now{display:flex;align-items:center;gap:10px;margin-top:15px;padding:11px 14px;border-radius:12px;background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.18);color:#d9f5ff}
+    .ft-pulse{width:9px;height:9px;border-radius:50%;background:var(--ft-green);box-shadow:0 0 0 6px rgba(74,222,128,.1)}
+    .ft-metrics{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:12px}
+    .ft-metric{position:relative;overflow:hidden;padding:16px;border-radius:14px;border:1px solid rgba(148,163,184,.15);background:rgba(15,23,42,.66);transition:.2s ease}
+    .ft-metric:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.35);box-shadow:0 10px 26px rgba(2,8,23,.24)}
+    .ft-metric-label{font-size:11px;letter-spacing:.08em;color:#8291a6;text-transform:uppercase}.ft-metric-value{font-size:27px;font-weight:850;margin:7px 0 2px;color:#f8fafc}.ft-metric-sub{font-size:12px;color:#718096}
+    .ft-panel{padding:18px;border-radius:16px;border:1px solid rgba(148,163,184,.15);background:rgba(15,23,42,.64)}
+    .ft-panel-head{display:flex;align-items:center;gap:11px;margin-bottom:15px}.ft-panel-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,rgba(56,189,248,.25),rgba(34,211,238,.1));border:1px solid rgba(56,189,248,.22);font-size:18px}
+    .ft-panel-title{font-weight:800;color:#edf6ff;font-size:17px}.ft-panel-sub{font-size:12px;color:#7f8fa4;margin-top:2px}
+    .ft-roadmap{display:grid;grid-template-columns:repeat(6,minmax(135px,1fr));gap:10px}
+    .ft-stage{position:relative;min-height:138px;padding:14px;border-radius:14px;border:1px solid rgba(148,163,184,.15);background:rgba(8,15,28,.54);cursor:pointer;transition:.2s ease}
+    .ft-stage:not(:last-child):after{content:"›";position:absolute;right:-9px;top:52px;color:#42536b;font-size:22px;z-index:2}
+    .ft-stage:hover:not(.locked){transform:translateY(-3px);border-color:rgba(56,189,248,.38)}
+    .ft-stage.active{border-color:rgba(56,189,248,.7);box-shadow:0 0 0 2px rgba(56,189,248,.08),0 10px 28px rgba(2,132,199,.12)}
+    .ft-stage.completed{border-color:rgba(74,222,128,.38);background:rgba(20,83,45,.14)}.ft-stage.locked{opacity:.5;cursor:not-allowed;filter:saturate(.45)}
+    .ft-stage-top{display:flex;justify-content:space-between;align-items:center}.ft-stage-icon{font-size:22px}.ft-stage-state{font-size:10px;padding:3px 7px;border-radius:999px;background:rgba(148,163,184,.1);color:#94a3b8}
+    .ft-stage.completed .ft-stage-state{color:var(--ft-green);background:rgba(74,222,128,.1)}.ft-stage.active .ft-stage-state{color:var(--ft-cyan);background:rgba(34,211,238,.1)}
+    .ft-stage-title{font-size:14px;font-weight:800;color:#e8f1fa;margin:10px 0 5px}.ft-stage-goal{font-size:11px;color:#77879c;line-height:1.45;min-height:32px}
+    .ft-progress{height:6px;border-radius:999px;background:rgba(148,163,184,.1);overflow:hidden;margin-top:10px}.ft-progress>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ft-blue),var(--ft-green))}
+    .ft-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ft-task{padding:15px;border-radius:14px;border:1px solid rgba(148,163,184,.14);background:rgba(7,13,25,.5);transition:.2s}
+    .ft-task.done{border-color:rgba(74,222,128,.34);background:rgba(20,83,45,.12)}.ft-task-title{display:flex;gap:9px;align-items:flex-start;color:#e5edf6;font-weight:750}
+    .ft-check{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;border-radius:7px;border:1px solid #42536b;color:#607087}.ft-task.done .ft-check{background:var(--ft-green);border-color:var(--ft-green);color:#052e16}
+    .ft-task-desc{font-size:12px;color:#7f8da0;line-height:1.55;margin:7px 0 10px 31px}.ft-evidence{width:100%;box-sizing:border-box;min-height:68px;resize:vertical;border-radius:10px;padding:10px 11px;border:1px solid rgba(148,163,184,.18);background:rgba(2,6,23,.6);color:#dce8f3;font:inherit;font-size:12px;outline:none}
+    .ft-evidence:focus{border-color:rgba(56,189,248,.6);box-shadow:0 0 0 3px rgba(56,189,248,.08)}.ft-task-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}.ft-time{font-size:10px;color:#5f6f83}
+    .ft-btn{border:0;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:750;cursor:pointer;color:#03111f;background:linear-gradient(135deg,var(--ft-blue),var(--ft-cyan));transition:.2s}.ft-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    .ft-btn.secondary{color:#b9c7d8;background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.16)}.ft-feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .ft-field{display:flex;flex-direction:column;gap:6px}.ft-field label{font-size:12px;color:#91a0b3}.ft-field input,.ft-field textarea,.ft-field select{box-sizing:border-box;width:100%;padding:10px;border-radius:9px;border:1px solid rgba(148,163,184,.18);background:rgba(2,6,23,.55);color:#dce8f3;font:inherit;font-size:12px;outline:none}.ft-field textarea{min-height:74px;resize:vertical}
+    .ft-feedback-item details input,.ft-feedback-item details select{box-sizing:border-box;width:100%;min-width:0;padding:8px 9px;border-radius:8px;border:1px solid rgba(148,163,184,.2);background:rgba(2,6,23,.55);color:#dce8f3;font:inherit;font-size:11px;outline:none}
+    .ft-feedback-list{display:flex;flex-direction:column;gap:9px;max-height:390px;overflow:auto}.ft-feedback-item{padding:12px;border-radius:11px;background:rgba(2,6,23,.38);border:1px solid rgba(148,163,184,.12)}.ft-feedback-meta{display:flex;justify-content:space-between;color:#718096;font-size:10px}.ft-feedback-result{margin-top:6px;color:#dbe7f2;font-size:12px;line-height:1.5}.ft-feedback-extra{margin-top:5px;color:#8796a9;font-size:11px}
+    .ft-command{display:grid;grid-template-columns:1.35fr .65fr;gap:12px}.ft-safety{padding:18px;border-radius:16px;border:1px solid rgba(251,113,133,.42);background:linear-gradient(135deg,rgba(76,5,25,.52),rgba(15,23,42,.86));box-shadow:inset 4px 0 0 var(--ft-red)}
+    .ft-safety.safe{border-color:rgba(74,222,128,.4);background:linear-gradient(135deg,rgba(5,46,22,.48),rgba(15,23,42,.86));box-shadow:inset 4px 0 0 var(--ft-green)}.ft-safety-state{font-size:24px;font-weight:900;color:#fff;margin:6px 0}.ft-safety-reason{font-size:12px;color:#fecdd3;line-height:1.6}.ft-safety.safe .ft-safety-reason{color:#bbf7d0}
+    .ft-live-grid{display:grid;grid-template-columns:repeat(6,minmax(90px,1fr));gap:8px}.ft-live{padding:10px 11px;border-radius:11px;background:rgba(2,6,23,.5);border:1px solid rgba(148,163,184,.14)}.ft-live b{display:block;font-size:20px;color:#f8fafc}.ft-live span{font-size:10px;color:#7f8fa4;letter-spacing:.04em}
+    .ft-ops-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.ft-funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.ft-funnel-step{padding:11px 7px;text-align:center;border-radius:10px;background:linear-gradient(180deg,rgba(56,189,248,.13),rgba(2,6,23,.35));border:1px solid rgba(56,189,248,.18)}.ft-funnel-step b{display:block;color:#e0f2fe;font-size:19px}.ft-funnel-step span{font-size:10px;color:#7890a7}
+    .ft-brief{white-space:pre-line;max-height:200px;overflow:auto;padding:12px;border-radius:11px;background:#07111f;border:1px solid rgba(148,163,184,.12);color:#aab8c8;font-size:11px;line-height:1.65}.ft-source{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.1);font-size:11px}.ft-source code{color:#7690a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ft-source b{color:#cce7f6;white-space:nowrap}
+    .ft-lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ft-lane{position:relative;overflow:hidden;padding:16px;border-radius:14px;background:linear-gradient(145deg,rgba(10,18,32,.94),rgba(3,8,17,.72));border:1px solid color-mix(in srgb,var(--lane) 38%,transparent);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--lane) 26%,transparent)}.ft-lane:before{content:attr(data-code);position:absolute;right:-5px;top:-15px;font-size:52px;font-weight:950;color:color-mix(in srgb,var(--lane) 8%,transparent)}.ft-lane h3{position:relative;margin:0 0 9px;color:#f8fafc;font-size:19px}.ft-lane-label{font-size:10px;color:var(--lane);letter-spacing:.1em}.ft-lane-copy{font-size:11px;color:#8594a7;line-height:1.55}
+    .ft-uqd-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:12px}.ft-uqd-score{padding:16px;border-radius:13px;background:rgba(14,116,144,.1);border:1px solid rgba(34,211,238,.24)}.ft-uqd-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.ft-uqd-kpi{padding:9px;border-radius:9px;background:rgba(2,6,23,.55);text-align:center}.ft-uqd-kpi b{display:block;color:#67e8f9;font-size:18px}.ft-uqd-kpi span{font-size:9px;color:#7890a7}.ft-uqd-gate{padding:10px 0;border-bottom:1px solid rgba(148,163,184,.1);font-size:11px;color:#91a8bc}.ft-uqd-gate b{display:block;margin-bottom:3px;color:#e5edf6}.ft-uqd-gate.done b{color:#86efac}
+    .ft-capabilities{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ft-cap{padding:15px;border-radius:13px;border:1px solid rgba(148,163,184,.14);background:rgba(4,10,20,.64);transition:.2s}.ft-cap:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.35)}.ft-cap-top{display:flex;justify-content:space-between;gap:8px}.ft-cap-icon{font-size:21px}.ft-cap-status{font-size:9px;padding:4px 7px;border-radius:999px}.ft-cap-status.connected{color:#86efac;background:rgba(34,197,94,.12)}.ft-cap-status.partial,.ft-cap-status.planned{color:#fde68a;background:rgba(245,158,11,.12)}.ft-cap-status.missing{color:#fda4af;background:rgba(244,63,94,.12)}.ft-cap h4{margin:10px 0 5px;color:#eef6ff}.ft-cap p{min-height:34px;margin:0;color:#74859a;font-size:11px;line-height:1.55}.ft-cap button{margin-top:10px;width:100%}.ft-platform-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.ft-plat{padding:13px 14px;border-radius:13px;background:rgba(2,6,23,.5);border:1px solid rgba(148,163,184,.16);min-width:0}.ft-plat-go{border-color:rgba(74,222,128,.28)}.ft-plat-hold{border-color:rgba(251,191,36,.22)}.ft-plat-safe{border-color:rgba(56,189,248,.28)}.ft-plat-top{display:flex;justify-content:space-between;align-items:center;gap:6px}.ft-plat-name{font-weight:800;color:#edf6ff;font-size:14px}.ft-plat-badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap}.ft-plat-go .ft-plat-badge{color:#86efac;background:rgba(34,197,94,.12)}.ft-plat-hold .ft-plat-badge{color:#fde68a;background:rgba(245,158,11,.12)}.ft-plat-safe .ft-plat-badge{color:#7dd3fc;background:rgba(56,189,248,.12)}.ft-plat-role{margin:8px 0 10px;color:#9fb3c6;font-size:12px;line-height:1.5;min-height:36px}.ft-plat-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(148,163,184,.1);font-size:11px;color:#7f8fa4}.ft-plat-row b{color:#dbe7f2;font-weight:650;text-align:right;max-width:62%}.ft-plat-next{margin-top:8px;padding:8px 9px;border-radius:8px;background:rgba(56,189,248,.08);color:#d9f5ff;font-size:11px;line-height:1.45}.ft-platform{padding:14px;border-radius:13px;background:rgba(2,6,23,.45);border:1px solid rgba(148,163,184,.14)}.ft-platform h4{margin:0 0 10px;color:#edf6ff}.ft-platform-row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(148,163,184,.08);font-size:11px;color:#8191a5}.ft-platform-row b{color:#fda4af}
+    .ft-social-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.ft-social-kpi{padding:11px;border-radius:10px;background:#07111f;border:1px solid rgba(34,211,238,.14);text-align:center}.ft-social-kpi b{display:block;color:#67e8f9;font-size:20px}.ft-social-kpi span{color:#7f8fa4;font-size:9px}.ft-plan-item{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(148,163,184,.09);color:#b6c5d5;font-size:11px}.ft-plan-progress{font-size:10px;color:#67e8f9;white-space:nowrap}.ft-record{display:grid;grid-template-columns:100px 90px 118px 1fr auto;gap:10px;align-items:flex-start;padding:9px;border-bottom:1px solid rgba(148,163,184,.09);font-size:10px;color:#8fa2b7}.ft-record>span,.ft-record>b,.ft-record>a{min-width:0;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}.ft-record>span:first-child{padding-top:1px;white-space:nowrap}.ft-record b{color:#dff7ff}.ft-social-form{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.ft-social-form .wide{grid-column:span 2}.ft-opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.ft-opt{padding:12px;border-radius:11px;background:rgba(2,6,23,.5);border:1px solid rgba(251,191,36,.18)}.ft-opt b{color:#fde68a}.ft-opt p{margin:6px 0 0;color:#91a3b7;font-size:10px;line-height:1.55}
+    .ft-growth-roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ft-growth-stage{padding:13px;border-radius:12px;background:rgba(2,6,23,.48);border:1px solid rgba(56,189,248,.17)}.ft-growth-stage strong{display:block;color:#e0f2fe;font-size:13px}.ft-growth-stage em{display:block;color:#67e8f9;font-size:10px;font-style:normal;margin:3px 0 8px}.ft-growth-stage ul,.ft-day-card ul{margin:0;padding-left:17px;color:#92a5b8;font-size:10px;line-height:1.55}.ft-growth-accept{margin-top:9px;padding-top:8px;border-top:1px solid rgba(148,163,184,.1);color:#86efac;font-size:10px;line-height:1.45}.ft-week-grid{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:7px;overflow-x:auto}.ft-day-card{min-width:120px;padding:11px;border-radius:11px;background:rgba(2,6,23,.42);border:1px solid rgba(148,163,184,.13)}.ft-day-card.today{border-color:rgba(74,222,128,.55);background:rgba(20,83,45,.15);box-shadow:inset 3px 0 0 #4ade80}.ft-day-card b{display:block;color:#e7f3fb;font-size:12px}.ft-day-card span{display:block;color:#67e8f9;font-size:9px;margin:3px 0 7px}.ft-strategy-banner{padding:11px 13px;border-radius:11px;background:linear-gradient(90deg,rgba(14,116,144,.18),rgba(34,197,94,.08));border:1px solid rgba(34,211,238,.2);color:#d9f5ff;font-size:12px;line-height:1.55}
+    .ft-flow-tabs,.ft-flow-tab{display:none!important}
+    .ft-phase-brief{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px}.ft-phase-brief h3{margin:0;color:#f1f8ff;font-size:16px}.ft-phase-brief p{margin:3px 0 0;color:#8294a8;font-size:12px}.ft-phase-gate{padding:5px 9px;border-radius:8px;background:rgba(251,191,36,.12);color:#fde68a;font-size:10px;font-weight:800;white-space:nowrap}.ft-flow-view{display:none}.ft-flow-view.active{display:block;animation:ftViewIn .28s ease both}@keyframes ftViewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .ft-stage-checks{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.ft-stage-check{padding:13px;border-radius:11px;background:rgba(2,6,23,.42);border:1px solid rgba(148,163,184,.13)}.ft-stage-check b{display:block;color:#e7f3fb;font-size:12px}.ft-stage-check span{display:block;color:#718297;font-size:10px;line-height:1.5;margin-top:5px}
+    .ft-calc-shell{margin-top:0;overflow:hidden;border-radius:14px;border:1px solid rgba(56,189,248,.22);background:rgba(11,29,45,.45)}
+    .ft-calc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;background:#07111f;color:#b9cadb;font-size:11px}
+    .ft-calc-toolbar a{color:#67e8f9;text-decoration:none;font-weight:800}
+    .ft-calc-products{display:flex;gap:6px;padding:9px 12px;background:#0b1d2d;border-top:1px solid rgba(56,189,248,.12);flex-wrap:wrap}
+    .ft-calc-product{border:1px solid rgba(148,163,184,.18);border-radius:8px;padding:7px 13px;background:rgba(148,163,184,.07);color:#8fa4b8;font-size:11px;font-weight:800;cursor:pointer}
+    .ft-calc-product.active{background:#22d3ee;color:#05202b;border-color:#22d3ee}
+    .ft-profit-native-container{padding:14px;background:rgba(7,17,31,.65);min-height:280px}
+    .ft-pn-hero{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(2,6,23,.5);border-radius:10px;margin-bottom:12px;border:1px solid rgba(56,189,248,.18);flex-wrap:wrap;gap:8px}
+    .ft-pn-verdict{padding:12px 14px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(148,163,184,.2)}
+    .ft-pn-verdict.do{background:rgba(34,197,94,.12);border-color:rgba(74,222,128,.35)}
+    .ft-pn-verdict.wait{background:rgba(245,158,11,.12);border-color:rgba(251,191,36,.35)}
+    .ft-pn-verdict.down{background:rgba(244,63,94,.12);border-color:rgba(251,113,133,.35)}
+    .ft-pn-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+    .ft-pn-kpi{padding:10px 12px;background:rgba(2,6,23,.5);border:1px solid rgba(148,163,184,.14);border-radius:10px}
+    .ft-pn-kpi b{display:block;font-size:18px;color:#f8fafc}
+    .ft-pn-kpi span{font-size:10px;color:#7890a7}
+    .ft-pn-table-wrap{margin-bottom:12px;background:rgba(2,6,23,.45);border-radius:10px;border:1px solid rgba(148,163,184,.14);overflow-x:auto}
+    .ft-pn-table-head{padding:10px 12px;font-weight:700;font-size:12px;border-bottom:1px solid rgba(148,163,184,.12);color:#93c5fd;display:flex;justify-content:space-between;align-items:center}
+    .ft-pn-table{width:100%;border-collapse:collapse;font-size:11px}
+    .ft-pn-table th,.ft-pn-table td{padding:8px 10px;border-bottom:1px solid rgba(148,163,184,.08);text-align:left}
+    .ft-pn-table th{background:rgba(15,23,42,.6);color:#8297ac;font-size:10px}
+    .ft-pn-table tr:hover td{background:rgba(56,189,248,.04)}
+    .ft-patrol-native-container{padding:14px;background:rgba(7,13,24,.75);border-radius:12px;border:1px solid rgba(148,163,184,.15)}
+    .ft-pr-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,.12)}
+    .ft-pr-kpis{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:9px;margin-bottom:12px}
+    .ft-pr-kpi{background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.14);border-radius:10px;padding:10px 12px}
+    .ft-pr-kpi b{display:block;font-size:22px;line-height:1.1;color:#f8fafc}
+    .ft-pr-kpi span{font-size:10px;color:#7890a7}
+    .ft-pr-kpi.hot b{color:#fb7185}
+    .ft-pr-kpi.ind b{color:#22d3ee}
+    .ft-pr-kpi.bad b{color:#fbbf24}
+    .ft-pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .ft-pr-plat{background:rgba(2,6,23,.48);border:1px solid rgba(148,163,184,.15);border-radius:12px;overflow:hidden}
+    .ft-pr-plat.dead{border-color:rgba(251,113,133,.5)}
+    .ft-pr-plat-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(148,163,184,.12);background:rgba(15,23,42,.6)}
+    .ft-pr-item{display:flex;gap:8px;padding:8px 10px;border-bottom:1px dashed rgba(148,163,184,.1);font-size:11px;align-items:flex-start}
+    .ft-pr-item:last-child{border-bottom:0}
+    .ft-pr-tag{flex:0 0 46px;font-size:9.5px;font-weight:800;text-align:center;padding:2px 0;border-radius:5px}
+    .ft-pr-tag.hot{background:rgba(251,113,133,.18);color:#fb7185}
+    .ft-pr-tag.industry{background:rgba(34,211,238,.16);color:#22d3ee}
+    .ft-pr-tag.junk{background:rgba(148,163,184,.14);color:#94a3b8}
+    .ft-pr-tag.neutral,.ft-pr-tag.noise{background:rgba(148,163,184,.1);color:#94a3b8}
+    .ft-deal-calc{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:14px;padding:14px;background:rgba(2,6,23,.48);border:1px solid rgba(56,189,248,.2);border-radius:12px}
+    .ft-deal-calc-result{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;border-radius:10px;background:rgba(15,23,42,.7);border:1px solid rgba(148,163,184,.15);text-align:center}
+    .ft-deal-calc-result.pass{border-color:rgba(74,222,128,.4);background:rgba(5,46,22,.35)}
+    .ft-deal-calc-result.block{border-color:rgba(251,113,133,.4);background:rgba(76,5,25,.35)}
+    .ft-pagination{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:6px 2px;font-size:11px;color:#94a3b8;flex-wrap:wrap;gap:6px}
+    @media(max-width:1100px){.ft-shell,.ft-sel-grid{grid-template-columns:1fr}.ft-roadmap{grid-template-columns:repeat(3,1fr)}.ft-stage:after{display:none}.ft-metrics{grid-template-columns:repeat(2,1fr)}.ft-live-grid{grid-template-columns:repeat(3,1fr)}.ft-lanes,.ft-capabilities{grid-template-columns:repeat(2,1fr)}.ft-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-stage-checks{grid-template-columns:repeat(2,1fr)}.ft-growth-roadmap{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.ft-roadmap,.ft-task-grid,.ft-feedback-grid,.ft-metrics,.ft-command,.ft-ops-grid,.ft-lanes,.ft-capabilities,.ft-platform-grid,.ft-growth-roadmap{grid-template-columns:1fr}.ft-live-grid{grid-template-columns:repeat(2,1fr)}.ft-phase-brief{flex-direction:column;align-items:flex-start}.ft-stage-checks{grid-template-columns:1fr}}
+  </style>
+  <style id="ft-light-theme">
+    .ft-page{--ft-blue:#0284c7;--ft-cyan:#0e7490;--ft-green:#15803d;--ft-amber:#b45309;--ft-red:#e11d48}
+    .ft-eyebrow{color:#0e7490}
+    .ft-shell-now{color:#134e4a}
+    .ft-shell-next{color:#0e7490}
+    .ft-shell-action{color:#5c6b63}
+    .ft-flag{background:#fff;border-color:#d7e2d9}
+    .ft-flag.pass{background:linear-gradient(135deg,#ecfdf5,#fff);border-color:rgba(21,128,61,.35)}
+    .ft-flag.block{background:linear-gradient(135deg,#fff1f2,#fff);border-color:rgba(225,29,72,.35)}
+    .ft-flag-title{color:#1c2a22}
+    .ft-flag.pass .ft-flag-title{color:#047857}
+    .ft-flag.block .ft-flag-title{color:#be123c}
+    .ft-flag-meta{color:#5c6b63}
+    .ft-flag.pass .ft-flag-meta{color:#047857}
+    .ft-now{color:#0e7490;background:rgba(14,116,144,.08);border-color:rgba(14,116,144,.2)}
+    .ft-metric,.ft-panel,.ft-stage,.ft-task,.ft-live,.ft-cap,.ft-plat,.ft-platform,.ft-opt,.ft-growth-stage,.ft-day-card,.ft-stage-check,.ft-feedback-item{background:#fff;border-color:#d7e2d9}
+    .ft-metric-label,.ft-panel-sub,.ft-stage-goal,.ft-task-desc,.ft-time,.ft-cap p,.ft-plat-role,.ft-plat-row{color:#5c6b63}
+    .ft-metric-value,.ft-panel-title,.ft-stage-title,.ft-task-title,.ft-live b,.ft-cap h4,.ft-plat-name,.ft-platform h4,.ft-phase-brief h3{color:#1c2a22}
+    .ft-metric-sub{color:#5c6b63}
+    .ft-stage:not(:last-child):after{color:#94a3b8}
+    .ft-stage.completed{background:#ecfdf5;border-color:rgba(21,128,61,.35)}
+    .ft-stage.active{border-color:rgba(14,116,144,.55);box-shadow:0 0 0 2px rgba(14,116,144,.08),0 10px 28px rgba(14,116,144,.08)}
+    .ft-stage-state{background:#f1f5f4;color:#5c6b63}
+    .ft-progress{background:#e8eee9}
+    .ft-task.done{background:#ecfdf5;border-color:rgba(21,128,61,.35)}
+    .ft-check{border-color:#cbd5d1;color:#5c6b63}
+    .ft-evidence,.ft-field input,.ft-field textarea,.ft-field select,.ft-feedback-item details input,.ft-feedback-item details select{background:#f7faf7;color:#1c2a22;border-color:#d7e2d9}
+    .ft-btn.secondary{color:#1c2a22;background:#eef3ef;border-color:#d7e2d9}
+    .ft-field label{color:#5c6b63}
+    .ft-feedback-meta,.ft-feedback-extra{color:#5c6b63}
+    .ft-feedback-result{color:#1c2a22}
+    .ft-safety{background:linear-gradient(135deg,#fff1f2,#fff);color:#1c2a22}
+    .ft-safety.safe{background:linear-gradient(135deg,#ecfdf5,#fff)}
+    .ft-safety-state{color:#1c2a22}
+    .ft-safety-reason{color:#9f1239}
+    .ft-safety.safe .ft-safety-reason{color:#047857}
+    .ft-funnel-step{background:linear-gradient(180deg,rgba(14,116,144,.08),#fff);border-color:rgba(14,116,144,.2)}
+    .ft-funnel-step b{color:#0e7490}
+    .ft-funnel-step span{color:#5c6b63}
+    .ft-brief{background:#f7faf7;color:#334155;border-color:#d7e2d9}
+    .ft-source code{color:#5c6b63}
+    .ft-source b{color:#0e7490}
+    .ft-lane{background:linear-gradient(145deg,#fff,#f7faf7)}
+    .ft-lane h3{color:#1c2a22}
+    .ft-lane-copy{color:#5c6b63}
+    .ft-uqd-kpi{background:#f7faf7}
+    .ft-uqd-kpi b{color:#0e7490}
+    .ft-uqd-kpi span,.ft-uqd-gate{color:#5c6b63}
+    .ft-uqd-gate b{color:#1c2a22}
+    .ft-uqd-gate.done b{color:#047857}
+    .ft-cap-status.connected{color:#047857}
+    .ft-cap-status.partial,.ft-cap-status.planned{color:#b45309}
+    .ft-cap-status.missing{color:#be123c}
+    .ft-plat-go .ft-plat-badge{color:#047857}
+    .ft-plat-hold .ft-plat-badge{color:#b45309}
+    .ft-plat-safe .ft-plat-badge{color:#0e7490}
+    .ft-plat-row b,.ft-platform-row b{color:#1c2a22}
+    .ft-plat-next{color:#0e7490;background:rgba(14,116,144,.08)}
+    .ft-social-kpi{background:#f7faf7;border-color:rgba(14,116,144,.2)}
+    .ft-social-kpi b{color:#0e7490}
+    .ft-social-kpi span{color:#5c6b63}
+    .ft-plan-item{color:#334155}
+    .ft-plan-progress{color:#0e7490}
+    .ft-record{color:#5c6b63}
+    .ft-record b{color:#0e7490}
+    .ft-opt b{color:#b45309}
+    .ft-opt p{color:#5c6b63}
+    .ft-growth-stage strong{color:#1c2a22}
+    .ft-growth-stage em{color:#0e7490}
+    .ft-growth-stage ul,.ft-day-card ul{color:#5c6b63}
+    .ft-growth-accept{color:#047857}
+    .ft-day-card b{color:#1c2a22}
+    .ft-day-card span{color:#0e7490}
+    .ft-day-card.today{background:#ecfdf5}
+    .ft-strategy-banner{color:#134e4a;background:linear-gradient(90deg,rgba(14,116,144,.10),rgba(21,128,61,.08));border-color:rgba(14,116,144,.22)}
+    .ft-phase-brief h3{color:#1c2a22}
+    .ft-phase-brief p{color:#5c6b63}
+    .ft-phase-gate{color:#b45309}
+    .ft-stage-check b{color:#1c2a22}
+    .ft-stage-check span{color:#5c6b63}
+    .ft-calc-toolbar{background:#0f766e;color:#ecfeff}
+    .ft-calc-toolbar a{color:#fff}
+    .ft-calc-products{background:#f0fdfa}
+    .ft-page .ft-live b{color:#1c2a22}
+    .ft-page .ft-live span{color:#3e5148}
+    .ft-page .ft-btn{color:#fff;background:linear-gradient(135deg,#075985,#0f766e)}
+    .ft-page .ft-btn.secondary{color:#1c2a22;background:#eef3ef}
+  </style>
+
+  <!-- 按钱考核：只看这四个数字（决策 d-20261108-bcefcb） -->
+  <section id="ftMoneyBoard" style="margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <div style="font-weight:800;font-size:14px">💰 外贸只看四个数字 <span style="font-weight:400;font-size:11px;opacity:.7">只认 Jack 台账里登记的报价、寄样、订单、回款；点赞、发帖、加好友不算</span></div>
+      <button class="ft-btn secondary" style="padding:4px 10px;font-size:11px" onclick="ftLoadMoneyBoard()">刷新</button>
+    </div>
+    <div class="ft-live-grid" id="ftMoneyNumbers" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="ft-live"><b>—</b><span>报价发出</span></div>
+      <div class="ft-live"><b>—</b><span>样品寄出</span></div>
+      <div class="ft-live"><b>—</b><span>订单</span></div>
+      <div class="ft-live"><b>—</b><span>回款</span></div>
+    </div>
+    <div id="ftStopLine" style="margin-top:8px;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.6;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08)">正在读取止损线…</div>
+  </section>
+
+  <section class="ft-shell">
+    <div class="ft-flag ft-shell-stage">
+      <div class="ft-eyebrow">NOW · 当前阶段</div>
+      <div class="ft-shell-now"><span class="ft-pulse"></span><b id="ftCurrentStage">正在读取当前阶段…</b></div>
+      <div class="ft-shell-next" id="ftNextAction"></div>
+      <div class="ft-shell-action" id="ftCriticalAction">读取社媒动作中…</div>
+    </div>
+    <div class="ft-flag" id="ftNetworkGate">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <div class="ft-flag-title" id="ftNetworkGateTitle">社媒网络门禁 · 检测中</div>
+        <button class="ft-btn secondary" style="padding:5px 8px" onclick="ftRefreshNetworkGate()">重测</button>
+      </div>
+      <div class="ft-flag-meta" id="ftNetworkGateMeta">发布前核验出口 IP</div>
+      <div id="ftNetworkGateReason" class="ft-flag-reason"></div>
+    </div>
+    <div class="ft-safety" id="ftSafetyCard">
+      <div class="ft-eyebrow">MAIL · 开发信</div>
+      <div class="ft-safety-state" id="ftSafetyState">正在读取…</div>
+      <div class="ft-safety-reason" id="ftSafetyReason">社媒只留领英，邮件仅作合规参考</div>
+    </div>
+  </section>
+
+  <section class="ft-live-grid" id="ftLiveKpis">
+    <div class="ft-live"><b>—</b><span>活跃买家</span></div>
+    <div class="ft-live"><b>—</b><span>A级买家</span></div>
+    <div class="ft-live"><b>—</b><span>有效沟通</span></div>
+    <div class="ft-live"><b>—</b><span>能力建设</span></div>
+    <div class="ft-live"><b>—</b><span>商业验证</span></div>
+    <div class="ft-live"><b>—</b><span>成交闭环</span></div>
+  </section>
+
+  <div class="ft-phase-brief"><div><h3 id="ftPhaseTitle">01 · 选品建档</h3><p id="ftPhaseDesc">确定四品类买家、市场、卖点、供应商、MOQ、认证与成本底线。</p></div><span class="ft-phase-gate" id="ftPhaseGate">验收：品类资料完整可生产内容</span></div>
+
+  <div class="ft-flow-view active" data-ft-view="selection">
+    <div class="ft-sel-grid">
+      <section class="ft-panel" id="ftCapabilityMapPanel">
+        <div class="ft-panel-head">
+          <span class="ft-panel-icon">🧭</span>
+          <div>
+            <div class="ft-panel-title" id="ftCapabilityMapTitle">执行能力总览</div>
+            <div class="ft-panel-sub">绿=已接 · 黄=部分 · 红=未接。点卡片跳流程</div>
+          </div>
+        </div>
+        <div class="ft-capabilities" id="ftCapabilities"></div>
+      </section>
+      <section class="ft-panel">
+        <div class="ft-panel-head"><span class="ft-panel-icon">▦</span><div><div class="ft-panel-title">UQD 30 天门槛</div><div class="ft-panel-sub">主推 UQD · 切割片 P1 · 滴灌/批头搁置</div></div></div>
+        <div id="ftUqdValidation"><div style="color:#718096;font-size:12px">正在读取UQD验证门槛…</div></div>
+      </section>
+    </div>
+    <section class="ft-panel">
+      <div class="ft-calc-shell">
+        <div class="ft-calc-toolbar">
+          <span>📊 原生利润核算面板 · 主看 UQD / 切割片（内联直显 · 零嵌套滚动）</span>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="ft-btn secondary" style="font-size:11px;padding:3px 8px" onclick="ftReloadProfitCurrent()">重新测算</button>
+            <a id="ftProfitOpen" href="/foreign-trade/profit/uqd/" target="_blank" rel="noopener">独立窗口 ↗</a>
+          </div>
+        </div>
+        <div class="ft-calc-products">
+          <button class="ft-calc-product active" data-profit-product="uqd">UQD · P0</button>
+          <button class="ft-calc-product" data-profit-product="cutting_disc">切割片 · P1</button>
+          <button class="ft-calc-product" data-profit-product="drip">滴灌 · 搁置</button>
+          <button class="ft-calc-product" data-profit-product="driver_bit">批头 · 搁置</button>
+        </div>
+        <div id="ftProfitNative" class="ft-profit-native-container">
+          <div style="color:#718096;font-size:12px;padding:24px;text-align:center">正在加载品类利润数据…</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="content">
+    <div class="ft-panel-head">
+      <span class="ft-panel-icon">🎬</span>
+      <div>
+        <div class="ft-panel-title">内容制作 · Grok 网页版流水线</div>
+        <div class="ft-panel-sub">对齐 ASR 智能视频流：英文脚本 → grok.com/imagine 生图/生视频 → AI矩阵混剪合成成品</div>
+      </div>
+    </div>
+    <div class="ft-stage-checks" style="margin-bottom:14px">
+      <div class="ft-stage-check"><b>① 选品+平台</b><span>滴灌/切割片/批头/UQD × FB 或 TikTok</span></div>
+      <div class="ft-stage-check"><b>② 生成分镜</b><span>英文口播 + Image|Grok_Pos 三分镜（ASR 同款格式）</span></div>
+      <div class="ft-stage-check"><b>③ Grok 出素材</b><span>路径 A 文生图→图生视频，或路径 B 直接文生视频</span></div>
+      <div class="ft-stage-check"><b>④ 混剪成品</b><span>素材目录送入 AI矩阵混剪：BGM/字幕/TTS → mp4</span></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div class="ft-field">
+        <label>品类 *</label>
+        <select id="ftContentProduct">
+          <option value="uqd" selected>UQD 液冷快接头 · P0</option>
+          <option value="cutting_disc">砂轮切割片 · P1</option>
+          <option value="drip">滴灌组合套件 · 搁置</option>
+          <option value="driver_bit">螺丝批头套装 · 搁置</option>
+        </select>
+      </div>
+      <div class="ft-field">
+        <label>平台 *</label>
+        <select id="ftContentPlatform">
+          <option value="tiktok">TikTok · 9:16 竖版</option>
+          <option value="facebook">Facebook · Reels/Feed</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+      <label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid rgba(52,211,153,.35);background:rgba(16,185,129,.08);cursor:pointer">
+        <input type="radio" name="ftPipelineMode" value="grok_only" checked style="margin-top:3px">
+        <span>
+          <b style="color:#86efac;display:block;margin-bottom:4px">路径 A · 文生图 → 图生视频</b>
+          <span style="font-size:11px;color:#91a8bc;line-height:1.45">对齐 ASR 路径 A：Grok 先出分镜图，再图生视频（质量更稳，更慢）</span>
+        </span>
+      </label>
+      <label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.06);cursor:pointer">
+        <input type="radio" name="ftPipelineMode" value="comfy_grok" style="margin-top:3px">
+        <span>
+          <b style="color:#67e8f9;display:block;margin-bottom:4px">路径 B · 直接文生视频</b>
+          <span style="font-size:11px;color:#91a8bc;line-height:1.45">对齐 ASR 路径 B：提示词直接出视频（更快，不经选图）</span>
+        </span>
+      </label>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <button class="ft-btn" onclick="ftContentPrepare()">① 生成脚本分镜</button>
+      <button class="ft-btn" id="ftContentStartBtn" onclick="ftContentStart()" disabled>② 启动 Grok 生图/生视频</button>
+      <button class="ft-btn secondary" onclick="ftContentRefresh()">刷新状态</button>
+      <button class="ft-btn secondary" id="ftContentMixBtn" onclick="ftContentGoMix()" disabled>③ 前往混剪合成</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-bottom:12px">
+      <div>
+        <div style="font-size:12px;color:#91a0b3;margin-bottom:6px">脚本 / 分镜预览</div>
+        <pre id="ftContentScriptPreview" class="ft-brief" style="max-height:280px;min-height:160px;white-space:pre-wrap">选择品类后点「生成脚本分镜」…</pre>
+      </div>
+      <div>
+        <div style="font-size:12px;color:#91a0b3;margin-bottom:6px">运行日志</div>
+        <pre id="ftContentLog" class="ft-brief" style="max-height:280px;min-height:160px;white-space:pre-wrap">等待任务…</pre>
+        <div style="font-size:11px;color:#5f6f83;margin-top:6px" id="ftContentJobMeta">Job：—</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px">
+      <div style="font-size:12px;color:#91a0b3;margin-bottom:6px">素材预览（图 / 视频）</div>
+      <div id="ftContentMediaPreview" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:48px">
+        <div style="color:#718096;font-size:12px;grid-column:1/-1">Grok 产出后显示在这里</div>
+      </div>
+    </div>
+
+    <div class="ft-panel-head" style="margin-top:8px;margin-bottom:10px">
+      <span class="ft-panel-icon" style="width:32px;height:32px;font-size:15px">⚙</span>
+      <div>
+        <div class="ft-panel-title" style="font-size:15px" id="ftContentModTitle">内容能力</div>
+        <div class="ft-panel-sub">脚本 · Grok 网页版 · 混剪合成（仅内容相关）</div>
+      </div>
+    </div>
+    <div class="ft-capabilities" id="ftContentModules"></div>
+    <div class="ft-now" style="margin-top:14px">
+      <span class="ft-pulse" style="background:#22d3ee"></span>
+      <b>成品 mp4 验收后 → 03 发布获客</b>
+      <span style="color:#91a8bc">本页负责生产；发布链接与截图去「发布获客」登记。</span>
+    </div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="distribution">
+    <div class="ft-panel-head"><span class="ft-panel-icon">◫</span><div><div class="ft-panel-title">领英获客</div><div class="ft-panel-sub">UQD 主线 · 社媒只留领英（Gmail 号）· FB / TikTok / X 已停 · 不群发 · 只按报价、寄样、订单、回款考核</div></div></div>
+    
+    <!-- 社媒会话失效高亮告警与一键唤起栏 -->
+    <div id="ftSocialSessionAlertBar" style="display:none; margin-bottom:12px; padding:10px 14px; border-radius:8px; background:#fef2f2; border:1px solid #ef4444; color:#991b1b; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 1px 3px rgba(239,68,68,0.2);">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:16px;">⚠️</span>
+        <span id="ftSocialSessionAlertText" style="font-weight:600; font-size:13px;">检测到出海社媒会话失效：Facebook 需重新登录</span>
+      </div>
+      <button id="ftSocialSessionAlertBtn" type="button" class="ft-btn primary" style="background:#dc2626; color:#fff; border:none; padding:6px 14px; border-radius:6px; font-weight:600; cursor:pointer;" onclick="if(window.launchSocialAccountLogin){window.launchSocialAccountLogin('facebook')}else{alert('请在顶部状态弹窗唤起登录')}">🚀 桌面唤起 Facebook 登录</button>
+    </div>
+
+    <div class="ft-platform-grid" id="ftPlatforms"></div>
+    <div class="ft-platform" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px">
+        <b style="color:#e7f3fb">🤖 社媒巡检雷达（只看领英线索；其他平台结果仅供参考）</b>
+        <span style="font-size:10px;color:#86efac">每日08:30自动 · 只读 · 高意向写台账+桌面告警 · 支持一键转入CRM</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="ft-btn secondary" style="font-size:11px;padding:3px 8px" onclick="ftLoadSocialPatrolNative()">刷新雷达</button>
+          <a href="/foreign-trade/social-patrol/" target="_blank" style="font-size:10px;color:#7dd3fc">全屏独立打开 ↗</a>
+        </div>
+      </div>
+      <div id="ftSocialPatrolNative" class="ft-patrol-native-container">
+        <div style="color:#718096;font-size:12px;padding:24px;text-align:center">正在读取四社媒巡检报告…</div>
+      </div>
+    </div>
+    <div class="ft-platform" style="margin-top:12px;border-color:rgba(251,113,133,.35)">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+        <b style="color:#fecdd3">🀄 小芋独立审计 · Jack 当日失误与对外动作追踪</b>
+        <span style="font-size:10px;color:#fda4af">每日21:00自动 · 非Jack自报 · 只读独立审计 · 同一失误归并计1起</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <select id="xyAuditDate" style="background:#0b1220;color:#e2e8f0;border:1px solid rgba(148,163,184,.3);border-radius:6px;font-size:11px;padding:3px 6px"></select>
+          <button class="ft-btn secondary" style="font-size:11px;padding:4px 10px" onclick="ftLoadXiaoyuAudit()">刷新</button>
+        </div>
+      </div>
+      <div id="xyAuditBody" style="font-size:12px;color:#cbd5e1"><span style="color:#718096">审计报告加载中…</span></div>
+    </div>
+    <div class="ft-panel-head" style="margin-top:18px"><span class="ft-panel-icon">◎</span><div><div class="ft-panel-title">社媒全过程记录与行动计划</div><div class="ft-panel-sub">能截图就存截图，不能截图才存链接；计划不自动计为完成</div></div><button class="ft-btn secondary" style="margin-left:auto" onclick="ftLoadSocialOps()">刷新</button></div>
+    <div class="ft-strategy-banner" id="ftGrowthStrategy">读取外贸增长主策略…</div>
+    <div class="ft-platform" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px"><b style="color:#e7f3fb">阶段增长路线</b><span style="font-size:10px;color:#7dd3fc">一周 → 半个月 → 30天 → 3个月 → 半年 → 一年</span></div>
+      <div class="ft-growth-roadmap" id="ftGrowthRoadmap"></div>
+    </div>
+    <div class="ft-platform" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px"><b style="color:#e7f3fb">每天任务计划</b><span id="ftTodayTheme" style="font-size:10px;color:#86efac"></span></div>
+      <div class="ft-week-grid" id="ftWeeklyExecution"></div>
+    </div>
+    <div class="ft-social-kpis" id="ftSocialKpis" style="margin-top:12px"></div>
+    <div class="ft-platform" id="ftOperatingRhythm" style="margin-top:12px"></div>
+    <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:12px;margin-top:12px">
+      <div class="ft-platform"><div class="ft-field"><label>今日核心目标</label><textarea id="ftSocialFocus" style="min-height:62px"></textarea></div><div id="ftSocialPlan" style="margin-top:8px"></div><button class="ft-btn" style="width:100%;margin-top:10px" onclick="ftSaveSocialPlan()">保存今日计划与勾选</button></div>
+      <div class="ft-platform"><div class="ft-social-form">
+        <div class="ft-field"><label>平台 *</label><select id="ftSocialPlatform"><option value="linkedin">LinkedIn</option><option value="whatsapp">WhatsApp</option><option value="x">X</option><option value="wechat">微信</option><option value="email">邮件</option><option value="1688">1688</option><option value="website">官网</option></select></div>
+        <div class="ft-field"><label>过程节点 *</label><select id="ftSocialStage"></select></div>
+        <div class="ft-field"><label>品类</label><select id="ftSocialProduct"><option value="uqd">UQD液冷快接</option><option value="drip">滴灌</option><option value="driver_bit">批头</option><option value="cutting_disc">切割片</option></select></div>
+        <div class="ft-field"><label>发生时间</label><input id="ftSocialTime" type="datetime-local"></div>
+        <div class="ft-field"><label>执行数量</label><input id="ftSocialQuantity" type="number" min="1" max="1000" value="1"></div>
+        <div class="ft-field"><label>内容编号</label><input id="ftSocialContentId" placeholder="同一视频追踪时保持一致"></div>
+        <div class="ft-field wide"><label>内容/动作主题 *</label><input id="ftSocialSubject" placeholder="UQD compatibility guide / 联系某公司CTO"></div>
+        <div class="ft-field"><label>客户/公司</label><input id="ftSocialCompany" placeholder="可不填"></div>
+        <div class="ft-field"><label>截图（优先）</label><input id="ftSocialShot" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+        <div class="ft-field"><label>证据链接（无截图才填）</label><input id="ftSocialEvidence" placeholder="没有截图时再贴网页链接"></div>
+        <div class="ft-field wide"><label>真实结果</label><input id="ftSocialResult" placeholder="客户回复、数据结果、需求规格"></div>
+        <div class="ft-field"><label>浏览/曝光</label><input id="ftSocialViews" type="number" min="0" value="0"></div>
+        <div class="ft-field"><label>点赞</label><input id="ftSocialLikes" type="number" min="0" value="0"></div>
+        <div class="ft-field"><label>评论</label><input id="ftSocialComments" type="number" min="0" value="0"></div>
+        <div class="ft-field"><label>分享</label><input id="ftSocialShares" type="number" min="0" value="0"></div>
+        <div class="ft-field"><label>收藏</label><input id="ftSocialSaves" type="number" min="0" value="0"></div>
+        <div class="ft-field"><label>主页访问</label><input id="ftSocialProfileVisits" type="number" min="0" value="0"></div>
+        <div class="ft-field wide"><label>下一动作</label><input id="ftSocialNext" placeholder="48小时后跟进 / 补技术图纸"></div>
+        <div class="ft-field"><label>跟进日期</label><input id="ftSocialFollowup" type="date"></div>
+        <div class="ft-field" style="display:flex;align-items:end"><button class="ft-btn" style="width:100%" onclick="ftAddSocialRecord()">登记真实记录</button></div>
+      </div></div>
+    </div>
+    <div class="ft-platform" style="margin-top:12px">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+        <b style="color:#e7f3fb">完整运行历史台账</b>
+        <input id="ftSocialSearchKeyword" type="text" placeholder="🔍 检索主题/客户/结果..." oninput="ftOnSocialFilterChange()" style="margin-left:auto;width:170px;background:#0b1220;color:#e2e8f0;border:1px solid rgba(148,163,184,.3);border-radius:6px;font-size:11px;padding:4px 8px">
+        <select id="ftSocialHistoryPlatform" onchange="ftOnSocialFilterChange()" style="width:115px;background:#0b1220;color:#e2e8f0;border:1px solid rgba(148,163,184,.3);border-radius:6px;font-size:11px;padding:4px 6px">
+          <option value="">全部平台</option>
+          <option value="facebook">Facebook</option>
+          <option value="tiktok">TikTok</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="x">X</option>
+          <option value="wechat">微信</option>
+          <option value="email">邮件</option>
+          <option value="website">官网</option>
+          <option value="1688">1688</option>
+        </select>
+        <select id="ftSocialHistoryProduct" onchange="ftOnSocialFilterChange()" style="width:105px;background:#0b1220;color:#e2e8f0;border:1px solid rgba(148,163,184,.3);border-radius:6px;font-size:11px;padding:4px 6px">
+          <option value="">全部品类</option>
+          <option value="uqd">UQD 液冷</option>
+          <option value="cutting_disc">切割片</option>
+          <option value="drip">滴灌</option>
+          <option value="driver_bit">批头</option>
+        </select>
+        <select id="ftSocialHistoryStage" onchange="ftOnSocialFilterChange()" style="width:130px;background:#0b1220;color:#e2e8f0;border:1px solid rgba(148,163,184,.3);border-radius:6px;font-size:11px;padding:4px 6px">
+          <option value="">全部动作</option>
+        </select>
+        <span id="ftSocialUpdated" style="font-size:10px;color:#64748b"></span>
+      </div>
+      <div id="ftSocialRecords" style="max-height:380px;overflow:auto"></div>
+      <div id="ftSocialPagination" class="ft-pagination"></div>
+    </div>
+    <div class="ft-platform" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><b style="color:#e7f3fb">数据复盘与优化调整</b><span id="ftSocialEngagementRate" style="font-size:10px;color:#67e8f9"></span></div><div class="ft-opt-grid" id="ftSocialOptimization"></div><div id="ftSocialPlatformPerformance" style="margin-top:10px"></div></div>
+    <div class="ft-panel-head" style="margin-top:16px;margin-bottom:10px">
+      <span class="ft-panel-icon" style="width:32px;height:32px;font-size:15px">🚀</span>
+      <div>
+        <div class="ft-panel-title" style="font-size:15px">获客能力</div>
+        <div class="ft-panel-sub">领英人工找决策人；不再做 FB / TikTok 发帖和浏览器养号</div>
+      </div>
+    </div>
+    <div class="ft-capabilities" id="ftDistModules"></div>
+  </section>
+
+  <section class="ft-metrics ft-flow-view" data-ft-view="review">
+    <div class="ft-metric"><div class="ft-metric-label">总进度</div><div class="ft-metric-value" id="ftOverallProgress">0%</div><div class="ft-metric-sub">六阶段成长路线</div></div>
+    <div class="ft-metric"><div class="ft-metric-label">完成任务</div><div class="ft-metric-value" id="ftTaskCount">0/30</div><div class="ft-metric-sub">只统计有证据的任务</div></div>
+    <div class="ft-metric"><div class="ft-metric-label">解锁阶段</div><div class="ft-metric-value" id="ftStageCount">1/6</div><div class="ft-metric-sub">禁止跨级冒进</div></div>
+    <div class="ft-metric"><div class="ft-metric-label">反馈记录</div><div class="ft-metric-value" id="ftFeedbackCount">0</div><div class="ft-metric-sub">每轮行动都要复盘</div></div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="review">
+    <div class="ft-panel-head"><span class="ft-panel-icon">🗺️</span><div><div class="ft-panel-title">六阶段成长地图</div><div class="ft-panel-sub">点击已解锁阶段查看任务；绿色表示已验收完成</div></div></div>
+    <div id="ftRoadmap" class="ft-roadmap"></div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="review">
+    <div class="ft-panel-head"><span class="ft-panel-icon">✅</span><div><div class="ft-panel-title" id="ftTaskPanelTitle">当前阶段任务</div><div class="ft-panel-sub" id="ftTaskPanelSub">填写真实结果或文件位置作为完成证据</div></div></div>
+    <div id="ftTaskGrid" class="ft-task-grid"></div>
+  </section>
+
+  <section class="ft-ops-grid ft-flow-view" data-ft-view="review">
+    <div class="ft-panel">
+      <div class="ft-panel-head"><span class="ft-panel-icon">⌁</span><div><div class="ft-panel-title">成交漏斗 · 真实台账</div><div class="ft-panel-sub">未建立机会记录的阶段统一显示 0，不用估算值补齐</div></div></div>
+      <div class="ft-funnel" id="ftFunnel"></div>
+    </div>
+    <div class="ft-panel">
+      <div class="ft-panel-head"><span class="ft-panel-icon">◉</span><div><div class="ft-panel-title">Hermes 最新巡检</div><div class="ft-panel-sub" id="ftCronUpdated">读取飞书机器人执行证据</div></div></div>
+      <div class="ft-brief" id="ftCronBrief">正在读取…</div>
+    </div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="review">
+    <div class="ft-panel-head"><span class="ft-panel-icon">⌘</span><div><div class="ft-panel-title">数据血缘与审计口径</div><div class="ft-panel-sub">所有经营数字可回到本机真实文件；客户邮箱在总览中默认脱敏</div></div></div>
+    <div id="ftSourceList"></div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="deal">
+    <div class="ft-panel-head"><span class="ft-panel-icon">💼</span><div><div class="ft-panel-title">报价成交阶段 · 合规核验</div><div class="ft-panel-sub">确认需求、成本、MOQ、贸易术语后再出报价；未核验工厂成本严禁报价，死守毛利率 ≥ 18%</div></div></div>
+    <div class="ft-stage-checks">
+      <div class="ft-stage-check"><b>① 需求确认</b><span>规格、数量、目的港、认证、交期和付款方式必须来自买家原文。</span></div>
+      <div class="ft-stage-check"><b>② 成本与利润</b><span>对照 UQD / 切割片利润表；未核验采购价不得报价。</span></div>
+      <div class="ft-stage-check"><b>③ 报价 / PI</b><span>价格有效期、贸易术语、付款和交期写进模板；留客户反馈。</span></div>
+      <div class="ft-stage-check"><b>④ 样品与谈判</b><span>样品申请、费用、修改轮次和失单原因单独记账。</span></div>
+    </div>
+    <div class="ft-now" style="margin-top:14px"><span class="ft-pulse" style="background:#fbbf24"></span><b>尚无真实报价记录</b><span style="color:#91a8bc">成交为 0，严守零虚拟数据铁律，不生成虚拟报价单。</span></div>
+
+    <!-- 交互式出海报价合规试算器 -->
+    <div class="ft-deal-calc">
+      <div>
+        <div style="font-weight:800;color:#e0f2fe;font-size:13px;margin-bottom:8px">⚖️ 出海报价合规校验水闸 (Quotation Compliance Gate)</div>
+        <div style="font-size:11px;color:#94a3b8;margin-bottom:12px">对标最新工厂成本档与汇率，严格核算毛利率与合规底线，防止低价亏本或虚假承诺。</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+          <div class="ft-field">
+            <label>品类 *</label>
+            <select id="ftDealProduct" onchange="ftDealCalcRun()">
+              <option value="uqd">UQD 液冷快接头 · P0</option>
+              <option value="cutting_disc">砂轮切割片 · P1</option>
+              <option value="drip">滴灌组合套件 · 搁置</option>
+              <option value="driver_bit">螺丝批头套装 · 搁置</option>
+            </select>
+          </div>
+          <div class="ft-field">
+            <label>贸易术语</label>
+            <select id="ftDealIncoterms" onchange="ftDealCalcRun()">
+              <option value="FOB">FOB（离岸价 · 推荐）</option>
+              <option value="CIF">CIF（含海运保险）</option>
+              <option value="EXW">EXW（工厂出厂价）</option>
+              <option value="DDP">DDP（完税后交货）</option>
+            </select>
+          </div>
+          <div class="ft-field">
+            <label>目标单价 (USD) *</label>
+            <input id="ftDealTargetUsd" type="number" step="0.01" value="180" oninput="ftDealCalcRun()">
+          </div>
+          <div class="ft-field">
+            <label>订货数量 (PCS/套) *</label>
+            <input id="ftDealQuantity" type="number" step="1" value="5000" oninput="ftDealCalcRun()">
+          </div>
+          <div class="ft-field">
+            <label>工厂采购单价 (RMB) *</label>
+            <input id="ftDealFactoryRmb" type="number" step="0.01" value="" placeholder="填已核验的工厂套价" oninput="ftDealCalcRun()">
+          </div>
+          <div class="ft-field">
+            <label>每套杂费/报关/包装 (RMB)</label>
+            <input id="ftDealMiscRmb" type="number" step="0.01" value="" oninput="ftDealCalcRun()">
+          </div>
+        </div>
+      </div>
+      <div id="ftDealCalcResult" class="ft-deal-calc-result pass">
+        <span style="font-size:11px;color:#94a3b8">试算综合毛利率</span>
+        <b id="ftDealCalcMargin" style="font-size:30px;color:#4ade80;margin:6px 0">35.4%</b>
+        <div id="ftDealCalcStatus" style="font-size:12px;font-weight:800;color:#86efac;margin-bottom:6px">✅ 报价合规（高于18%红线）</div>
+        <div id="ftDealCalcSummary" style="font-size:10px;color:#cbd5e1;line-height:1.5">订单总额: $11,500.00 (¥83,145.00)<br>总成本: ¥41,000.00 · 毛利: ¥42,145.00</div>
+      </div>
+    </div>
+    <!-- 报价闭环：生成草稿 → 辉哥自己发出 → 登记已发（计入四个数字） -->
+    <div id="ftQuoteLoop" style="margin-top:14px;border:1px solid rgba(74,222,128,.28);border-radius:12px;padding:12px 14px;background:rgba(74,222,128,.05)">
+      <div style="font-weight:800;color:#e0f2fe;font-size:13px;margin-bottom:4px">🧾 报价闭环（只生成草稿，不对外发送）</div>
+      <div style="font-size:11px;color:#94a3b8;margin-bottom:10px">用上面的单价、数量、采购价，按 UQD 四档模板出草稿；服务端按汇率 6.79 再算一遍毛利，不到 18% 不出单。你自己发出后，再点“登记已发报价”，才算 1 个报价。</div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:end">
+        <div class="ft-field"><label>买家（公司 / 国家 / 联系人）*</label><input id="ftQuoteBuyer" placeholder="佛山圭域金属（Hogan Lu 卢工）"></div>
+        <div class="ft-field"><label>UQD 型号 *</label>
+          <select id="ftQuoteModel" onchange="ftQuoteFillLadder()"><option>UQD02</option><option>UQD04</option><option>UQD06</option><option selected>UQD08</option></select></div>
+        <button class="ft-btn" onclick="ftQuoteDraft()">按 UQD 四档模板生成报价单</button>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:end;margin-top:10px">
+        <div class="ft-field"><label>报价单文件（生成后自动填入）</label><input id="ftQuoteFile" placeholder="~/Documents/外贸经营管理（Lao W）/04_报价单与PI账册/…报价单….md"></div>
+        <div class="ft-field"><label>发送渠道 *</label>
+          <select id="ftQuoteChannel"><option>邮件</option><option>领英</option><option>WhatsApp</option><option>微信</option><option>当面/电话</option><option>其他</option></select></div>
+        <button class="ft-btn" style="background:linear-gradient(135deg,#fbbf24,#f97316)" onclick="ftQuoteMarkSent()">登记已发报价</button>
+      </div>
+      <div id="ftQuoteMsg" style="font-size:12px;color:#cbd5e1;margin-top:10px;line-height:1.6"></div>
+    </div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="leads">
+    <div class="ft-panel-head"><span class="ft-panel-icon">🤝</span><div><div class="ft-panel-title">海外买家与群商机池</div><div class="ft-panel-sub" id="ftCrmSub">群帖、私信和人工线索统一建档；看 / 加 / 改实时同步飞书</div></div>
+      <a id="ftCrmFeishuLink" href="#" target="_blank" rel="noopener" style="margin-left:auto;display:none;font-size:12px;padding:7px 12px;border-radius:999px;text-decoration:none;color:#03111f;background:linear-gradient(135deg,var(--ft-cyan),var(--ft-green));font-weight:750">📊 打开飞书表</a>
+    </div>
+    <div id="ftCrmStageChips" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px"></div>
+    <details id="ftCrmNewDetails" style="margin-bottom:14px;border:1px solid rgba(56,189,248,.2);border-radius:11px;padding:10px 13px;background:rgba(56,189,248,.05)">
+      <summary style="cursor:pointer;color:#7dd3fc;font-weight:700;font-size:13px">➕ 新增买家</summary>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px">
+        <div class="ft-field"><label>公司名 *</label><input id="ftCrmNewCompany" placeholder="Empire Drip Supply"></div>
+        <div class="ft-field"><label>国家/城市</label><input id="ftCrmNewRegion" placeholder="美国 NY"></div>
+        <div class="ft-field"><label>官网</label><input id="ftCrmNewWebsite" placeholder="https://..."></div>
+        <div class="ft-field"><label>邮箱</label><input id="ftCrmNewEmail" placeholder="sales@..."></div>
+        <div class="ft-field"><label>WhatsApp</label><input id="ftCrmNewWhatsapp" placeholder="+1..."></div>
+        <div class="ft-field"><label>联系人</label><input id="ftCrmNewContact" placeholder="姓名/职位"></div>
+        <div class="ft-field"><label>客户类型</label><select id="ftCrmNewType"></select></div>
+        <div class="ft-field"><label>匹配度</label><select id="ftCrmNewMatch"></select></div>
+        <div class="ft-field"><label>跟进阶段</label><select id="ftCrmNewStage"></select></div>
+        <div class="ft-field"><label>关联品类 *</label><select id="ftCrmNewProduct"><option value="uqd">UQD液冷快接 · P0</option><option value="cutting_disc">切割片 · P1</option><option value="drip">滴灌 · 搁置</option><option value="driver_bit">批头 · 搁置</option></select></div>
+        <div class="ft-field"><label>首选渠道 *</label><select id="ftCrmNewChannel"><option value="linkedin">LinkedIn</option><option value="whatsapp">WhatsApp</option></select></div>
+        <div class="ft-field" style="grid-column:1/3"><label>下一步动作</label><input id="ftCrmNewNext" placeholder="等回复 / 3-5天发跟进信"></div>
+        <div class="ft-field" style="display:flex;align-items:end"><button class="ft-btn" style="width:100%" onclick="ftCrmAdd()">加入CRM并同步飞书</button></div>
+      </div>
+    </details>
+    <div id="ftCrmList" style="display:flex;flex-direction:column;gap:9px;max-height:520px;overflow:auto"><div style="color:#718096;font-size:12px">正在读取买家…</div></div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="followup">
+    <div class="ft-panel-head"><span class="ft-panel-icon">🧠</span><div><div class="ft-panel-title">私信跟进与过程记忆</div><div class="ft-panel-sub" id="ftMemSub">消息、问题、进展和下一动作同步飞书；AI只生成草稿，商务承诺需人工审核</div></div>
+      <a id="ftMemFeishuLink" href="#" target="_blank" rel="noopener" style="margin-left:auto;display:none;font-size:12px;padding:7px 12px;border-radius:9px;text-decoration:none;color:#03111f;background:linear-gradient(135deg,var(--ft-cyan),var(--ft-green));font-weight:750">📊 打开飞书表</a>
+    </div>
+    <div class="ft-mem-stats" id="ftMemStats" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px"></div>
+    <div class="ft-feedback-grid">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:10px">
+          <div class="ft-field" style="flex:1"><label>类型 *</label><select id="ftMemType"><option value="📈进展">📈 进展</option><option value="📥信息">📥 信息</option><option value="⚙️自动化">⚙️ 自动化</option><option value="⚠️问题">⚠️ 问题</option><option value="🎓学习">🎓 学习</option></select></div>
+          <div class="ft-field" style="flex:1"><label>关联阶段</label><select id="ftMemStage"><option value="">（不指定）</option><option>起点校准</option><option>跨行业选品</option><option>市场与供应链验证</option><option>成交基础设施</option><option>客户开发与询盘</option><option>首单交付与复购</option></select></div>
+        </div>
+        <div class="ft-field"><label>标题</label><input id="ftMemTitle" placeholder="例如：核验5家美国滴灌买家"></div>
+        <div class="ft-field"><label>内容 *</label><textarea id="ftMemContent" placeholder="记录发生了什么、结论、数据、决策依据…"></textarea></div>
+        <div class="ft-field"><label>证据 / 链接</label><input id="ftMemEvidence" placeholder="文件路径、邮件ID、官网链接、飞书文档…"></div>
+        <div style="display:flex;align-items:end;gap:10px"><div class="ft-field" style="width:130px"><label>评分</label><select id="ftMemScore"><option value="">（不评分）</option><option value="5·超预期">5·超预期</option><option value="4·有进展">4·有进展</option><option value="3·一般">3·一般</option><option value="2·卡住">2·卡住</option><option value="1·无产出">1·无产出</option></select></div><button class="ft-btn" onclick="ftAddMemory()">记入过程记忆</button></div>
+      </div>
+      <div><div class="ft-feedback-list" id="ftMemList" style="max-height:460px"><div style="color:#718096;font-size:12px">暂无过程记忆</div></div></div>
+    </div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="delivery">
+    <div class="ft-panel-head"><span class="ft-panel-icon">📦</span><div><div class="ft-panel-title">订单交付阶段</div><div class="ft-panel-sub">付款到账后才能进入生产，所有节点必须保留文件与照片证据</div></div></div>
+    <div class="ft-stage-checks">
+      <div class="ft-stage-check"><b>① 订单与收款核验</b><span>PI、付款主体、金额、到账凭证、贸易术语和交期确认。</span></div>
+      <div class="ft-stage-check"><b>② 生产与质检</b><span>规格、数量、包装、生产节点、抽检照片与异常记录。</span></div>
+      <div class="ft-stage-check"><b>③ 单证与物流</b><span>发票、装箱单、提单、报关资料、货代和物流轨迹。</span></div>
+      <div class="ft-stage-check"><b>④ 签收与复购</b><span>客户验收、售后问题、毛利复盘和下一次采购时间。</span></div>
+    </div>
+    <div class="ft-now" style="margin-top:14px"><span class="ft-pulse" style="background:#fbbf24"></span><b>订单系统尚未接入</b><span style="color:#91a8bc">当前真实成交为 0，不生成虚拟订单。</span></div>
+  </section>
+
+  <section class="ft-panel ft-flow-view" data-ft-view="review">
+    <div class="ft-panel-head"><span class="ft-panel-icon">🔄</span><div><div class="ft-panel-title">行动反馈与复盘</div><div class="ft-panel-sub">执行一次、记录一次、调整一次，避免只学习不行动</div></div></div>
+    <div class="ft-feedback-grid">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="ft-field"><label>本轮真实结果 *</label><textarea id="ftFeedbackResult" placeholder="例如：完成5个行业扫描，整理出32个候选产品"></textarea></div>
+        <div class="ft-field"><label>遇到的问题</label><textarea id="ftFeedbackProblem" placeholder="例如：工业耗材价格透明度不足，缺少供应商报价"></textarea></div>
+        <div class="ft-field"><label>下一轮调整</label><textarea id="ftFeedbackAdjustment" placeholder="例如：明天集中核验前10名，每个产品联系3家供应商"></textarea></div>
+        <div style="display:flex;align-items:end;gap:10px"><div class="ft-field" style="width:130px"><label>本轮评分</label><select id="ftFeedbackScore"><option value="5">5 · 超预期</option><option value="4">4 · 有进展</option><option value="3" selected>3 · 一般</option><option value="2">2 · 卡住</option><option value="1">1 · 无产出</option></select></div><button class="ft-btn" onclick="ftAddFeedback()">保存本轮复盘</button></div>
+      </div>
+      <div><div class="ft-feedback-list" id="ftFeedbackList"><div style="color:#718096;font-size:12px">暂无反馈记录</div></div></div>
+    </div>
+  </section>
+
+  <!-- 📜 外贸经营管理·Jack 完整运行历史 (对标5列全息台账) -->
+  <section class="ft-panel ft-flow-view" data-ft-view="history" style="padding:16px;">
+    <div id="ft-history-ledger-mount"></div>
+  </section>
+</div>

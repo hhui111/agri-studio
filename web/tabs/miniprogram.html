@@ -1,0 +1,160 @@
+<div id="mini-program" class="tab-content">
+    <div style="margin-bottom:20px; padding:15px; background:rgba(16,185,129,0.08); border-radius:12px; border:1px solid rgba(16,185,129,0.2)">
+        <p style="color:#10b981; font-weight:600; margin-bottom:4px">📱 模式：微信小程序商机数据库管理 (Tencent CloudBase)</p>
+        <p style="color:var(--dim); font-size:13px">实时对接小程序后台云存储 COS 桶，在此集中处理微信前台或小程序触达的最新老乡需求，支持商机数据的补全与更新同步。</p>
+    </div>
+
+    <!-- 数据库配置及控制行 -->
+    <div class="step active" style="margin-bottom:20px; padding:15px">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(16,185,129,0.1); padding-bottom:8px; margin-bottom:12px">
+            <span style="font-size:14px; font-weight:700; color:#10b981">🔗 微信小程序云同步</span>
+            <div style="display:flex; gap:8px">
+                <button class="btn btn-primary" onclick="openAddCustomerModal()" style="background:linear-gradient(135deg,#10b981,#059669); font-size:12px; padding:6px 12px">➕ 新增商机客户</button>
+                <button class="btn btn-secondary" onclick="loadMiniProgramCustomers()" style="font-size:12px; padding:6px 12px">🔄 刷新商机列表</button>
+            </div>
+        </div>
+        <div style="font-size:12px; color:var(--dim)">云环境由服务端连接，页面不展示 Env / Bucket / Region。</div>
+    </div>
+
+    <!-- 小程序同步状态 / 公开素材 / 前台卡片预览 -->
+    <div class="step active" style="margin-bottom:20px; padding:15px">
+        <div style="font-size:14px; font-weight:700; color:#10b981; margin-bottom:12px">📊 小程序同步状态</div>
+        <div id="miniprogramSyncStatusCards" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; font-size:12px; color:var(--dim)">正在读取同步状态...</div>
+    </div>
+
+    <div class="step active" style="margin-bottom:20px; padding:15px">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+            <div>
+                <div style="font-size:14px; font-weight:700; color:#10b981">💳 信息付费与会员运营</div>
+                <div style="font-size:11px; color:var(--dim); margin-top:3px">工作台本地运营台账；CloudBase 实收仍以上方云端同步状态为准。</div>
+            </div>
+            <button class="btn btn-secondary" onclick="loadMonetizationOverview()" style="font-size:12px; padding:5px 10px">刷新付费数据</button>
+        </div>
+        <div id="monetizationStatsCards" style="display:grid; grid-template-columns:repeat(6,minmax(110px,1fr)); gap:8px; font-size:12px">正在读取...</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px">
+            <div>
+                <div style="font-weight:700; margin-bottom:6px">最近订单</div>
+                <div id="monetizationOrderList" style="font-size:12px; color:var(--dim)">正在读取...</div>
+            </div>
+            <div>
+                <div style="font-weight:700; margin-bottom:6px">有效会员与查看权益</div>
+                <div id="monetizationMemberList" style="font-size:12px; color:var(--dim)">正在读取...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="step active" style="margin-bottom:20px; padding:15px">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+            <span style="font-size:14px; font-weight:700; color:#10b981">🖼️ 公开横屏素材池（标准 16:9 比例）</span>
+            <button class="btn btn-secondary" onclick="loadMiniProgramPublicAssets()" style="font-size:12px; padding:5px 10px">刷新公开素材</button>
+        </div>
+        <div id="miniprogramPublicAssetsPanel" style="font-size:12px; color:var(--dim)">正在统计产业资源公开横屏素材...</div>
+    </div>
+
+    <div class="step active" style="margin-bottom:20px; padding:15px">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+            <span style="font-size:14px; font-weight:700; color:#10b981">🃏 小程序前台资源卡片预览</span>
+            <button class="btn btn-secondary" onclick="loadMiniProgramResourceCards()" style="font-size:12px; padding:5px 10px">刷新卡片</button>
+        </div>
+        <div id="miniprogramResourceCardsGrid" style="display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:12px; font-size:12px; color:var(--dim)">正在生成资源卡片...</div>
+    </div>
+
+    <!-- 客户商机数据表格 -->
+    <div class="step active" style="margin-bottom:0; padding:15px">
+        <!-- 筛选过滤器 -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px">
+            <div style="display:flex; gap:8px" id="customerTypeFilters">
+                <button class="btn btn-secondary active" onclick="filterCustomerType('all')" id="filter-all" style="padding:4px 12px; font-size:12px">全部客户</button>
+                <button class="btn btn-secondary" onclick="filterCustomerType('resource')" id="filter-resource" style="padding:4px 12px; font-size:12px">🤝 转让/出租方 (资源)</button>
+                <button class="btn btn-secondary" onclick="filterCustomerType('requirement')" id="filter-requirement" style="padding:4px 12px; font-size:12px">🔎 寻地/意向方 (需求)</button>
+            </div>
+            <span id="customerCountLabel" style="font-size:12px; color:var(--dim)">共加载 -- 条商机记录</span>
+        </div>
+
+        <!-- 数据表格 -->
+        <div style="overflow-x:auto">
+            <table class="data-table" style="width:100%; border-collapse:collapse; text-align:left; font-size:13px">
+                <thead>
+                    <tr style="border-bottom:1px solid rgba(255,255,255,0.05); color:#10b981; background:rgba(16,185,129,0.03)">
+                        <th style="padding:12px 10px">商机 ID</th>
+                        <th style="padding:12px 10px">客户姓名</th>
+                        <th style="padding:12px 10px">手机号码</th>
+                        <th style="padding:12px 10px">微信号码</th>
+                        <th style="padding:12px 10px">客户身份</th>
+                        <th style="padding:12px 10px">地块位置</th>
+                        <th style="padding:12px 10px; text-align:right">地块面积 (亩)</th>
+                        <th style="padding:12px 10px">土地类型</th>
+                        <th style="padding:12px 10px; width:120px; text-align:center">操作选项</th>
+                    </tr>
+                </thead>
+                <tbody id="miniprogramCustomersTableBody">
+                    <tr>
+                        <td colspan="9" style="padding:30px; text-align:center; color:var(--dim)">⏳ 正在同步小程序商机数据库...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 新增/编辑客户弹窗 Modal (利用 CSS 遮罩和 Flex 居中实现) -->
+    <div id="customerModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.65); z-index:99999; justify-content:center; align-items:center">
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:16px; width:520px; box-shadow:0 10px 25px rgba(0,0,0,0.5); padding:20px; display:flex; flex-direction:column; gap:15px">
+            <div style="font-size:16px; font-weight:700; color:#10b981; border-bottom:1px solid var(--border); padding-bottom:10px; display:flex; justify-content:space-between; align-items:center">
+                <span id="customerModalTitle">➕ 新建商机客户记录</span>
+                <span onclick="closeCustomerModal()" style="cursor:pointer; color:var(--dim); font-size:18px">×</span>
+            </div>
+            
+            <input type="hidden" id="modalCustomerId">
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px">
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">客户姓名 *</label>
+                    <input type="text" id="modalCustomerName" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text)">
+                </div>
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">商机身份 *</label>
+                    <select id="modalCustomerType" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text)">
+                        <option value="resource">🤝 出租/转让方 (资源)</option>
+                        <option value="requirement">🔎 意向承租方 (需求)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px">
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">手机号码</label>
+                    <input type="text" id="modalCustomerPhone" placeholder="例如：139XXXXXXXX" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text)">
+                </div>
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">微信号码</label>
+                    <input type="text" id="modalCustomerWechat" placeholder="微信昵称/ID" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text)">
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap:12px">
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">地块位置</label>
+                    <input type="text" id="modalCustomerLocation" placeholder="市、县、乡镇" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text)">
+                </div>
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">地块面积 (亩)</label>
+                    <input type="number" id="modalCustomerArea" value="0" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text)">
+                </div>
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">土地类型</label>
+                    <input type="text" id="modalCustomerLandType" placeholder="如：水田、林地" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text)">
+                </div>
+            </div>
+
+            <div>
+                <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">商机描述 / 沟通备注</label>
+                <textarea id="modalCustomerDesc" placeholder="输入具体地块边界、交通状况、租金要求等沟通记录..." style="width:100%; height:70px; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); resize:vertical"></textarea>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid var(--border); padding-top:12px; margin-top:5px">
+                <button class="btn btn-secondary" onclick="closeCustomerModal()" style="font-size:12px; padding:6px 14px">取消</button>
+                <button class="btn btn-primary" onclick="saveCustomerModal()" style="background:#10b981; font-size:12px; padding:6px 14px" id="modalSaveBtn">💾 确认保存</button>
+            </div>
+        </div>
+    </div>
+</div>

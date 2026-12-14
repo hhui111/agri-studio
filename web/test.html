@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Test</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="top-bar"><div class="logo"><div class="logo-icon">🌾</div>Test</div></div>
+<div class="tab-nav">
+  <button class="tab-btn active">🏔️ 土地</button>
+  <button class="tab-btn">🎬 内容</button>
+</div>
+<div id="test-area" style="padding:20px">
+  <div class="stats-grid">
+    <div class="stat-card accent"><div class="stat-label">测试</div><div class="stat-value">123</div></div>
+    <div class="stat-card success"><div class="stat-label">OK</div><div class="stat-value">456</div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">测试卡片</span></div>
+    <p>如果你能看到这段文字，说明 CSS 加载正常。</p>
+    <button class="btn btn-primary" onclick="testAPI()">测试 API</button>
+    <div id="api-result" class="mt-16"></div>
+  </div>
+</div>
+<script>
+async function testAPI() {
+  const el = document.getElementById('api-result');
+  el.innerHTML = '请求中...';
+  try {
+    const res = await fetch('/api', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action: 'land.profile_stats'})
+    });
+    const data = await res.json();
+    el.innerHTML = '<div class="alert-item info">✅ API 成功: ' + JSON.stringify(data).substring(0, 200) + '</div>';
+  } catch(e) {
+    el.innerHTML = '<div class="alert-item critical">❌ 失败: ' + e.message + '</div>';
+  }
+}
+</script>
+</body>
+</html>

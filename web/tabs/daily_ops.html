@@ -1,0 +1,305 @@
+<div id="ops-cockpit" class="tab-content">
+    <!-- 🚨 串行总控离线强警示红灯横幅 -->
+    <div id="dailyOpsSerialOfflineBanner" style="display:none; margin-bottom:16px; padding:14px 18px; background:linear-gradient(135deg, rgba(239,68,68,0.18), rgba(185,28,28,0.12)); border:1.5px solid #ef4444; border-radius:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px">
+        <div style="display:flex; align-items:center; gap:10px">
+            <span style="font-size:24px">🚨</span>
+            <div>
+                <div style="font-size:14px; font-weight:800; color:#ef4444">【严重阻塞警报】矩阵获客社交串行总控已离线停摆！</div>
+                <div style="font-size:12px; color:var(--text); margin-top:3px">当前处于工作时段（07:00-23:30），但串行调度进程未运行，抖音/视频号私信与评论自动化完全停滞！</div>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px">
+            <button class="btn btn-primary" onclick="if(typeof startSerialScheduler==='function'){startSerialScheduler()}else{api('serial_scheduler_start').then(()=>location.reload())}" style="background:#dc2626; border-color:#b91c1c; font-size:12px; padding:6px 14px; font-weight:700">🚀 立即自愈拉起</button>
+            <button class="btn btn-secondary" onclick="if(window.switchTab)window.switchTab('matrix-social')" style="font-size:12px; padding:6px 12px">查看矩阵社交 ↗</button>
+        </div>
+    </div>
+
+    <!-- 头部栏与全军团统筹指挥控制 -->
+    <div style="margin-bottom:20px; padding:15px; background:rgba(59,130,246,0.08); border-radius:12px; border:1px solid rgba(59,130,246,0.2); display:flex; justify-content:space-between; align-items:center">
+        <div>
+            <p style="color:#3b82f6; font-weight:600; margin-bottom:4px; font-size:16px">📊 业务统筹总控台 · 小芋 (Business Orchestration & Full-Service Cockpit)</p>
+            <p style="color:var(--dim); font-size:13px">聚焦经营变现大盘、核心产业资产、跨岗待办与 Hermes 契约调度，全面掌管全军团 8 大业务机器人。</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="switchSubTab('content-acquisition', 'content-router')" style="font-size:13px; padding:8px 16px; border-radius:8px; border-color:rgba(139,92,246,0.5); color:#c4b5fd">🎬 转至短视频矩阵总控 ↗</button>
+            <button class="btn btn-secondary" onclick="refreshDailyOpsData()" style="font-size:13px; padding:8px 16px; border-radius:8px">🔄 刷新经营数据</button>
+        </div>
+    </div>
+
+    <!-- 7大机器人监控审计快捷通道 -->
+    <div style="margin-bottom:20px; padding:12px 16px; background:linear-gradient(90deg, rgba(99,102,241,0.12), rgba(168,85,247,0.08)); border-radius:10px; border:1px solid rgba(99,102,241,0.3); display:flex; justify-content:space-between; align-items:center">
+        <div style="display:flex; align-items:center; gap:10px">
+            <span style="font-size:20px">🛡️</span>
+            <div>
+                <span style="font-weight:700; color:#a5b4fc; font-size:14px">下辖 7 大机器人监控与全方位审计</span>
+                <span style="font-size:12px; color:var(--dim); margin-left:8px">小芋全天候掌管外贸(FT)、造价管理(LB)、资源(AR)、矩阵(AM)、成交(CC)、短剧(SD)、运营(VO)的一举一动</span>
+            </div>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="switchSubTab('daily-ops', 'robot-audit')" style="font-size:12px; padding:6px 14px; background:rgba(99,102,241,0.2); border-color:#818cf8; color:#e0e7ff; font-weight:600; cursor:pointer">
+            进入审计大屏 ↗
+        </button>
+    </div>
+
+    <!-- 💾 存储水位与系统空间健康监控 -->
+    <div id="diskHealthPanel" style="margin-bottom:20px; padding:14px 16px; background:var(--card); border-radius:12px; border:1px solid var(--border)">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px">
+            <div style="display:flex; align-items:center; gap:8px">
+                <span style="font-size:18px">💾</span>
+                <div>
+                    <span style="font-weight:700; color:var(--text); font-size:14px">存储空间与系统运行水位</span>
+                    <span id="diskStatusBadge" style="font-size:11px; padding:2px 8px; border-radius:12px; margin-left:8px; background:rgba(34,197,94,0.2); color:#4ade80; border:1px solid rgba(34,197,94,0.4)">检测中…</span>
+                </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center">
+                <span id="diskLedgersSummary" style="font-size:12px; color:var(--dim)">8大机器人台账: 计算中…</span>
+                <button type="button" class="btn btn-secondary btn-small" onclick="triggerDiskClean()" style="font-size:11px; padding:4px 10px; border-color:#075985; color:#075985" title="安全清理瞬时截屏、浏览器Cache、npx临时缓存，绝不触碰业务台账">🧹 一键安全瘦身</button>
+                <button type="button" class="btn btn-secondary btn-small" onclick="loadDiskStatus()" style="font-size:11px; padding:4px 8px">🔄 刷新</button>
+            </div>
+        </div>
+        <!-- 空间容量进度条 -->
+        <div style="width:100%; height:8px; background:#e5ebe6; border-radius:4px; overflow:hidden; margin-bottom:8px">
+            <div id="diskProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #38bdf8, #818cf8); border-radius:4px; transition:width 0.4s ease"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--dim)">
+            <span id="diskUsageText">可用空间：读取中…</span>
+            <span id="diskCleanableText">可瘦身缓存：计算中…</span>
+        </div>
+    </div>
+
+    <!-- 小芋决策卡：每天只把要辉哥拍板的事端上来，点按钮写进决策日志 -->
+    <div id="xiaoyuDecisionCard" class="step active" style="margin-bottom:20px; padding:18px 20px; border-radius:14px; border:1px solid rgba(59,130,246,0.35); background:rgba(59,130,246,0.05)">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px">
+            <div>
+                <div style="font-size:16px; font-weight:800; color:#1d4ed8">🗂️ 小芋决策卡 <span id="xdcDay" style="font-size:12px; font-weight:600; color:var(--dim)"></span></div>
+                <div style="font-size:12px; color:var(--dim); margin-top:4px">每天只放需要辉哥拍板的事。拍板＝照建议做；定期限＝给个日期再看；放手＝不做了，写一句原因。结果写进决策日志。</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-small" onclick="loadXiaoyuDecisionCard()" style="font-size:11px; padding:5px 10px">🔄 刷新</button>
+        </div>
+        <div id="xdcHeadline" style="font-size:13.5px; font-weight:700; margin-bottom:10px">读取中…</div>
+        <div id="xdcItems" style="display:grid; gap:10px"></div>
+        <details id="xdcNotTodayWrap" style="margin-top:12px; font-size:12px">
+            <summary style="cursor:pointer; color:var(--dim)">今天不用辉哥管的事（<span id="xdcNotTodayCount">0</span>）</summary>
+            <div id="xdcNotToday" style="margin-top:6px; display:grid; gap:4px"></div>
+        </details>
+        <details style="margin-top:8px; font-size:12px">
+            <summary style="cursor:pointer; color:var(--dim)">最近关掉的卡</summary>
+            <div id="xdcClosed" style="margin-top:6px; display:grid; gap:4px"></div>
+        </details>
+    </div>
+
+    <!-- 🚀 辉哥月入 20,000+ 元搞钱作战室（小芋科学制定计划 · 辉哥15分钟实施 · 实战反馈循环改进） -->
+    <div id="chairmanMoneyWarRoom" class="step active" style="display:none; margin-bottom:20px; padding:18px 20px; border-radius:14px; border:1px solid rgba(16,185,129,0.38); background:linear-gradient(135deg, rgba(16,185,129,0.08), rgba(251,191,36,0.05))">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px">
+            <div>
+                <div style="font-size:16px; font-weight:800; color:#10b981; display:flex; align-items:center; gap:8px">
+                    <span>🚀 辉哥月入 20,000+ 元搞钱作战室（小芋科学计划 · 每日必做 Top 3 行动卡）</span>
+                    <span id="moneyTargetBadge" style="font-size:11px; padding:2px 10px; border-radius:999px; background:rgba(16,185,129,0.2); color:#047857; border:1px solid rgba(16,185,129,0.4)">读取中…</span>
+                </div>
+                <div style="font-size:12px; color:var(--dim); margin-top:4px">
+                    PDCA 搞钱飞轮：08:50 小芋按转化漏斗排定今日 Top 3 必打商机与话术 → 辉哥一键复制外发（15分钟）→ 点击下方实战反馈按钮 → 次日自研与计划自动针对性进化
+                </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+                <button type="button" class="btn btn-secondary btn-small" onclick="toggleAllP0Playbooks()" style="font-size:11px; padding:5px 12px; border-color:#059669; color:#047857; font-weight:600">📂 展开全量 8 张 P0 逼单武器库</button>
+                <button type="button" class="btn btn-secondary btn-small" onclick="promptRecordDealModal()" style="font-size:11px; padding:5px 12px; border-color:#d97706; color:#b45309; font-weight:600">💰 登记成交入账</button>
+                <button type="button" class="btn btn-secondary btn-small" onclick="loadChairmanMoneyPlan(true)" style="font-size:11px; padding:5px 10px">🔄 刷新今日行动卡</button>
+            </div>
+        </div>
+
+        <!-- 月度 20,000 元进度条与三级变现火箭概览 -->
+        <div style="padding:12px 14px; border-radius:10px; background:rgba(255,255,255,0.55); border:1px solid var(--border); margin-bottom:14px">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px; font-size:12.5px">
+                <span>🎯 <b>本月净现金流目标进度</b>：<b id="moneyCurrentRev" style="color:#047857; font-size:15px">¥0</b> / <b id="moneyTargetRev">¥20,000</b>（达标率 <b id="moneyProgressPct">0%</b>）</span>
+                <span style="color:var(--dim)">三级火箭在途商机预期净值：<b id="moneyPipelineVal" style="color:#b45309">¥22,650</b> ｜ 累计实战反馈：<b id="moneyFeedbackCount">0</b> 次</span>
+            </div>
+            <div style="width:100%; height:10px; background:#e2e8f0; border-radius:5px; overflow:hidden; margin-bottom:10px">
+                <div id="moneyProgressBar" style="height:100%; width:5%; background:linear-gradient(90deg, #10b981, #f59e0b); border-radius:5px; transition:width 0.4s ease"></div>
+            </div>
+            <div id="moneyThreeTiersRow" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px; font-size:11.5px"></div>
+        </div>
+
+        <!-- 辉哥今日必做 Top 3 搞钱行动卡 -->
+        <div id="moneyTop3ActionsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:12px">
+            <div style="color:var(--dim); font-size:12px; padding:12px">正在加载辉哥今日 Top 3 搞钱行动卡…</div>
+        </div>
+
+        <!-- 全量 P0 逼单话术武器库折叠抽屉 -->
+        <div id="allP0PlaybooksDrawer" style="display:none; margin-top:14px; padding-top:12px; border-top:1px dashed var(--border)">
+            <div style="font-size:13px; font-weight:700; color:#047857; margin-bottom:8px">📂 全量 P0 高潜带号线索与降租利好 1 对 1 逼单武器库（共 8 张 · 一键复制即发）</div>
+            <div id="allP0PlaybooksGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:10px"></div>
+        </div>
+    </div>
+
+    <!-- 2 大统筹核心业务卡片：经营概览(变现+核心资产) / 跨岗待办与行动水闸 —— 强制两列对齐 -->
+    <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:16px; margin-bottom:20px">
+
+        <!-- 1. 经营概览：变现指标 + 核心资产 合并 -->
+        <div class="step active" style="padding:20px; margin:0; border: 1px solid rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.05);">
+            <div style="font-size:16px; font-weight:700; color:#fbbf24; border-bottom:1px solid rgba(251, 191, 36, 0.1); padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items: center; flex-wrap:wrap; gap:8px">
+                <span>💰 经营概览 (Business Overview)</span>
+                <div style="display:flex; gap:6px; align-items:center">
+                    <span id="bizMonthlyPacingBadge" style="font-size:11.5px; padding:2px 8px; background:rgba(16,185,129,0.15); color:#047857; border-radius:10px; font-weight:700">月入2万目标: ¥20,000</span>
+                    <span style="font-size:12px; padding:2px 8px; background:rgba(251, 191, 36, 0.2); border-radius:10px;">今日收入：<span id="bizTotalRevenue" style="font-weight:bold">0</span> 元</span>
+                </div>
+            </div>
+
+            <!-- 变现指标 -->
+            <div style="font-size:12px; color:#fbbf24; font-weight:600; margin-bottom:10px">变现指标 (Monetization)</div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; font-size:14px; margin-bottom:18px">
+                <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:8px">
+                    <p style="color:var(--dim); margin-bottom:4px; font-size:12px">今日新增线索/咨询</p>
+                    <p id="bizLeads" style="font-size:24px; font-weight:700; color:#3b82f6">0<span style="font-size:12px; font-weight:normal; color:var(--dim); margin-left:4px">人</span></p>
+                </div>
+                <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:8px">
+                    <p style="color:var(--dim); margin-bottom:4px; font-size:12px">今日信息费订单</p>
+                    <p id="bizOrders" style="font-size:24px; font-weight:700; color:#10b981">0<span style="font-size:12px; font-weight:normal; color:var(--dim); margin-left:4px">笔</span></p>
+                </div>
+                <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:8px">
+                    <p style="color:var(--dim); margin-bottom:4px; font-size:12px">信息费收入</p>
+                    <p id="bizInfoFee" style="font-size:20px; font-weight:700; color:#fbbf24">￥0</p>
+                </div>
+                <div style="background:rgba(255,255,255,0.03); padding:12px; border-radius:8px">
+                    <p style="color:var(--dim); margin-bottom:4px; font-size:12px">会员订阅收入</p>
+                    <p id="bizMembership" style="font-size:20px; font-weight:700; color:#fbbf24">￥0</p>
+                </div>
+            </div>
+
+            <!-- 核心资产 -->
+            <div style="font-size:12px; color:#10b981; font-weight:600; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center">
+                <span>核心资产 (Core Assets)</span>
+                <span id="bizAssetsStatus" style="font-size:11px; color:var(--dim); font-weight:normal">同步中...</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px; font-size:14px">
+                <div style="display:flex; justify-content:space-between; align-items: center; padding: 10px; background:rgba(255,255,255,0.02); border-radius:8px">
+                    <span style="color:var(--text)">今日获取新资源/需求</span>
+                    <span id="bizNewResources" style="font-size:20px; font-weight:700; color:#10b981">0</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items: center; padding: 10px; background:rgba(255,255,255,0.02); border-radius:8px">
+                    <span style="color:var(--text)">小程序公开上架总资产</span>
+                    <span id="bizListedResources" style="font-size:20px; font-weight:700; color:#3b82f6">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 统筹待办与行动流 -->
+        <div class="step active" style="padding:20px; margin:0; border: 1px solid rgba(239, 68, 68, 0.2);">
+            <div style="font-size:16px; font-weight:700; color:#ef4444; border-bottom:1px solid rgba(239, 68, 68, 0.1); padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items: center">
+                <span>🎯 现在需要我做什么（统筹水闸）</span>
+                <span id="bizActionCount" style="font-size:12px; color:var(--dim)">0 项待办</span>
+            </div>
+            <div id="bizActionItemsContainer" style="display:flex; flex-direction:column; gap:10px; font-size:13px; max-height:320px; overflow-y:auto">
+                <div style="color:var(--dim); text-align:center; padding:20px">正在获取待办事项...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 小芋晨报、交接单、封闭判断影子 -->
+    <div class="step active" style="padding:16px; margin-top:4px; border:1px solid rgba(52,211,153,0.28); background:rgba(52,211,153,0.04)">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px">
+            <div>
+                <div style="font-size:15px; font-weight:700; color:#34d399">晨报</div>
+                <div style="font-size:12px; color:var(--dim); margin-top:4px">只收已开启的 Hermes 钟。暂停的任务不在这张纸上。</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px">
+                <span id="morningBriefHeadline" style="font-size:12px; color:var(--dim)">加载中…</span>
+                <button type="button" class="btn btn-secondary btn-small" onclick="loadServicePlane(true)" style="font-size:11px; padding:4px 10px">刷新晨报</button>
+            </div>
+        </div>
+        <div id="morningBriefBody" style="font-size:12px; display:flex; flex-direction:column; gap:4px; max-height:220px; overflow:auto">
+            <div style="color:var(--dim)">正在收晨报…</div>
+        </div>
+    </div>
+
+    <div class="step active" style="padding:16px; margin-top:12px; border:1px solid rgba(125,211,252,0.28)">
+        <div style="font-size:15px; font-weight:700; color:#7dd3fc; margin-bottom:6px">跨岗交接</div>
+        <div style="font-size:12px; color:var(--dim); margin-bottom:10px">四项都要写：目标、证据位置、完成标准、禁止事项。回执留在这张表上。</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-bottom:8px">
+            <select id="handoffOwner" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:12px;padding:6px"></select>
+            <select id="handoffStatus" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:12px;padding:6px">
+                <option value="待办">待办</option>
+                <option value="完成">完成</option>
+                <option value="阻塞">阻塞</option>
+            </select>
+            <input id="handoffGoal" placeholder="目标" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:12px;padding:6px">
+            <input id="handoffEvidence" placeholder="证据位置（8899 页或文件）" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:12px;padding:6px">
+            <input id="handoffDone" placeholder="完成标准" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:12px;padding:6px">
+            <input id="handoffForbidden" placeholder="禁止事项" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:12px;padding:6px">
+        </div>
+        <button type="button" class="btn btn-secondary btn-small" onclick="saveServiceHandoff()" style="font-size:11px; padding:4px 10px; margin-bottom:10px">记下交接</button>
+        <div id="handoffList" style="font-size:12px; display:flex; flex-direction:column; gap:6px"></div>
+    </div>
+
+    <div class="step active" style="padding:16px; margin-top:12px; border:1px solid rgba(196,181,253,0.3)">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px">
+            <div>
+                <div style="font-size:15px; font-weight:700; color:#c4b5fd">封闭判断</div>
+                <div id="judgePolicy" style="font-size:12px; color:var(--dim); margin-top:4px">回写关闭。低把握沿用正则或质检。中把握和说不清进待复审。</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-small" onclick="runServiceJudge()" style="font-size:11px; padding:4px 10px">跑一轮影子判断</button>
+        </div>
+        <div id="judgeReview" style="font-size:12px; display:flex; flex-direction:column; gap:4px"></div>
+    </div>
+
+    <!-- Hermes 值班表：jobs.json + executions + 产出契约 -->
+    <div class="step active" style="padding:16px; margin-top:4px; border:1px solid rgba(251,191,36,0.28); background:rgba(251,191,36,0.04)">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px">
+            <div>
+                <div style="font-size:15px; font-weight:700; color:#fbbf24">🤖 Hermes 值班表</div>
+                <div id="hermesDutyHint" style="font-size:12px; color:var(--dim); margin-top:4px">进程 ok 不算成功。没有约定产物、或产物不在本次运行窗口，记为假成功。</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                <span id="hermesDutySummary" style="font-size:12px; color:var(--dim)">加载中…</span>
+                <button type="button" class="btn btn-secondary btn-small" onclick="loadHermesDutyBoard(true)" style="font-size:11px; padding:4px 10px">刷新值班表</button>
+            </div>
+        </div>
+        <div id="hermesCalendar" style="margin-bottom:12px; padding:10px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border); font-size:12px; color:var(--dim)">日历加载中…</div>
+        <div id="hermesDutyBoard" style="display:flex; flex-direction:column; gap:6px; max-height:360px; overflow:auto">
+            <div style="color:var(--dim); text-align:center; padding:16px">正在读取 Hermes 任务…</div>
+        </div>
+    </div>
+
+    <!-- 小芋 · 机器人质量统一考核 -->
+    <div class="step active" style="padding:15px; margin-top:20px; border:1px solid rgba(251,146,60,.30); background:rgba(251,146,60,.03)">
+        <div style="font-size:14px; font-weight:700; color:#fdba74; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+            <span>🤖 机器人质量考核（小芋独立监督 · 每日 08:45）</span>
+            <div style="display:flex; gap:6px; align-items:center">
+                <select id="rqDate" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:11px;padding:3px 6px"></select>
+                <button class="btn btn-secondary btn-small" onclick="loadRobotQuality()" style="font-size:11px; padding:3px 10px">刷新</button>
+            </div>
+        </div>
+        <div style="font-size:11px; color:var(--dim); margin-bottom:10px">硬信号（台账断更/隐私红线/任务失败/外贸审计失误）驱动评级；watch 为待核预警，核销由小芋人工登记，机器不自动定罪</div>
+        <div id="robotQualityBody" style="font-size:12px"><span style="color:var(--dim)">考核加载中…</span></div>
+    </div>
+
+    <!-- 小芋 · GitHub 每日业务技术雷达 -->
+    <div class="step active" style="padding:15px; margin-top:20px; border:1px solid rgba(125,211,252,.25)">
+        <div style="font-size:14px; font-weight:700; color:#7dd3fc; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+            <span>🛰️ GitHub 业务技术雷达（每日 07:40 自动侦查）</span>
+            <div style="display:flex; gap:6px; align-items:center">
+                <select id="ghRadarDate" style="background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:11px;padding:3px 6px"></select>
+                <button class="btn btn-secondary btn-small" onclick="loadGhRadar()" style="font-size:11px; padding:3px 10px">刷新</button>
+                <a href="https://github.com/trending?since=weekly" target="_blank" style="font-size:11px;color:#7dd3fc">Trending ↗</a>
+            </div>
+        </div>
+        <div style="font-size:11px; color:var(--dim); margin-bottom:10px">按六条业务线侦查热门开源项目：🐣近30天黑马 / 🏛️成熟实用；机器只发现初筛，采纳由小芋评估登记</div>
+        <div id="ghRadarBody" style="font-size:12px; color:var(--text)"><span style="color:var(--dim)">雷达加载中…</span></div>
+    </div>
+
+    <!-- 最新事件日志看板 -->
+    <div class="step active" style="padding:15px; margin-top:20px">
+        <div style="font-size:14px; font-weight:700; color:#3b82f6; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+            <span>📰 自动化系统后台流水</span>
+            <div style="display:flex; align-items:center; gap:10px">
+                <span id="bizOrchStage" style="font-size:11px; font-weight:600; color:var(--dim)">○ 空闲</span>
+                <button class="btn btn-secondary btn-small" onclick="clearOpsLogs()" style="font-size:11px; padding:3px 8px">清除显示</button>
+            </div>
+        </div>
+        <div style="font-size:11px; color:var(--dim); margin-bottom:8px">
+            格式：<code>[时间] [级别] [阶段]</code> · 真实阶段来自后端；重复启动会提示「取消=等待 / 确定=强制重开」
+        </div>
+        <div id="opsEventLogStream" style="height:260px; overflow-y:auto; background:var(--inset); border:1px solid var(--border); border-radius:8px; padding:10px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; color:var(--text); display:flex; flex-direction:column; gap:3px">
+            <div style="color:var(--dim)">[SYSTEM] 业务统筹总控台已就绪。正在实时监控军团调度与系统运行流水。</div>
+        </div>
+    </div>
+</div>

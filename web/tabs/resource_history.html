@@ -1,0 +1,21 @@
+<!-- 📜 农业产业资源管理 (资源商品官) · 完整运行历史与全息执行台账 -->
+<div class="workflow-container" style="padding: 16px;">
+    <div id="resource-history-ledger-mount"></div>
+</div>
+
+<script>
+window.initResourceHistoryTab = function() {
+    if (typeof window.createUniversalHistoryLedger === 'function') {
+        window.RESOURCE_HISTORY_LEDGER = window.createUniversalHistoryLedger({
+            mountId: 'resource-history-ledger-mount',
+            botId: 'resource-officer',
+            botName: '农业产业资源管理 (资源商品官)',
+            themeColor: '#16a34a',
+            lightBg: '#f0fdf4'
+        });
+    }
+};
+if (document.getElementById('resource-history-ledger-mount')) {
+    window.initResourceHistoryTab();
+}
+</script>

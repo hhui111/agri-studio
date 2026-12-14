@@ -1,0 +1,246 @@
+<div class="step" data-audit-tab-root>
+  <div class="step-header">
+    <div class="step-num">🛡️</div>
+    <span class="step-title" data-audit-panel-title>审计中心 · Audit Center</span>
+    <span class="step-desc" style="margin-left:10px; color:var(--dim); font-size:12px" data-audit-panel-desc>QA · Recovery · Cost · Evolution — 系统自我审计与进化中枢 v2.0</span>
+    <button class="btn btn-secondary btn-small" onclick="auditCenterRefreshCurrent(this)" style="margin-left:auto; padding:6px 12px">🔄 刷新本页</button>
+  </div>
+
+  <div class="step-body" style="padding-left:0; display:flex; flex-direction:column; gap:0">
+
+    <!-- ═══ 🎬 Video Review · 视频统一评审 (2026-07-15 新增) ═══ -->
+    <div class="section-card" data-audit-panel="videoReview">
+      <div class="section-header">
+        <span class="section-icon">🎬</span>
+        <span class="section-label">Video Review · 视频统一评审</span>
+        <span class="section-desc" style="margin-left:auto; color:var(--dim); font-size:12px" data-audit-slot="videoReviewBadge">脚本(100) + 视觉(100) + 综合门禁</span>
+      </div>
+      <div class="section-body" style="display:flex; flex-direction:column; gap:12px">
+        <div class="metric-row" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:10px">
+          <div class="metric-card"><div class="metric-label">总评审</div><div class="metric-value" data-audit-metric="vrTotal">-</div><div class="metric-sub">累计条数</div></div>
+          <div class="metric-card"><div class="metric-label">通过</div><div class="metric-value" data-audit-metric="vrPassed" style="color:var(--accent)">-</div><div class="metric-sub">合格</div></div>
+          <div class="metric-card"><div class="metric-label">拦截</div><div class="metric-value" data-audit-metric="vrFailed" style="color:var(--warn)">-</div><div class="metric-sub">待人工</div></div>
+          <div class="metric-card"><div class="metric-label">一票否决</div><div class="metric-value" data-audit-metric="vrVetoed" style="color:#ff5c5c">-</div><div class="metric-sub">红线</div></div>
+          <div class="metric-card"><div class="metric-label">平均分</div><div class="metric-value" data-audit-metric="vrAvg">-</div><div class="metric-sub">/ 100</div></div>
+        </div>
+
+        <div class="section-card" style="margin:8px 0 0 0">
+          <div class="section-header"><span class="section-label" style="font-size:13px">🎯 任意视频即时评审</span></div>
+          <div class="section-body" style="display:flex; flex-direction:column; gap:8px">
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <input class="styled-input" data-audit-input="vrVideoPath" placeholder="视频绝对路径 (例：~/LivePortrait/matrix_publish/xxx.mp4)" style="flex:2; min-width:280px" />
+              <input class="styled-input" data-audit-input="vrTitle" placeholder="标题（可选）" style="flex:1; min-width:160px" />
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+              <select class="styled-input" data-audit-input="vrAccount" style="width:140px">
+                <option value="1">账号1 (老农)</option>
+                <option value="2">账号2 (项目)</option>
+                <option value="3">账号3 (直白)</option>
+              </select>
+              <select class="styled-input" data-audit-input="vrPlatform" style="width:180px">
+                <option value="douyin">抖音</option>
+                <option value="wechat_channels">视频号</option>
+              </select>
+              <button class="btn btn-primary" onclick="vrRunAdHoc(this)">▶️ 立即评审</button>
+              <button class="btn btn-secondary btn-small" onclick="vrRefresh(this)">🔄 刷新列表</button>
+            </div>
+            <textarea class="styled-input" data-audit-input="vrScript" placeholder="口播/字幕全文（评分器越丰富越准）" style="min-height:60px; font-family:monospace"></textarea>
+            <div data-audit-slot="vrAdHocResult" style="display:none; padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border); font-size:13px"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+          <span class="section-label" style="font-size:13px">最近评审记录</span>
+          <select class="styled-input" data-audit-input="vrFilterSource" style="width:180px" onchange="vrRefresh()">
+            <option value="">全部来源</option>
+            <option value="promo_smart_mix">招商智能混剪</option>
+            <option value="matrix_publish">矩阵混剪发布</option>
+            <option value="ad_hoc">手工触发</option>
+          </select>
+          <select class="styled-input" data-audit-input="vrFilterStatus" style="width:140px" onchange="vrRefresh()">
+            <option value="">全部状态</option>
+            <option value="pass">仅通过</option>
+            <option value="fail">仅拦截</option>
+          </select>
+        </div>
+        <div data-audit-slot="vrList" style="max-height:420px; overflow:auto; border:1px solid var(--border); border-radius:8px"></div>
+      </div>
+    </div>
+
+    <!-- ═══ ✅ QA Agent ═══ -->
+    <div class="section-card" data-audit-panel="qa">
+      <div class="section-header">
+        <span class="section-icon">✅</span>
+        <span class="section-label">QA Agent · 质量审计官 v2.0</span>
+        <span class="section-desc" data-audit-badge="qa" style="margin-left:auto; color:var(--dim); font-size:12px"></span>
+      </div>
+      <div class="section-body" style="display:flex; flex-direction:column; gap:12px">
+        <div class="metric-row" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px">
+          <div class="metric-card"><div class="metric-label">内容规则</div><div class="metric-value" data-audit-metric="qaContentRules">-</div><div class="metric-sub">敏感词模式</div></div>
+          <div class="metric-card"><div class="metric-label">土地校验</div><div class="metric-value" data-audit-metric="qaLandChecks">-</div><div class="metric-sub">硬校验项</div></div>
+          <div class="metric-card"><div class="metric-label">视频检查</div><div class="metric-value" data-audit-metric="qaVideoChecks">-</div><div class="metric-sub">ffprobe 项</div></div>
+          <div class="metric-card"><div class="metric-label">未解决</div><div class="metric-value" data-audit-metric="qaUnresolved" style="color:var(--warn)">-</div><div class="metric-sub">待处理</div></div>
+        </div>
+
+        <div class="section-card" style="margin:8px 0 0 0">
+          <div class="section-header"><span class="section-label" style="font-size:13px">🔍 内容合规检测（文案敏感词）</span></div>
+          <div class="section-body" style="display:flex; flex-direction:column; gap:8px">
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <input class="styled-input" data-audit-input="qaCheckText" placeholder="粘贴文案，检测 8 类风险（虚假/绝对化/免费送/敏感信息/夸大收益/转基因/包治百病/秘方）" style="flex:1; min-width:280px" />
+              <button class="btn btn-primary" onclick="auditQaCheckContent(this)">立即检测</button>
+            </div>
+            <div data-audit-slot="qaCheckResult" style="display:none; padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border); font-size:13px"></div>
+          </div>
+        </div>
+
+        <div class="section-card" style="margin:8px 0 0 0">
+          <div class="section-header"><span class="section-label" style="font-size:13px">🌾 土地档案 6 项硬校验</span></div>
+          <div class="section-body" style="display:flex; flex-direction:column; gap:8px">
+            <textarea class="styled-input" data-audit-input="qaLandJson" placeholder='粘贴 JSON: {"title":"出租土地300亩","area":300,"city":"成都","phone":"13812345678","address":"温江区永盛镇","images":["a.jpg","b.jpg"]}' style="min-height:80px; font-family:monospace"></textarea>
+            <button class="btn btn-primary" onclick="auditQaCheckLand(this)" style="align-self:flex-start">校验土地档案</button>
+            <div data-audit-slot="qaLandResult" style="display:none; padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border); font-size:13px"></div>
+          </div>
+        </div>
+
+        <div class="section-card" style="margin:8px 0 0 0">
+          <div class="section-header"><span class="section-label" style="font-size:13px">🎬 视频后置 10 项 ffprobe 真检</span></div>
+          <div class="section-body" style="display:flex; flex-direction:column; gap:8px">
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <input class="styled-input" data-audit-input="qaVideoPath" placeholder="MP4 文件绝对路径（例：~/LivePortrait/matrix_publish/xxx.mp4）" style="flex:1; min-width:280px" />
+              <button class="btn btn-primary" onclick="auditQaCheckVideo(this)">运行 ffprobe 检查</button>
+            </div>
+            <div data-audit-slot="qaVideoResult" style="display:none; padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border); font-size:13px"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px">
+          <span class="section-label" style="font-size:13px">最近审计日志</span>
+          <span style="color:var(--dim); font-size:12px" data-audit-slot="qaLogCount"></span>
+        </div>
+        <div data-audit-slot="qaLogsTable" style="max-height:220px; overflow:auto; border:1px solid var(--border); border-radius:8px"></div>
+      </div>
+    </div>
+
+    <!-- ═══ 🔧 Recovery Agent ═══ -->
+    <div class="section-card" data-audit-panel="recovery">
+      <div class="section-header">
+        <span class="section-icon">🔧</span>
+        <span class="section-label">Recovery Agent · 故障恢复官 v2.0</span>
+        <span class="section-desc" data-audit-badge="recovery" style="margin-left:auto; color:var(--dim); font-size:12px"></span>
+      </div>
+      <div class="section-body" style="display:flex; flex-direction:column; gap:12px">
+        <div class="metric-row" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px">
+          <div class="metric-card"><div class="metric-label">健康组件</div><div class="metric-value" data-audit-metric="recoveryHealthy" style="color:var(--accent)">-</div><div class="metric-sub">10 组件真探针</div></div>
+          <div class="metric-card"><div class="metric-label">熔断预案</div><div class="metric-value" data-audit-metric="recoveryPlaybooks">-</div><div class="metric-sub">故障剧本</div></div>
+          <div class="metric-card"><div class="metric-label">自愈成功</div><div class="metric-value" data-audit-metric="recoverySuccess">-</div><div class="metric-sub">累计</div></div>
+          <div class="metric-card"><div class="metric-label">今日触发</div><div class="metric-value" data-audit-metric="recoveryToday">-</div><div class="metric-sub">24h</div></div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+          <span class="section-label" style="font-size:13px">组件健康状态（真实探针 · 非硬编码）</span>
+          <button class="btn btn-primary btn-small" onclick="auditRecoveryHealthCheck(this)" style="padding:4px 10px">▶️ 运行健康检查</button>
+        </div>
+        <div data-audit-slot="recoveryHealthList" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:8px"></div>
+
+        <div class="section-card" style="margin:8px 0 0 0">
+          <div class="section-header"><span class="section-label" style="font-size:13px">🔄 重试预算 & 熔断表（防死循环烧钱）</span></div>
+          <div class="section-body">
+            <div data-audit-slot="recoveryRetryBudget" style="font-size:12px; line-height:1.8"></div>
+          </div>
+        </div>
+
+        <div class="section-card" style="margin:8px 0 0 0">
+          <div class="section-header"><span class="section-label" style="font-size:13px">📖 恢复知识库（错误 → 方案 → 成功率）</span></div>
+          <div class="section-body">
+            <div data-audit-slot="recoveryKnowledge" style="font-size:12px; line-height:1.8"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 💰 Cost Agent ═══ -->
+    <div class="section-card" data-audit-panel="cost">
+      <div class="section-header">
+        <span class="section-icon">💰</span>
+        <span class="section-label">Cost Agent · 成本控制官 v2.0</span>
+        <span class="section-desc" data-audit-badge="cost" style="margin-left:auto; color:var(--dim); font-size:12px"></span>
+      </div>
+      <div class="section-body" style="display:flex; flex-direction:column; gap:12px">
+        <div class="metric-row" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px">
+          <div class="metric-card"><div class="metric-label">今日成本</div><div class="metric-value" data-audit-metric="costToday">¥ -</div><div class="metric-sub">元</div></div>
+          <div class="metric-card"><div class="metric-label">日预算使用</div><div class="metric-value" data-audit-metric="costDailyPct" style="color:var(--accent)">-%</div><div class="metric-sub">告警 80%</div></div>
+          <div class="metric-card"><div class="metric-label">本月成本</div><div class="metric-value" data-audit-metric="costMonth">¥ -</div><div class="metric-sub">30 日</div></div>
+          <div class="metric-card"><div class="metric-label">ROI</div><div class="metric-value" data-audit-metric="costRoi" style="color:var(--accent)">-</div><div class="metric-sub">本月</div></div>
+        </div>
+
+        <div class="section-card" style="margin:8px 0 0 0">
+          <div class="section-header"><span class="section-label" style="font-size:13px">🎯 模型路由测试（cheap / normal / premium）</span></div>
+          <div class="section-body" style="display:flex; flex-direction:column; gap:8px">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+              <select class="styled-input" data-audit-input="costTaskType" style="flex:1; min-width:200px">
+                <option value="title_optimize">简单：标题优化</option>
+                <option value="short_rewrite">简单：短文案改写</option>
+                <option value="article_write" selected>中等：农业文章</option>
+                <option value="video_script">中等：视频脚本</option>
+                <option value="customer_reply">中等：客户回复</option>
+                <option value="deal_analysis">高价值：成交分析</option>
+                <option value="business_decision">高价值：商业决策</option>
+                <option value="policy_verify">高价值：政策核验</option>
+              </select>
+              <button class="btn btn-primary" onclick="auditCostRouteTest(this)">测试路由</button>
+            </div>
+            <div data-audit-slot="costRouteResult" style="display:none; padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border); font-size:13px"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap">
+          <div class="section-card" style="flex:1; min-width:280px; margin:0">
+            <div class="section-header"><span class="section-label" style="font-size:13px">今日按分层成本</span></div>
+            <div class="section-body"><div data-audit-slot="costByTier"></div></div>
+          </div>
+          <div class="section-card" style="flex:1; min-width:280px; margin:0">
+            <div class="section-header"><span class="section-label" style="font-size:13px">预算告警</span></div>
+            <div class="section-body"><div data-audit-slot="costAlerts"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 🧬 Evolution Agent ═══ -->
+    <div class="section-card" data-audit-panel="evolution">
+      <div class="section-header">
+        <span class="section-icon">🧬</span>
+        <span class="section-label">Evolution Agent · 进化官 v2.0</span>
+        <span class="section-desc" data-audit-badge="evolution" style="margin-left:auto; color:var(--dim); font-size:12px"></span>
+      </div>
+      <div class="section-body" style="display:flex; flex-direction:column; gap:12px">
+        <div class="metric-row" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px">
+          <div class="metric-card"><div class="metric-label">视频数据</div><div class="metric-value" data-audit-metric="evolVideoMetrics">-</div><div class="metric-sub">回收样本</div></div>
+          <div class="metric-card"><div class="metric-label">土地成交</div><div class="metric-value" data-audit-metric="evolLandDeals">-</div><div class="metric-sub">追踪记录</div></div>
+          <div class="metric-card"><div class="metric-label">客户成交</div><div class="metric-value" data-audit-metric="evolCustomerDeals">-</div><div class="metric-sub">追踪记录</div></div>
+          <div class="metric-card"><div class="metric-label">白名单配置</div><div class="metric-value" data-audit-metric="evolConfigs" style="color:var(--accent)">-</div><div class="metric-sub">允许写入</div></div>
+        </div>
+
+        <div style="padding:10px 12px; background:rgba(74,222,128,0.08); border:1px solid rgba(74,222,128,0.25); border-radius:8px; font-size:12px; color:var(--dim)">
+          🔒 <b style="color:var(--accent)">安全策略</b>：Evolution 严格禁止修改代码/执行 Shell，仅允许写入 4 类白名单配置文件（prompts / weights / routing / policy）。
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="auditEvolAnalyze('video')">📊 分析视频选题</button>
+          <button class="btn btn-primary" onclick="auditEvolAnalyze('land')">🌾 分析土地成交</button>
+          <button class="btn btn-primary" onclick="auditEvolAnalyze('customer')">👤 分析客户成交</button>
+          <button class="btn btn-secondary" onclick="auditEvolGenerateProposals()">🧬 生成调权建议</button>
+        </div>
+        <div data-audit-slot="evolAnalysis" style="display:none; padding:12px; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border); font-size:13px"></div>
+
+        <div class="section-card" style="margin:8px 0 0 0">
+          <div class="section-header"><span class="section-label" style="font-size:13px">📋 白名单配置文件（可读，写入需辉哥审批）</span></div>
+          <div class="section-body">
+            <div data-audit-slot="evolConfigList" style="font-size:12px; line-height:1.8"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

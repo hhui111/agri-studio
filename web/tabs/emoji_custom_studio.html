@@ -1,0 +1,1140 @@
+<!-- 😺 表情包定制工坊（Emoji Custom Studio）页签 -->
+<div class="emoji-studio-container" style="padding: 18px 20px 40px; max-width: 1480px; margin: 0 auto; color: #f1f5f9;">
+
+  <!-- 顶部标题栏与全局快捷动作 -->
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); background: #1e293b; padding: 18px 22px; border-radius: 12px;">
+    <div>
+      <div style="display:flex; align-items:center; gap: 10px; flex-wrap:wrap;">
+        <h2 style="margin:0; font-size: 22px; font-weight: 700; color: #f8fafc;">
+          😺 动态表情包定制与量产工坊
+        </h2>
+        <span style="font-size: 12px; background: rgba(245, 158, 11, 0.18); color: #fbbf24; padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(245, 158, 11, 0.35); font-weight: 600;">
+          闲鱼 ¥85/套 · 单店 3000+ 单流水线
+        </span>
+        <span style="font-size: 12px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.3); font-weight: 600;">
+          Seedream 5.5 锁死五官 + 真透明通道 GIF
+        </span>
+        <span style="font-size: 12px; background: rgba(168, 85, 247, 0.18); color: #d8b4fe; padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(168, 85, 247, 0.4); font-weight: 600;">
+          🧙‍♂️ GPT Image 2.6 十邪修 & 预留 API 接口
+        </span>
+        <span style="font-size: 12px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.4); font-weight: 600;">
+          🟢 微信投稿 5 件套一键生成 + 7 路变现矩阵
+        </span>
+      </div>
+      <p style="margin: 8px 0 0 0; font-size: 13px; color: #cbd5e1; line-height: 1.5;">
+        全套 5 部教程开源实装：5大垂直人设 → 16/8张神梗+微信4字含义词 → 四拍动作拆解 → 2×2四宫格 & GPT Image 2.6 十邪修原生GIF（含预留API接口） → 真透明底/快慢双出切帧+微信投稿5件套 → 5项找茬质检 → 微信红线校验 & 7种变现矩阵
+      </p>
+    </div>
+    <div style="display:flex; gap: 10px; flex-wrap:wrap; align-items:center;">
+      <button type="button" class="btn btn-primary" onclick="scrollToEmojiSection('emStepGpt26')" style="padding: 8px 14px; font-size: 13px; background: #7e22ce; border-color: #9333ea; color: #ffffff; cursor:pointer; font-weight: 700;">
+        🧙‍♂️ GPT 2.6 十邪修 & 预留接口
+      </button>
+      <a href="/static/emoji_studio/xianyu/xianyu_emoji_listing_pack.zip" download="闲鱼表情包定制_5张主图+文案+保姆SOP教程.zip" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px; text-decoration: none; background: #e11d48; border-color: #e11d48; color: #ffffff; font-weight: 700;">
+        🐟 下载闲鱼上架资料包 (5主图+SOP)
+      </a>
+      <button type="button" class="btn btn-primary" onclick="scrollToEmojiSection('emXianyuNannySection')" style="padding: 8px 14px; font-size: 13px; background: #d97706; border-color: #d97706; color: #ffffff; cursor:pointer;">
+        📖 查看保姆级接单教程
+      </button>
+      <button type="button" class="btn btn-primary" onclick="initEmojiDesktopWorkspace()" style="padding: 8px 14px; font-size: 13px; background: #0284c7; border-color: #0284c7; color: #ffffff; cursor:pointer;">
+        📂 一键建文稿【我的表情包】工程目录
+      </button>
+      <button type="button" class="btn btn-primary" onclick="exportEmojiFullZip()" style="padding: 8px 14px; font-size: 13px; background: #16a34a; border-color: #16a34a; color: #ffffff; cursor:pointer;">
+        📦 打包下载全套资产 (.zip)
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="resetEmojiStudioSamples()" style="padding: 8px 14px; font-size: 13px; background: #334155; border: 1px solid rgba(255,255,255,0.2); color: #f8fafc; cursor:pointer;">
+        🔄 恢复金渐层实测样片
+      </button>
+    </div>
+  </div>
+
+  <!-- 文稿目录初始化反馈条 -->
+  <div id="emojiDesktopInitBanner" style="display:none; margin-bottom: 18px; padding: 12px 16px; border-radius: 10px; background: #064e3b; border: 1px solid #10b981; color: #ecfdf5; font-size: 13px;"></div>
+
+  <!-- 7步标准化量产流水线导航矩阵（点击可快速锚点跳转） -->
+  <div style="background: #1e293b; border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.08);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+      <div style="font-size: 14px; font-weight: 700; color: #f8fafc;">
+        🧭 表情包标准化 7 步量产流水线（解决连改3张就崩脸换人 & 局部微调痛点）
+      </div>
+      <div style="font-size: 12px; color: #94a3b8;">
+        点击任意环节卡片直达对应工作区 · 即梦 2K 图会员折后 6 积分/张，一轮 4 张仅 24 积分
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px;">
+      <div onclick="scrollToEmojiSection('emStep1')" style="background:#0f172a; padding:10px 12px; border-radius:8px; border:1px solid rgba(56,189,248,0.35); cursor:pointer;">
+        <div style="font-size:12px; font-weight:700; color:#38bdf8;">1. 人设立案</div>
+        <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">多角度锁死五官花纹配色</div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">提示词1 · Seedream 5.5</div>
+      </div>
+      <div onclick="scrollToEmojiSection('emStep2')" style="background:#0f172a; padding:10px 12px; border-radius:8px; border:1px solid rgba(168,85,247,0.35); cursor:pointer;">
+        <div style="font-size:12px; font-weight:700; color:#c084fc;">2. 需求挖掘</div>
+        <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">从聊天提炼16个秒回神梗</div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">提示词2 · 聊天AI/内置</div>
+      </div>
+      <div onclick="scrollToEmojiSection('emStep2')" style="background:#0f172a; padding:10px 12px; border-radius:8px; border:1px solid rgba(236,72,153,0.35); cursor:pointer;">
+        <div style="font-size:12px; font-weight:700; color:#f472b6;">3. 动作拆解</div>
+        <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">预备/爆发/余波/回落4拍</div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">提示词3 · 二维动画导演</div>
+      </div>
+      <div onclick="scrollToEmojiSection('emStep4')" style="background:#0f172a; padding:10px 12px; border-radius:8px; border:1px solid rgba(245,158,11,0.35); cursor:pointer;">
+        <div style="font-size:12px; font-weight:700; color:#fbbf24;">4. 宫格量产</div>
+        <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">1张图出4帧+透明底+出海</div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">提示词4 · 三把锁</div>
+      </div>
+      <div onclick="scrollToEmojiSection('emStep7')" style="background:#0f172a; padding:10px 12px; border-radius:8px; border:1px solid rgba(16,185,129,0.45); cursor:pointer;">
+        <div style="font-size:12px; font-weight:700; color:#34d399;">5. 自动切图拼GIF</div>
+        <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">1-2-3-4-3-2压进500KB</div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">make_gif.py 在线引擎</div>
+      </div>
+      <div onclick="scrollToEmojiSection('emStep5')" style="background:#0f172a; padding:10px 12px; border-radius:8px; border:1px solid rgba(59,130,246,0.35); cursor:pointer;">
+        <div style="font-size:12px; font-weight:700; color:#60a5fa;">6. 机器质检</div>
+        <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">5项找茬挑出穿帮细节</div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">提示词5 · 自动检测</div>
+      </div>
+      <div onclick="scrollToEmojiSection('emStep5')" style="background:#0f172a; padding:10px 12px; border-radius:8px; border:1px solid rgba(244,63,94,0.35); cursor:pointer;">
+        <div style="font-size:12px; font-weight:700; color:#fb7185;">7. 单格精修&变现</div>
+        <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">只修1格+闲鱼微信双变现</div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">提示词6 · 商业履约</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 环节 1：提示词 1 · 角色设定图（sheet.png） -->
+  <!-- ========================================================================= -->
+  <div id="emStep1" style="background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 22px; border: 1px solid rgba(255,255,255,0.08);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 16px;">
+      <div>
+        <h3 style="margin:0; font-size: 17px; color: #f8fafc; display:flex; align-items:center; gap: 8px;">
+          <span>🎨 第一步（提示词 1）：角色设定图 `sheet.png` —— 多角度锁死五官，连改 16 次都不走样</span>
+        </h3>
+        <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+          把正面、四分之三侧面、背面 + 4个头部特写（大笑/生气/大哭/震惊）+ 辨识锚点 + 4个主色块全画在一张 16:9 设定表上，相当于给全剧发定妆手册。
+        </div>
+      </div>
+      <div style="display:flex; gap: 8px;">
+        <button type="button" class="btn btn-secondary" onclick="switchEmojiSheetStyle('cartoon')" id="btnSheetStyleCartoon" style="padding: 5px 12px; font-size: 12px; background:#0284c7; color:#fff; border:1px solid #38bdf8; cursor:pointer;">
+          🖌️ Q版粗黑描边卡通风
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="switchEmojiSheetStyle('realistic')" id="btnSheetStyleRealistic" style="padding: 5px 12px; font-size: 12px; background:#0f172a; color:#cbd5e1; border:1px solid rgba(255,255,255,0.15); cursor:pointer;">
+          🐾 真猫写实毛发质感风 (铲屎官最爱)
+        </button>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px;">
+      <!-- 左侧：提示词 1 参数化装配器 -->
+      <div style="background: #0f172a; border-radius: 10px; padding: 16px; border: 1px solid rgba(255,255,255,0.06);">
+        <!-- 新增：5大高变现垂直人设一键切换条 -->
+        <div style="margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: #1e293b; border: 1px solid rgba(56,189,248,0.25);">
+          <div style="font-size: 12px; font-weight: 700; color: #38bdf8; margin-bottom: 6px;">
+            🔥 垂直赛道人设模板一键载入（教程铁律：越垂直的人群，赞赏率与定制复购越高！）：
+          </div>
+          <div style="display:flex; gap: 6px; flex-wrap:wrap;" id="emNichePresetBar">
+            <button type="button" onclick="applyEmojiNichePreset('golden_cat')" style="padding:4px 10px; font-size:11.5px; border-radius:5px; background:#0284c7; color:#fff; border:1px solid #38bdf8; cursor:pointer; font-weight:600;">🐱 金渐层摸鱼打工喵</button>
+            <button type="button" onclick="applyEmojiNichePreset('cyber_majiang')" style="padding:4px 10px; font-size:11.5px; border-radius:5px; background:#0f172a; color:#d8b4fe; border:1px solid rgba(168,85,247,0.4); cursor:pointer;">🥽 赛博护目镜猫·麻酱(GPT2.6同款)</button>
+            <button type="button" onclick="applyEmojiNichePreset('coder_shiba')" style="padding:4px 10px; font-size:11.5px; border-radius:5px; background:#0f172a; color:#93c5fd; border:1px solid rgba(59,130,246,0.4); cursor:pointer;">💻 程序员防秃改Bug柴犬</button>
+            <button type="button" onclick="applyEmojiNichePreset('sarcastic_frog')" style="padding:4px 10px; font-size:11.5px; border-radius:5px; background:#0f172a; color:#86efac; border:1px solid rgba(16,185,129,0.4); cursor:pointer;">🐸 职场阴阳怪气怨种蛙</button>
+            <button type="button" onclick="applyEmojiNichePreset('super_mom')" style="padding:4px 10px; font-size:11.5px; border-radius:5px; background:#0f172a; color:#f9a8d4; border:1px solid rgba(236,72,153,0.4); cursor:pointer;">🍼 带娃崩溃炸毛兔宝妈</button>
+            <button type="button" onclick="applyEmojiNichePreset('pixel_punk')" style="padding:4px 10px; font-size:11.5px; border-radius:5px; background:#0f172a; color:#67e8f9; border:1px solid rgba(6,182,212,0.45); cursor:pointer;">👾 像素赛博吗喽(pixel-gif同款)</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <label style="font-size: 12px; color: #cbd5e1;">起号模式：
+            <select id="emRoleOriginMode" onchange="buildEmojiPrompt1()" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 10px; border-radius:6px; font-size:13px;">
+              <option value="photo" selected>📸 客户宠物照/真人照转设定表 (传2~4张不同角度)</option>
+              <option value="original">✨ 从零设计原创表情包角色 (无照片直接写人设)</option>
+            </select>
+          </label>
+          <label style="font-size: 12px; color: #cbd5e1;" id="emPhotoCountWrap">上传参考照张数：
+            <select id="emPhotoCount" onchange="buildEmojiPrompt1()" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 10px; border-radius:6px; font-size:13px;">
+              <option value="4" selected>图1至图4 (实测4张不同角度最准)</option>
+              <option value="3">图1至图3 (3张不同角度)</option>
+              <option value="2">图1至图2 (2张不同角度)</option>
+              <option value="1">图1 (单张正面照)</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label style="font-size: 12px; color: #cbd5e1; display:block; margin-bottom:4px;">角色特征 / 原创人设描述：</label>
+          <input type="text" id="emRoleFeatureInput" oninput="buildEmojiPrompt1()" value="保留这只金渐层猫的【毛色分布、花纹位置、绿眼睛颜色、圆脸型和耳朵形状】，转化成 Q 版形象，头身比约 1:1" style="width:100%; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:8px 10px; border-radius:6px; font-size:13px;">
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label style="font-size: 12px; color: #fbbf24; display:block; margin-bottom:4px; font-weight:600;">
+            ⚓ 辨识锚点（核心命门：后面每一帧都要它出现，一眼判断角色有没有崩）：
+          </label>
+          <input type="text" id="emAnchorInput" oninput="buildEmojiPrompt1(); buildEmojiPrompt3(); buildEmojiPrompt4(); buildEmojiPrompt5();" value="左耳缺一个小角，脖子上挂一块蓝绳空白工牌" style="width:100%; background:#1e293b; border:1px solid rgba(245,158,11,0.45); color:#fef3c7; padding:8px 10px; border-radius:6px; font-size:13px;">
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size: 12px; color: #38bdf8; font-weight: 600;">📝 生成的【提示词 1 · 角色设定表】（即梦选 Seedream 5.5 · 比例 16:9 · 一次出4张）：</span>
+            <button type="button" class="btn btn-primary" onclick="copyEmojiText('emPrompt1Textarea', '提示词1·角色设定图')" style="padding: 4px 12px; font-size: 12px; background:#0284c7; border-color:#0284c7; color:#fff; cursor:pointer;">
+              📋 一键复制提示词 1
+            </button>
+          </div>
+          <textarea id="emPrompt1Textarea" rows="8" style="width:100%; background:#090d16; border:1px solid rgba(56,189,248,0.3); color:#e2e8f0; padding:10px; border-radius:6px; font-size:12.5px; line-height:1.55; font-family:monospace;"></textarea>
+        </div>
+      </div>
+
+      <!-- 右侧：设定表成品预览（支持切换卡通版 / 写实毛发版 / 自己上传设定表） -->
+      <div style="background: #0f172a; border-radius: 10px; padding: 16px; border: 1px solid rgba(255,255,255,0.06); display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+            <span style="font-size: 13px; font-weight: 600; color: #f8fafc;" id="emSheetPreviewLabel">🖼️ 定妆手册预览 (`sheet.png` · Q版卡通粗描边 vs 写实毛发版)：</span>
+            <label style="font-size: 12px; color: #38bdf8; cursor:pointer; background:rgba(56,189,248,0.12); padding:3px 10px; border-radius:5px; border:1px solid rgba(56,189,248,0.3);">
+              📤 上传我的 sheet.png
+              <input type="file" accept="image/*" style="display:none;" onchange="handleCustomSheetUpload(event)">
+            </label>
+          </div>
+          <div style="background:#090d16; border-radius:8px; padding:8px; text-align:center; border:1px solid rgba(255,255,255,0.08);">
+            <img id="emSheetPreviewImg" src="/static/emoji_studio/samples/sheet_combined.jpg" style="max-height: 270px; width: 100%; object-fit: contain; border-radius: 4px;" alt="角色设定表 sheet.png">
+          </div>
+        </div>
+        <div style="margin-top: 10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; color:#94a3b8;">
+          <span>💡 上排：正面 / 3/4侧面 / 背面（等高脚底对齐）· 下排：大笑 / 生气 / 大哭 / 震惊 + 右下角4色块</span>
+          <a href="/static/emoji_studio/samples/sheet.png" download="sheet.png" style="color:#38bdf8; text-decoration:none; font-weight:600;">⬇️ 下载示例 sheet.png</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 环节 2 & 3：提示词 2（爆款选题表） + 提示词 3（二维动画导演四拍拆解表） -->
+  <!-- ========================================================================= -->
+  <div id="emStep2" style="background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 22px; border: 1px solid rgba(255,255,255,0.08);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 14px;">
+      <div>
+        <h3 style="margin:0; font-size: 17px; color: #f8fafc;">
+          💡 第二 & 第三步（提示词 2 + 3）：从真实聊天提炼 16 个秒回神梗 + 二维动画导演「四拍法」分镜表
+        </h3>
+        <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+          好用的表情包补的是聊天里的缺口（打字太长、太正式、不好意思直说的时刻）。覆盖接话类、情绪类、收尾类、拒绝类（拒绝类至少3个，如「这得加钱」「我真不行」最值钱！）。
+        </div>
+      </div>
+      <div style="display:flex; gap: 8px;">
+        <button type="button" class="btn btn-primary" id="btnAiGenerateTopics" onclick="triggerEmojiAiTopics()" style="padding: 6px 14px; font-size: 12px; background: #9333ea; border-color: #9333ea; color: #fff; cursor:pointer;">
+          ⚡ AI 根据聊天上下文重生成 16 条分镜
+        </button>
+      </div>
+    </div>
+
+    <!-- 提示词 2 与 提示词 3 双栏折叠/并排面板 -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;">
+      <!-- 提示词 2：聊天缺口挖掘 -->
+      <div style="background: #0f172a; border-radius: 10px; padding: 14px; border: 1px solid rgba(168,85,247,0.25);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+          <span style="font-size: 13px; font-weight: 700; color: #c084fc;">🎯 提示词 2 · 爆款选题表（挖掘 16 个聊天缺口）</span>
+          <button type="button" class="btn btn-secondary" onclick="copyEmojiText('emPrompt2Textarea', '提示词2·爆款选题表')" style="padding: 3px 10px; font-size: 12px; background:#334155; color:#fff; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">
+            📋 复制提示词 2
+          </button>
+        </div>
+        <div style="margin-bottom: 8px;">
+          <input type="text" id="emChatContextInput" oninput="buildEmojiPrompt2()" value="打工人项目对接群、老友吃瓜吐槽群；常聊改方案、周五派活、八卦吃瓜；说话风格嘴硬心软带点自嘲" placeholder="粘贴脱敏聊天记录，或描述常聊的群、话题、说话风格..." style="width:100%; background:#1e293b; border:1px solid rgba(255,255,255,0.15); color:#f8fafc; padding:6px 10px; border-radius:6px; font-size:12px;">
+        </div>
+        <textarea id="emPrompt2Textarea" rows="6" style="width:100%; background:#090d16; border:1px solid rgba(168,85,247,0.3); color:#e2e8f0; padding:8px; border-radius:6px; font-size:12px; line-height:1.5; font-family:monospace;"></textarea>
+      </div>
+
+      <!-- 提示词 3：动作拆解表 -->
+      <div style="background: #0f172a; border-radius: 10px; padding: 14px; border: 1px solid rgba(236,72,153,0.25);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+          <span style="font-size: 13px; font-weight: 700; color: #f472b6;">🎬 提示词 3 · 动作拆解表（预备 → 爆发 → 余波 → 回落 四拍循环）</span>
+          <button type="button" class="btn btn-secondary" onclick="copyEmojiText('emPrompt3Textarea', '提示词3·动作拆解表')" style="padding: 3px 10px; font-size: 12px; background:#334155; color:#fff; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">
+            📋 复制提示词 3
+          </button>
+        </div>
+        <div style="font-size: 11.5px; color: #94a3b8; margin-bottom: 8px;">
+          铁律：只写画得出来的肢体角度、眼睛形状、嘴型、道具位置（生图模型听不懂“很生动”，但听得懂“右前爪抬到耳朵高度”），且第4帧回落接近第1帧！
+        </div>
+        <textarea id="emPrompt3Textarea" rows="6" style="width:100%; background:#090d16; border:1px solid rgba(236,72,153,0.3); color:#e2e8f0; padding:8px; border-radius:6px; font-size:12px; line-height:1.5; font-family:monospace;"></textarea>
+      </div>
+    </div>
+
+    <!-- 16条分镜分类筛选与交互表格 -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom: 10px;">
+      <div style="display:flex; gap: 6px; flex-wrap:wrap;" id="emCategoryFilterBar">
+        <button type="button" onclick="filterEmojiStoryboards('ALL')" data-cat="ALL" class="em-cat-btn" style="padding:4px 12px; font-size:12px; border-radius:6px; background:#0284c7; color:#fff; border:1px solid #38bdf8; cursor:pointer; font-weight:600;">全部神梗 (16)</button>
+        <button type="button" onclick="filterEmojiStoryboards('PACK8')" data-cat="PACK8" class="em-cat-btn" style="padding:4px 12px; font-size:12px; border-radius:6px; background:#0f172a; color:#6ee7b7; border:1px solid rgba(16,185,129,0.45); cursor:pointer; font-weight:600;">⚡ 8张极速过审包 (首套推荐)</button>
+        <button type="button" onclick="filterEmojiStoryboards('拒绝类')" data-cat="拒绝类" class="em-cat-btn" style="padding:4px 12px; font-size:12px; border-radius:6px; background:#0f172a; color:#fca5a5; border:1px solid rgba(248,113,113,0.35); cursor:pointer;">🚫 拒绝类 · 最值钱 (4)</button>
+        <button type="button" onclick="filterEmojiStoryboards('情绪类')" data-cat="情绪类" class="em-cat-btn" style="padding:4px 12px; font-size:12px; border-radius:6px; background:#0f172a; color:#fde047; border:1px solid rgba(250,204,21,0.35); cursor:pointer;">😂 情绪类 (4)</button>
+        <button type="button" onclick="filterEmojiStoryboards('接话类')" data-cat="接话类" class="em-cat-btn" style="padding:4px 12px; font-size:12px; border-radius:6px; background:#0f172a; color:#93c5fd; border:1px solid rgba(96,165,250,0.35); cursor:pointer;">💬 接话类 (4)</button>
+        <button type="button" onclick="filterEmojiStoryboards('收尾类')" data-cat="收尾类" class="em-cat-btn" style="padding:4px 12px; font-size:12px; border-radius:6px; background:#0f172a; color:#86efac; border:1px solid rgba(74,222,128,0.35); cursor:pointer;">👋 收尾类 (4)</button>
+      </div>
+      <div style="display:flex; align-items:center; gap: 8px; flex-wrap:wrap;">
+        <div style="font-size: 12px; color: #38bdf8;" id="emMeaningWordStatusBadge">
+          ✅ 微信4字含义词检测：16/16 全部 ≤4字且无重复（用户打字输入法自动联想弹窗！）
+        </div>
+        <button type="button" onclick="autoMapWechatMeaningWords()" style="padding:3px 10px; font-size:11.5px; border-radius:5px; background:#065f46; color:#ecfdf5; border:1px solid #10b981; cursor:pointer; font-weight:600;">
+          🔧 智能映射4字高频联想词(防撞词)
+        </button>
+        <button type="button" onclick="copyWechatMeaningWordTable()" style="padding:3px 10px; font-size:11.5px; border-radius:5px; background:#334155; color:#f8fafc; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">
+          📋 复制微信后台16条含义词清单
+        </button>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto; max-height: 400px; overflow-y:auto; border:1px solid rgba(255,255,255,0.1); border-radius:8px; background:#0f172a;">
+      <table style="width:100%; border-collapse:collapse; font-size:12px; text-align:left; color:#e2e8f0;">
+        <thead style="position:sticky; top:0; background:#1e293b; color:#f8fafc; z-index:2; border-bottom:1px solid rgba(255,255,255,0.15);">
+          <tr>
+            <th style="padding:9px 10px; width:46px;">序号</th>
+            <th style="padding:9px 10px; width:68px;">分类</th>
+            <th style="padding:9px 10px; width:96px;">画面短句</th>
+            <th style="padding:9px 10px; width:108px; color:#34d399;">微信含义词(≤4字)</th>
+            <th style="padding:9px 10px; width:165px;">聊天缺口场景</th>
+            <th style="padding:9px 10px;">第1帧 · 预备 (反方向蓄力)</th>
+            <th style="padding:9px 10px;">第2帧 · 爆发 (动作最夸张)</th>
+            <th style="padding:9px 10px;">第3帧 · 余波 (惯性甩动)</th>
+            <th style="padding:9px 10px;">第4帧 · 回落 (接回第1帧)</th>
+            <th style="padding:9px 10px; width:105px; text-align:center;">操作</th>
+          </tr>
+        </thead>
+        <tbody id="emStoryboardTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 环节 4：提示词 4 · 四宫格出图（三把锁 + 透明静态版 + 英文出海版） -->
+  <!-- ========================================================================= -->
+  <div id="emStep4" style="background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 22px; border: 1px solid rgba(255,255,255,0.08);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 14px;">
+      <div>
+        <h3 style="margin:0; font-size: 17px; color: #f8fafc;">
+          🔲 第四步（提示词 4）：2×2 四宫格一次出 4 帧（身份锁 + 版式锁 + 文字锁 · 生成次数仅需 1/4）
+        </h3>
+        <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+          同一张画布里的 4 个角色天然统一不闪烁！同时内置「透明背景静态/微信封面图标版」与「英文/多语言出海直接换字版」。
+        </div>
+      </div>
+      <div style="display:flex; gap: 8px; flex-wrap:wrap;">
+        <button type="button" onclick="switchPrompt4Mode('grid')" id="btnP4ModeGrid" style="padding:5px 12px; font-size:12px; border-radius:6px; background:#d97706; color:#fff; border:1px solid #fbbf24; cursor:pointer; font-weight:600;">
+          🔲 标准 2×2 四宫格动图版
+        </button>
+        <button type="button" onclick="switchPrompt4Mode('transparent')" id="btnP4ModeTrans" style="padding:5px 12px; font-size:12px; border-radius:6px; background:#0f172a; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">
+          💎 透明底静态表情 / 微信封面图标版
+        </button>
+        <button type="button" onclick="switchPrompt4Mode('english')" id="btnP4ModeEn" style="padding:5px 12px; font-size:12px; border-radius:6px; background:#0f172a; color:#cbd5e1; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">
+          🌍 顺手做英文出海版 (OMG Legend)
+        </button>
+        <button type="button" onclick="copyAll16GridPrompts()" style="padding:5px 12px; font-size:12px; border-radius:6px; background:#0284c7; color:#fff; border:1px solid #38bdf8; cursor:pointer;">
+          📚 一键复制全套16条四宫格提示词
+        </button>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+      <!-- 左侧：当前选中表情的 4 帧编辑与提示词 4 输出 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(255,255,255,0.06);">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+          <label style="font-size:12px; color:#fbbf24; font-weight:600;">当前短句（中文文字锁）：
+            <input type="text" id="emP4Phrase" oninput="buildEmojiPrompt4()" value="卧槽牛逼" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(245,158,11,0.4); color:#fef3c7; padding:6px 10px; border-radius:6px; font-size:13px; font-weight:700;">
+          </label>
+          <label style="font-size:12px; color:#38bdf8; font-weight:600;">英文出海短句（英文文字锁）：
+            <input type="text" id="emP4EnPhrase" oninput="buildEmojiPrompt4()" value="OMG Legend" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(56,189,248,0.4); color:#e0f2fe; padding:6px 10px; border-radius:6px; font-size:13px; font-weight:700;">
+          </label>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
+          <label style="font-size:11.5px; color:#cbd5e1;">左上 · 第1帧【预备】：
+            <input type="text" id="emP4F1" oninput="buildEmojiPrompt4()" style="width:100%; margin-top:3px; background:#1e293b; border:1px solid rgba(255,255,255,0.15); color:#f8fafc; padding:5px 8px; border-radius:5px; font-size:12px;">
+          </label>
+          <label style="font-size:11.5px; color:#cbd5e1;">右上 · 第2帧【爆发】：
+            <input type="text" id="emP4F2" oninput="buildEmojiPrompt4()" style="width:100%; margin-top:3px; background:#1e293b; border:1px solid rgba(255,255,255,0.15); color:#f8fafc; padding:5px 8px; border-radius:5px; font-size:12px;">
+          </label>
+          <label style="font-size:11.5px; color:#cbd5e1;">左下 · 第3帧【余波】：
+            <input type="text" id="emP4F3" oninput="buildEmojiPrompt4()" style="width:100%; margin-top:3px; background:#1e293b; border:1px solid rgba(255,255,255,0.15); color:#f8fafc; padding:5px 8px; border-radius:5px; font-size:12px;">
+          </label>
+          <label style="font-size:11.5px; color:#cbd5e1;">右下 · 第4帧【回落】：
+            <input type="text" id="emP4F4" oninput="buildEmojiPrompt4()" style="width:100%; margin-top:3px; background:#1e293b; border:1px solid rgba(255,255,255,0.15); color:#f8fafc; padding:5px 8px; border-radius:5px; font-size:12px;">
+          </label>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:12px; color:#fbbf24; font-weight:600;" id="emP4OutputTitle">📝 生成的【提示词 4 · 2×2 四宫格出图】（在即梦上传 sheet.png 作为图1）：</span>
+          <button type="button" class="btn btn-primary" onclick="copyEmojiText('emPrompt4Textarea', '提示词4·宫格出图')" style="padding:4px 12px; font-size:12px; background:#d97706; border-color:#d97706; color:#fff; cursor:pointer;">
+            📋 复制提示词 4
+          </button>
+        </div>
+        <textarea id="emPrompt4Textarea" rows="8" style="width:100%; background:#090d16; border:1px solid rgba(245,158,11,0.35); color:#e2e8f0; padding:10px; border-radius:6px; font-size:12.5px; line-height:1.55; font-family:monospace;"></textarea>
+      </div>
+
+      <!-- 右侧：三把锁原理图解 + 四宫格样张切换展示 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(255,255,255,0.06); display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+            <span style="font-size:13px; font-weight:600; color:#f8fafc;">🖼️ 2×2 四宫格标准样片（点击切换查看不同神梗）：</span>
+            <div style="display:flex; gap:4px;">
+              <button type="button" onclick="previewSampleGrid('01_wocaoniubi')" style="padding:3px 8px; font-size:11px; border-radius:4px; background:#1e293b; color:#38bdf8; border:1px solid rgba(56,189,248,0.3); cursor:pointer;">卧槽牛逼</button>
+              <button type="button" onclick="previewSampleGrid('02_guoyuzhalie')" style="padding:3px 8px; font-size:11px; border-radius:4px; background:#1e293b; color:#fbbf24; border:1px solid rgba(245,158,11,0.3); cursor:pointer;">过于炸裂</button>
+              <button type="button" onclick="previewSampleGrid('03_zhedejiaqian')" style="padding:3px 8px; font-size:11px; border-radius:4px; background:#1e293b; color:#f472b6; border:1px solid rgba(244,114,182,0.3); cursor:pointer;">这得加钱(写实)</button>
+              <button type="button" onclick="previewSampleGrid('04_omg_legend')" style="padding:3px 8px; font-size:11px; border-radius:4px; background:#1e293b; color:#34d399; border:1px solid rgba(52,211,153,0.3); cursor:pointer;">OMG Legend</button>
+            </div>
+          </div>
+          <div style="background:#090d16; border-radius:8px; padding:8px; text-align:center; border:1px solid rgba(255,255,255,0.08);">
+            <img id="emStep4GridPreview" src="/static/emoji_studio/samples/grid_01_wocaoniubi.png" style="max-height: 245px; width:100%; object-fit:contain; border-radius:4px;" alt="2x2四宫格样片">
+          </div>
+        </div>
+        <div style="margin-top:10px; display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; font-size:11.5px;">
+          <div style="background:#1e293b; padding:8px; border-radius:6px; border-left:3px solid #38bdf8;">
+            <b style="color:#38bdf8;">🔒 身份锁管不换脸</b><br>
+            <span style="color:#cbd5e1;">外形、配色、描边与设定图完全一致，锚点四格必现</span>
+          </div>
+          <div style="background:#1e293b; padding:8px; border-radius:6px; border-left:3px solid #fbbf24;">
+            <b style="color:#fbbf24;">📐 版式锁管动图不抖</b><br>
+            <span style="color:#cbd5e1;">严格2×2无分隔线无边框，四格脚底同一高度居中</span>
+          </div>
+          <div style="background:#1e293b; padding:8px; border-radius:6px; border-left:3px solid #34d399;">
+            <b style="color:#34d399;">🔤 文字锁管字不跳</b><br>
+            <span style="color:#cbd5e1;">四格顶部同字同位置同字号，黑字加白色粗描边</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 新增核心武器库：GPT Image 2.6 原生动图 & 10 大 GIF 邪修玩法（含预留 API 接口配置舱） -->
+  <!-- ========================================================================= -->
+  <div id="emStepGpt26" style="background: linear-gradient(145deg, #1e1b4b 0%, #1e293b 100%); border-radius: 12px; padding: 20px; margin-bottom: 22px; border: 2px solid rgba(168, 85, 247, 0.45);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 14px;">
+      <div>
+        <h3 style="margin:0; font-size: 18px; color: #f8fafc; display:flex; align-items:center; gap: 8px; flex-wrap:wrap;">
+          <span>🧙‍♂️ GPT Image 2.6 原生 GIF 动图引擎 & 10 大「邪修玩法」武器库</span>
+          <span style="font-size: 11.5px; background: rgba(168,85,247,0.25); color: #e9d5ff; padding: 2px 9px; border-radius: 5px; border: 1px solid rgba(168,85,247,0.5);">
+            已预留官方 API 接口 · 支持跨对话角色锁 + ChatGPT 两步法原生出 GIF
+          </span>
+        </h3>
+        <div style="font-size: 12px; color: #cbd5e1; margin-top: 4px;">
+          完整收录《史上最全 GPT Image 2.6 10 大 GIF 邪修玩法》与《猫咪 GIF 投稿微信表情商店》：阿德曼黏土定格、吗喽砸键盘、3D糖果贴纸、公众号1400×260透明引导条、手绘Loading、体素崩解等！
+        </div>
+      </div>
+      <div id="emGpt26ApiStatusBadge" style="font-size: 12px; background: rgba(245,158,11,0.2); color: #fde68a; padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(245,158,11,0.45); font-weight: 600;">
+        🔌 API 预留接口就绪（待官方开放 Key 即可无缝直连 · 当前自动输出双步原生指令）
+      </div>
+    </div>
+
+    <!-- 10 大邪修玩法快捷选择矩阵 -->
+    <div style="margin-bottom: 14px;">
+      <div style="font-size: 12px; font-weight: 700; color: #d8b4fe; margin-bottom: 6px;">
+        🔥 点击切换 10 大 GIF 邪修玩法模板（自动联动当前角色设定、辨识锚点与画面短句）：
+      </div>
+      <div id="emGpt26PlayButtonsBar" style="display:grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px;">
+      <!-- 左栏：两步法原生 GIF 提示词（Step 1 原生出 GIF + Step 2 Code Interpreter 压 240x240 <=500KB） -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(168,85,247,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div>
+            <span style="font-size:13px; font-weight:700; color:#e9d5ff;" id="emGpt26ActivePlayTitle">🎬 当前选中：玩法 1 · 阿德曼黏土定格动画风表情包</span>
+            <span id="emGpt26ActivePlayMeta" style="margin-left:8px; font-size:11px; color:#38bdf8; background:rgba(56,189,248,0.15); padding:2px 8px; border-radius:4px;">1:1 (240×240) · 8fps 定格抽帧</span>
+          </div>
+          <button type="button" onclick="copyEmojiText('emGpt26Step1Textarea', 'GPT Image 2.6 Step1 原生GIF提示词')" style="padding:4px 12px; font-size:12px; background:#9333ea; color:#fff; border:none; border-radius:5px; cursor:pointer; font-weight:600;">
+            📋 复制 Step 1 原生 GIF 提示词
+          </button>
+        </div>
+
+        <textarea id="emGpt26Step1Textarea" rows="5" style="width:100%; background:#090d16; border:1px solid rgba(168,85,247,0.35); color:#f1f5f9; padding:9px; border-radius:6px; font-size:12px; line-height:1.5; font-family:monospace; margin-bottom:10px;"></textarea>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:12px; font-weight:700; color:#34d399;">🐍 Step 2 · ChatGPT 内置 Python (Code Interpreter) 自动转 240×240 真透明 ≤500KB 指令：</span>
+          <button type="button" onclick="copyEmojiText('emGpt26Step2Textarea', 'Step2 Code Interpreter 压制指令')" style="padding:3px 10px; font-size:11.5px; background:#10b981; color:#052e16; font-weight:700; border:none; border-radius:5px; cursor:pointer;">
+            📋 复制 Step 2 压包指令
+          </button>
+        </div>
+        <textarea id="emGpt26Step2Textarea" rows="4" style="width:100%; background:#090d16; border:1px solid rgba(16,185,129,0.35); color:#a7f3d0; padding:8px; border-radius:6px; font-size:11.5px; line-height:1.45; font-family:monospace;"></textarea>
+      </div>
+
+      <!-- 右栏：GPT Image 2.6 预留 API 接口配置舱与请求预览 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(56,189,248,0.3); display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="font-size:13px; font-weight:700; color:#38bdf8; margin-bottom:8px;">
+            🔌 GPT Image 2.6 预留 API 网关配置舱（待官方开放 API 后填入 Key 即刻激活）
+          </div>
+          <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:8px; margin-bottom:8px;">
+            <label style="font-size:11.5px; color:#cbd5e1;">API Base URL (OpenAI 兼容网关)：
+              <input type="text" id="emGpt26BaseUrl" value="https://api.openai.com/v1" style="width:100%; margin-top:3px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:5px 8px; border-radius:5px; font-size:12px;">
+            </label>
+            <label style="font-size:11.5px; color:#cbd5e1;">模型代号 (Model)：
+              <select id="emGpt26Model" onchange="triggerGpt26Build(false)" style="width:100%; margin-top:3px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:5px 8px; border-radius:5px; font-size:12px;">
+                <option value="gpt-image-2.6" selected>gpt-image-2.6 (原生GIF旗舰)</option>
+                <option value="gpt-image-2.6-flare">gpt-image-2.6-flare (极速版)</option>
+                <option value="gpt-image-1">gpt-image-1 (向下兼容)</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:8px; margin-bottom:10px;">
+            <label style="font-size:11.5px; color:#cbd5e1;">预留 API Key (可选，未填自动走指令模式)：
+              <input type="password" id="emGpt26ApiKey" placeholder="sk-... (暂未开放可留空)" style="width:100%; margin-top:3px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:5px 8px; border-radius:5px; font-size:12px;">
+            </label>
+            <label style="font-size:11.5px; color:#fbbf24; font-weight:600;">跨对话角色记忆锁 (Character Tag)：
+              <input type="text" id="emGpt26CharTag" oninput="triggerGpt26Build(false)" value="@majiang_cat" style="width:100%; margin-top:3px; background:#1e293b; border:1px solid rgba(245,158,11,0.4); color:#fef3c7; padding:5px 8px; border-radius:5px; font-size:12px; font-weight:700;">
+            </label>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <button type="button" onclick="saveGpt26ApiConfig()" style="flex:1; padding:6px 10px; font-size:12px; border-radius:6px; background:#334155; color:#f8fafc; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">
+              💾 保存预留接口配置
+            </button>
+            <button type="button" onclick="triggerGpt26Build(true)" style="flex:1.3; padding:6px 10px; font-size:12px; border-radius:6px; background:#7e22ce; color:#ffffff; border:1px solid #a855f7; cursor:pointer; font-weight:700;">
+              ⚡ 测试预留接口 / 刷新原生 GIF 载荷
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">📡 预留接口请求载荷预览 (`POST /v1/images/generations`)：</div>
+          <pre id="emGpt26PayloadPreview" style="margin:0; background:#090d16; color:#38bdf8; padding:8px; border-radius:6px; font-size:11px; font-family:monospace; max-height:92px; overflow-y:auto; border:1px solid rgba(56,189,248,0.25);"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新增：GPT Image 2.6 三大静态王炸新能力 + 双引擎黄金搞钱组合策略看板 -->
+    <div style="margin-top: 14px; display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px;">
+      <div style="background:#0f172a; border-radius:10px; padding:14px; border:1px solid rgba(56,189,248,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span style="font-size:12.5px; font-weight:700; color:#38bdf8;">⚡ GPT Image 2.6 三大静态王炸新能力（跨窗口角色锁 / 外贸工业引出线拆解图 / 纯矢量 SVG 源码直出）：</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" onclick="selectGpt26StaticPower('char_lock')" style="padding:3px 8px; font-size:11px; border-radius:4px; background:#1e293b; color:#e9d5ff; border:1px solid rgba(168,85,247,0.4); cursor:pointer;">① @角色标签建档</button>
+            <button type="button" onclick="selectGpt26StaticPower('callout_diagram')" style="padding:3px 8px; font-size:11px; border-radius:4px; background:#1e293b; color:#fde047; border:1px solid rgba(250,204,21,0.4); cursor:pointer;">② 外贸/工业引出线拆解图</button>
+            <button type="button" onclick="selectGpt26StaticPower('svg_vector')" style="padding:3px 8px; font-size:11px; border-radius:4px; background:#1e293b; color:#6ee7b7; border:1px solid rgba(16,185,129,0.4); cursor:pointer;">③ 纯矢量 SVG 源码直出</button>
+            <button type="button" onclick="copyEmojiText('emGpt26StaticPowerTextarea', 'GPT 2.6 静态新能力提示词')" style="padding:3px 10px; font-size:11px; border-radius:4px; background:#0284c7; color:#fff; border:none; cursor:pointer; font-weight:700;">📋 复制</button>
+          </div>
+        </div>
+        <textarea id="emGpt26StaticPowerTextarea" rows="4" style="width:100%; background:#090d16; border:1px solid rgba(56,189,248,0.3); color:#e2e8f0; padding:8px; border-radius:6px; font-size:11.5px; line-height:1.45; font-family:monospace;"></textarea>
+      </div>
+
+      <div style="background:#0f172a; border-radius:10px; padding:14px; border:1px solid rgba(245,158,11,0.35); font-size:12px; color:#cbd5e1; line-height:1.55;">
+        <div style="font-size:13px; font-weight:700; color:#fbbf24; margin-bottom:6px;">
+          📊 教程实测结论：Seedream 5.5 vs GPT Image 2.6 黄金组合策略
+        </div>
+        <div>● <b>GPT Image 2.6 单次成本约 $0.20 (¥1.45/张)</b>，且连续对话改图超过 3 轮后人脸/花纹容易漂移；<b>最适合单张高溢价商单</b>（如黏土定格动画、公众号 <code>1400×260</code> 尾图、外贸产品 2.5D 爆炸拆解图、PPT 折线图）。</div>
+        <div style="margin-top:4px;">● <b>即梦 Seedream 5.5 会员折后仅 6 积分/张 (几毛钱)</b>，配合本页 <code>sheet.png</code> + <code>2×2 四宫格三把锁</code> 连跑 16 轮不换脸；<b>最适合闲鱼 ¥85/套 16 张走量角色定制单</b>！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 环节 7（核心生产力引擎）：全自动切图拼 GIF 工作台（自动压进微信 500KB 审核门禁） -->
+  <!-- ========================================================================= -->
+  <div id="emStep7" style="background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 22px; border: 2px solid rgba(16, 185, 129, 0.4);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 16px;">
+      <div>
+        <h3 style="margin:0; font-size: 18px; color: #f8fafc; display:flex; align-items:center; gap: 8px;">
+          <span>⚡ 第五步（核心引擎）：一键切四宫格拼 GIF + 微信投稿配套 6 件套全自动生成台</span>
+        </h3>
+        <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+          支持真透明通道抠底（保留眼白与白描边，适配微信深色模式）、同动作快慢放双出（80ms狂喜 + 200ms没电）、公众号 1400×260 超窄引导尾图合成，以及一键导出微信投稿 6 件套！
+        </div>
+      </div>
+      <div style="display:flex; gap: 8px;">
+        <button type="button" onclick="runEmojiMakeWechatKit()" id="btnRunWechatKit" style="padding:6px 12px; font-size:12px; border-radius:6px; background:#d97706; color:#fff; border:1px solid #fbbf24; cursor:pointer; font-weight:700;">
+          🎁 一键生成微信投稿配套 6 件套
+        </button>
+        <button type="button" onclick="toggleEmojiScriptModal()" style="padding:6px 12px; font-size:12px; border-radius:6px; background:#0f172a; color:#38bdf8; border:1px solid rgba(56,189,248,0.4); cursor:pointer; font-weight:600;">
+          📜 查看/复制 make_gif_v3 透明底开源脚本
+        </button>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 0.95fr 1.05fr; gap: 20px;">
+      <!-- 左栏：上传四宫格 + 切帧参数设置 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(255,255,255,0.06);">
+        <div id="emGridDropZone" onclick="document.getElementById('emGridFileInput').click()" style="border: 2px dashed rgba(16, 185, 129, 0.45); border-radius: 8px; padding: 22px; text-align: center; cursor: pointer; background: rgba(6, 78, 59, 0.18); margin-bottom: 14px;">
+          <input type="file" id="emGridFileInput" accept="image/*" multiple style="display:none;" onchange="handleEmojiGridFilesSelect(event)">
+          <div style="font-size: 30px; margin-bottom: 6px;">✂️</div>
+          <div style="font-size: 14px; color: #ecfdf5; font-weight: 600;" id="emUploadStatusTitle">点击选择或拖拽 1~16 张 2×2 四宫格图片至此</div>
+          <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">支持 PNG / JPG / WEBP（不传图直接点下方按钮可实测内置 4 张样片切帧）</div>
+        </div>
+
+        <!-- 快捷选样片测试条 -->
+        <div style="margin-bottom: 14px; display:flex; align-items:center; gap: 6px; flex-wrap:wrap;">
+          <span style="font-size:12px; color:#94a3b8;">快速切单张样片：</span>
+          <button type="button" onclick="runEmojiMakeGif('01_wocaoniubi')" style="padding:4px 10px; font-size:12px; border-radius:5px; background:#1e293b; color:#f8fafc; border:1px solid rgba(255,255,255,0.15); cursor:pointer;">🔥 切「卧槽牛逼」</button>
+          <button type="button" onclick="runEmojiMakeGif('02_guoyuzhalie')" style="padding:4px 10px; font-size:12px; border-radius:5px; background:#1e293b; color:#f8fafc; border:1px solid rgba(255,255,255,0.15); cursor:pointer;">💥 切「过于炸裂」</button>
+          <button type="button" onclick="runEmojiMakeGif('03_zhedejiaqian')" style="padding:4px 10px; font-size:12px; border-radius:5px; background:#1e293b; color:#f8fafc; border:1px solid rgba(255,255,255,0.15); cursor:pointer;">💰 切「这得加钱」</button>
+          <button type="button" onclick="runEmojiMakeGif('04_omg_legend')" style="padding:4px 10px; font-size:12px; border-radius:5px; background:#1e293b; color:#f8fafc; border:1px solid rgba(255,255,255,0.15); cursor:pointer;">🌍 切「OMG Legend」</button>
+        </div>
+
+        <!-- 切帧参数网格 -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+          <label style="font-size:12px; color:#cbd5e1;">输出尺寸 / 画幅模式 (SIZE)：
+            <select id="emGifSize" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 8px; border-radius:6px; font-size:12.5px;">
+              <option value="240" selected>240 × 240 (微信表情官方标准)</option>
+              <option value="300">300 × 300 (高清社群动图)</option>
+              <option value="480">480 × 480 (超清展示版)</option>
+              <option value="1400260">1400 × 260 (公众号文末「点个在看」超窄引导动图 · 玩法4)</option>
+              <option value="640360">640 × 360 (16:9 宽屏 PPT/产品拆解动图 · 玩法6/8)</option>
+            </select>
+          </label>
+          <label style="font-size:12px; color:#cbd5e1;">每帧停留毫秒 (DELAY)：
+            <select id="emGifDelay" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 8px; border-radius:6px; font-size:12.5px;">
+              <option value="80">80 ms (极速快放·鬼畜狂喜感)</option>
+              <option value="100">100 ms (节奏偏快·干脆有劲)</option>
+              <option value="120" selected>120 ms (make_gif.py 黄金标准)</option>
+              <option value="150">150 ms (节奏偏慢·看清细节)</option>
+              <option value="200">200 ms (慢放模式·心累没电感)</option>
+            </select>
+          </label>
+          <label style="font-size:12px; color:#cbd5e1;">帧序列循环模式：
+            <select id="emGifLoopMode" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 8px; border-radius:6px; font-size:12.5px;">
+              <option value="pingpong" selected>1-2-3-4-3-2 来回循环 (6帧·最丝滑)</option>
+              <option value="forward">1-2-3-4 正向循环 (4帧·体积更小)</option>
+            </select>
+          </label>
+          <label style="font-size:12px; color:#cbd5e1;">对齐与裁切引擎：
+            <select id="emGifAlignMode" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 8px; border-radius:6px; font-size:12.5px;">
+              <option value="v2" selected>make_gif_v2 (16:9居中裁方+脚底防抖对齐)</option>
+              <option value="v1">make_gif 原版 (严格等分切图)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- 新增：真透明通道抠底 & 同动作快慢双出 开关 -->
+        <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px; padding:8px 10px; border-radius:6px; background:#1e293b; border:1px solid rgba(16,185,129,0.3);">
+          <label style="font-size:12px; color:#6ee7b7; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px;">
+            <input type="checkbox" id="emGifTransparentBg" checked>
+            ✨ 边缘漫水抠除白底 → 输出真透明通道 GIF（适配微信深色模式，完好保留眼白与白描边！）
+          </label>
+          <label style="font-size:12px; color:#fde047; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px;">
+            <input type="checkbox" id="emGifDualSpeed">
+            ⚡ 开启「同动作快慢放双出」（同时产出 80ms 快放狂喜版 + 200ms 慢放没电版，8个动作直接凑齐16张！）
+          </label>
+        </div>
+
+        <button type="button" id="btnRunMakeGif" onclick="runEmojiMakeGif()" style="width:100%; padding:10px 16px; font-size:14px; font-weight:700; border-radius:8px; background:#10b981; color:#052e16; border:none; cursor:pointer;">
+          🚀 一键切帧合成 240×240 动态 GIF（自动压进微信 500KB）
+        </button>
+
+        <!-- 终端输出日志模拟窗 -->
+        <div style="margin-top:12px;">
+          <div style="font-size:11.5px; color:#94a3b8; margin-bottom:4px;">🖥️ `python3 make_gif.py` 切帧压制实时输出日志：</div>
+          <pre id="emMakeGifTerminalLog" style="margin:0; background:#090d16; color:#34d399; padding:10px; border-radius:6px; font-size:12px; font-family:monospace; line-height:1.5; max-height:110px; overflow-y:auto; border:1px solid rgba(16,185,129,0.25);">gif/01_wocaoniubi.gif  106KB  128色  OK
+gif/02_guoyuzhalie.gif  133KB  128色  OK
+gif/03_zhedejiaqian.gif  106KB  128色  OK
+gif/04_omg_legend.gif  76KB  128色  OK</pre>
+        </div>
+      </div>
+
+      <!-- 右栏：切出的 4 帧分解预览 + 合成动态 GIF 预览 + 白/黑/红三底色毛边检测台 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(255,255,255,0.06); display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:700; color:#f8fafc;" id="emActiveGifTitle">🎬 当前动图成品预览：01 · 卧槽牛逼</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:11.5px; color:#94a3b8;">底色检验（测透明底毛边）：</span>
+              <button type="button" onclick="setEmojiPreviewBg('#ffffff')" style="padding:2px 8px; font-size:11px; border-radius:4px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; cursor:pointer; font-weight:600;">白底</button>
+              <button type="button" onclick="setEmojiPreviewBg('#090d16')" style="padding:2px 8px; font-size:11px; border-radius:4px; background:#090d16; color:#f8fafc; border:1px solid #475569; cursor:pointer;">黑底</button>
+              <button type="button" onclick="setEmojiPreviewBg('#991b1b')" style="padding:2px 8px; font-size:11px; border-radius:4px; background:#991b1b; color:#ffffff; border:1px solid #f87171; cursor:pointer;">红底</button>
+            </div>
+          </div>
+
+          <!-- 主 GIF 动图 + 拆解 4 帧同屏对比 -->
+          <div style="display:grid; grid-template-columns: 200px 1fr; gap: 14px; align-items:center;">
+            <div id="emGifStageBox" style="background:#ffffff; border-radius:10px; padding:12px; text-align:center; border:2px solid #10b981;">
+              <img id="emLiveGifImg" src="/static/emoji_studio/samples/gif_01_wocaoniubi.gif" style="width:168px; height:168px; object-fit:contain; display:block; margin:0 auto;" alt="240x240动态GIF">
+              <div id="emLiveGifBadge" style="margin-top:8px; font-size:11.5px; font-weight:700; color:#065f46; background:#d1fae5; border-radius:4px; padding:2px 6px;">
+                240×240 · 105.7KB · 128色 OK
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">🎞️ 四宫格切出的 4 个关键帧（按 1→2→3→4→3→2 循环合成）：</div>
+              <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px;" id="emSlicedFramesRow">
+                <div style="background:#1e293b; padding:6px; border-radius:6px; text-align:center;">
+                  <img id="emFrameImg1" src="/static/emoji_studio/samples/frame_01_wocaoniubi_1.png" style="width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; border-radius:4px;">
+                  <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">第1帧·预备</div>
+                </div>
+                <div style="background:#1e293b; padding:6px; border-radius:6px; text-align:center;">
+                  <img id="emFrameImg2" src="/static/emoji_studio/samples/frame_01_wocaoniubi_2.png" style="width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; border-radius:4px;">
+                  <div style="font-size:11px; color:#fbbf24; margin-top:4px;">第2帧·爆发</div>
+                </div>
+                <div style="background:#1e293b; padding:6px; border-radius:6px; text-align:center;">
+                  <img id="emFrameImg3" src="/static/emoji_studio/samples/frame_01_wocaoniubi_3.png" style="width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; border-radius:4px;">
+                  <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">第3帧·余波</div>
+                </div>
+                <div style="background:#1e293b; padding:6px; border-radius:6px; text-align:center;">
+                  <img id="emFrameImg4" src="/static/emoji_studio/samples/frame_01_wocaoniubi_4.png" style="width:100%; aspect-ratio:1/1; object-fit:contain; background:#fff; border-radius:4px;">
+                  <div style="font-size:11px; color:#34d399; margin-top:4px;">第4帧·回落</div>
+                </div>
+              </div>
+              <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                <a id="emDownloadCleanGifBtn" href="/static/emoji_studio/samples/gif_01_wocaoniubi.gif" download="01_卧槽牛逼_240x240.gif" class="btn btn-primary" style="padding:6px 12px; font-size:12px; background:#10b981; border-color:#10b981; color:#052e16; font-weight:700; text-decoration:none;">
+                  ⬇️ 下载高清 GIF (付款后发客户)
+                </a>
+                <a id="emDownloadWatermarkGifBtn" href="/static/emoji_studio/samples/gif_01_wocaoniubi.gif" download="预览带水印_01.gif" class="btn btn-secondary" style="padding:6px 12px; font-size:12px; background:#334155; border:1px solid rgba(255,255,255,0.2); color:#f8fafc; text-decoration:none;">
+                  🛡️ 下载带水印预览 GIF (先发闲鱼买家防白嫖)
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 批量切出的 GIF 画廊列表 -->
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <div style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;">📦 已生成的动态表情包画廊（点击切换查看帧详情）：</div>
+            <div id="emGifGalleryGrid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新增：微信表情开放平台投稿配套 6 件套全自动生成与专属提示词舱 -->
+    <div id="emWechatKitPanel" style="margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: #0f172a; border: 1px solid rgba(245, 158, 11, 0.35);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 10px;">
+        <div>
+          <span style="font-size: 13.5px; font-weight: 700; color: #fbbf24;">
+            🎁 微信表情商店投稿配套「6 件套」全自动裁切与透明底生成舱（含艺术家头像）
+          </span>
+          <span style="margin-left:8px; font-size: 11.5px; color: #94a3b8;">
+            自动剥离顶部文字、漫水抠除白底、截取50×50正脸大头图标、合成750×400纯画无字横幅、赞赏图与艺术家头像！
+          </span>
+        </div>
+        <button type="button" onclick="runEmojiMakeWechatKit()" style="padding:5px 12px; font-size:12px; border-radius:6px; background:#d97706; color:#fff; border:none; cursor:pointer; font-weight:700;">
+          ⚡ 重新从当前选中样片/上传图生成 6 件套
+        </button>
+      </div>
+      <div id="emWechatKitGrid" style="display:grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px;"></div>
+
+      <!-- 微信配套图专属 AI 独立生图提示词一键复制条（对应教程2 & 教程3） -->
+      <div style="background:#1e293b; border-radius:8px; padding:10px 12px; border:1px solid rgba(56,189,248,0.25);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+          <span style="font-size:12px; font-weight:700; color:#38bdf8;">🎨 想要单独用 AI 精绘微信配套图？点击切换复制专属生图提示词（自动联动当前角色设定）：</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" onclick="switchWechatCompanionPrompt('banner')" style="padding:3px 9px; font-size:11px; border-radius:4px; background:#0f172a; color:#fbbf24; border:1px solid rgba(245,158,11,0.4); cursor:pointer;">🖼️ 750×400 无字横幅提示词</button>
+            <button type="button" onclick="switchWechatCompanionPrompt('guide')" style="padding:3px 9px; font-size:11px; border-radius:4px; background:#0f172a; color:#f472b6; border:1px solid rgba(244,114,182,0.4); cursor:pointer;">🐟 赞赏引导图(伸爪讨鱼干)</button>
+            <button type="button" onclick="switchWechatCompanionPrompt('thanks')" style="padding:3px 9px; font-size:11px; border-radius:4px; background:#0f172a; color:#34d399; border:1px solid rgba(52,211,153,0.4); cursor:pointer;">💖 赞赏致谢图(抱鱼眯眼笑)</button>
+            <button type="button" onclick="switchWechatCompanionPrompt('cover')" style="padding:3px 9px; font-size:11px; border-radius:4px; background:#0f172a; color:#93c5fd; border:1px solid rgba(59,130,246,0.4); cursor:pointer;">💎 240封面 & 50正脸图标</button>
+            <button type="button" onclick="copyEmojiText('emWechatCompanionPromptTextarea', '微信配套图专属提示词')" style="padding:3px 10px; font-size:11px; border-radius:4px; background:#0284c7; color:#fff; border:none; cursor:pointer; font-weight:700;">📋 复制提示词</button>
+          </div>
+        </div>
+        <textarea id="emWechatCompanionPromptTextarea" rows="2" style="width:100%; background:#090d16; border:1px solid rgba(56,189,248,0.25); color:#e2e8f0; padding:6px 8px; border-radius:5px; font-size:11.5px; font-family:monospace;"></textarea>
+      </div>
+    </div>
+
+    <!-- 折叠面板：开源脚本 make_gif.py / make_gif_v2.py / make_gif_v3_transparent.py -->
+    <div id="emScriptDrawer" style="display:none; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12);">
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+        <div style="background:#090d16; padding:12px; border-radius:8px; border:1px solid rgba(56,189,248,0.3);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:700; color:#38bdf8;">🐍 原版 `make_gif.py`（PDF 第18页原版）</span>
+            <button type="button" onclick="copyEmojiText('emCodeMakeGifV1', 'make_gif.py 脚本')" style="padding:2px 8px; font-size:11px; background:#0284c7; color:#fff; border:none; border-radius:4px; cursor:pointer;">📋 复制代码</button>
+          </div>
+          <textarea id="emCodeMakeGifV1" rows="10" readonly style="width:100%; background:#050811; color:#a7f3d0; border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:8px; font-size:11px; font-family:monospace;"></textarea>
+        </div>
+
+        <div style="background:#090d16; padding:12px; border-radius:8px; border:1px solid rgba(16,185,129,0.3);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:700; color:#34d399;">🚀 对齐版 `make_gif_v2.py`（脚底防抖对齐）</span>
+            <button type="button" onclick="copyEmojiText('emCodeMakeGifV2', 'make_gif_v2.py 对齐版脚本')" style="padding:2px 8px; font-size:11px; background:#10b981; color:#052e16; font-weight:700; border:none; border-radius:4px; cursor:pointer;">📋 复制代码</button>
+          </div>
+          <textarea id="emCodeMakeGifV2" rows="10" readonly style="width:100%; background:#050811; color:#fde68a; border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:8px; font-size:11px; font-family:monospace;"></textarea>
+        </div>
+
+        <div style="background:#090d16; padding:12px; border-radius:8px; border:1px solid rgba(168,85,247,0.4);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:700; color:#d8b4fe;">💎 真透明通道版 `make_gif_v3_transparent.py`</span>
+            <button type="button" onclick="copyEmojiText('emCodeMakeGifV3', 'make_gif_v3_transparent.py 脚本')" style="padding:2px 8px; font-size:11px; background:#9333ea; color:#fff; font-weight:700; border:none; border-radius:4px; cursor:pointer;">📋 复制代码</button>
+          </div>
+          <textarea id="emCodeMakeGifV3" rows="10" readonly style="width:100%; background:#050811; color:#e9d5ff; border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:8px; font-size:11px; font-family:monospace;"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 环节 5 & 6：提示词 5（AI 自动质检 5 项找茬） + 提示词 6（单格手术级精修 & 进阶） -->
+  <!-- ========================================================================= -->
+  <div id="emStep5" style="background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 22px; border: 1px solid rgba(255,255,255,0.08);">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+      <!-- 左栏：提示词 5 · AI 自动质检（5项找茬） -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(59,130,246,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom: 10px;">
+          <h3 style="margin:0; font-size: 16px; color: #60a5fa;">
+            🔍 第六步（提示词 5）：AI 自动质检 —— 5 项找茬挑出穿帮细节
+          </h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" onclick="runEmojiQaCheck()" id="btnRunQaCheck" style="padding:4px 12px; font-size:12px; border-radius:6px; background:#2563eb; color:#fff; border:none; cursor:pointer; font-weight:600;">
+              🔎 立即执行四宫格 5 项质检
+            </button>
+            <button type="button" onclick="copyEmojiText('emPrompt5Textarea', '提示词5·AI自动质检')" style="padding:4px 10px; font-size:12px; border-radius:6px; background:#334155; color:#fff; border:1px solid rgba(255,255,255,0.2); cursor:pointer;">
+              📋 复制提示词 5
+            </button>
+          </div>
+        </div>
+
+        <div style="font-size:12px; color:#94a3b8; margin-bottom:8px;">
+          16 张四宫格共 64 帧，拿 `sheet.png`（图1）和四宫格（图2）逐格对照检查：1.身份锚点 2.脚底位置 3.文字一致 4.无分隔线 5.第4格接回第1格。
+        </div>
+
+        <textarea id="emPrompt5Textarea" rows="6" style="width:100%; background:#090d16; border:1px solid rgba(59,130,246,0.3); color:#e2e8f0; padding:8px; border-radius:6px; font-size:12px; line-height:1.45; font-family:monospace; margin-bottom:10px;"></textarea>
+
+        <!-- 质检结果表格展示 -->
+        <div id="emQaResultBox" style="background:#090d16; border-radius:8px; padding:10px; border:1px solid rgba(255,255,255,0.08);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12.5px; font-weight:700; color:#f8fafc;">📊 四宫格逐格找茬报告：</span>
+            <span id="emQaConclusionBadge" style="font-size:12px; font-weight:700; padding:2px 10px; border-radius:4px; background:#065f46; color:#ecfdf5;">结论：通过</span>
+          </div>
+          <table style="width:100%; border-collapse:collapse; font-size:11.5px; color:#cbd5e1;">
+            <thead>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.12); color:#94a3b8;">
+                <th style="padding:5px 6px; text-align:left; width:95px;">格子位置</th>
+                <th style="padding:5px 6px; text-align:left;">5项找茬诊断详情</th>
+                <th style="padding:5px 6px; text-align:right; width:95px;">处理方式</th>
+              </tr>
+            </thead>
+            <tbody id="emQaTableBody"></tbody>
+          </table>
+          <div id="emQaSummaryText" style="margin-top:8px; font-size:12px; color:#34d399;"></div>
+        </div>
+      </div>
+
+      <!-- 右栏：提示词 6 · 单格精准修改 + 电商 SKU 改色 + 10轮极限压测 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(244,63,94,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom: 10px;">
+          <h3 style="margin:0; font-size: 16px; color: #fb7185;">
+            手术级精修（提示词 6）：客户说只改一格，就只动这一格！
+          </h3>
+          <div style="display:flex; gap:4px;">
+            <button type="button" onclick="switchStep6Tab('cell')" id="btnS6Cell" style="padding:3px 9px; font-size:11.5px; border-radius:5px; background:#e11d48; color:#fff; border:none; cursor:pointer; font-weight:600;">🎯 单格精修</button>
+            <button type="button" onclick="switchStep6Tab('ecommerce')" id="btnS6Ecom" style="padding:3px 9px; font-size:11.5px; border-radius:5px; background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.15); cursor:pointer;">🛍️ 电商SKU改色</button>
+            <button type="button" onclick="switchStep6Tab('stress')" id="btnS6Stress" style="padding:3px 9px; font-size:11.5px; border-radius:5px; background:#1e293b; color:#cbd5e1; border:1px solid rgba(255,255,255,0.15); cursor:pointer;">🔥 10轮不换脸压测</button>
+          </div>
+        </div>
+
+        <!-- 子面板 A：提示词 6 单格精准修改 -->
+        <div id="emS6PanelCell">
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:8px;">
+            接定制单最常遇到改稿：上传 `grids/` 里的 PNG 原图（比例必须与原图一致如 16:9），或用即梦「局部重绘」圈出钞票输入“换成美金”（仅扣1积分，0抽卡）！
+          </div>
+          <div style="display:grid; grid-template-columns: 110px 1fr; gap:8px; margin-bottom:8px;">
+            <label style="font-size:12px; color:#cbd5e1;">只修改格子：
+              <select id="emP6TargetCell" onchange="buildEmojiPrompt6()" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 8px; border-radius:6px; font-size:12px;">
+                <option value="右下" selected>【右下】第4格</option>
+                <option value="左下">【左下】第3格</option>
+                <option value="右上">【右上】第2格</option>
+                <option value="左上">【左上】第1格</option>
+              </select>
+            </label>
+            <label style="font-size:12px; color:#cbd5e1;">具体修改动作/道具描述：
+              <input type="text" id="emP6ModifyDesc" oninput="buildEmojiPrompt6()" value="猫爪上方的金色硬币换成一小叠粉色钞票，猫的嘴角咧开、露出得意的笑" style="width:100%; margin-top:4px; background:#1e293b; border:1px solid rgba(244,63,94,0.4); color:#ffe4e6; padding:6px 10px; border-radius:6px; font-size:12px;">
+            </label>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:12px; color:#fb7185; font-weight:600;">📝 生成的【提示词 6 · 单格精准修改】（改完覆盖 grids 原图跑 `make_gif_v2.py`）：</span>
+            <button type="button" onclick="copyEmojiText('emPrompt6Textarea', '提示词6·单格精准修改')" style="padding:3px 10px; font-size:12px; background:#e11d48; color:#fff; border:none; border-radius:5px; cursor:pointer;">📋 复制提示词 6</button>
+          </div>
+          <textarea id="emPrompt6Textarea" rows="6" style="width:100%; background:#090d16; border:1px solid rgba(244,63,94,0.35); color:#e2e8f0; padding:8px; border-radius:6px; font-size:12px; line-height:1.5; font-family:monospace;"></textarea>
+        </div>
+
+        <!-- 子面板 B：进阶 · 电商商品图 SKU 锁死主体改色/改字 -->
+        <div id="emS6PanelEcom" style="display:none;">
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:8px;">
+            同一套“锁死主体、只改一处”方法可直接接电商商品图 SKU 改色与卖点改字单！交图前逐一核对保持不变项（杯盖、Logo位置、光影）：
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+            <input type="text" id="emEcomItem" oninput="buildEmojiEcomPrompt()" value="杯身颜色从【玫红色】改成【炫酷黑】" placeholder="要修改的SKU属性..." style="background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 10px; border-radius:6px; font-size:12px;">
+            <input type="text" id="emEcomKeep" oninput="buildEmojiEcomPrompt()" value="杯子的形状、Logo 的位置和样式、杯盖、材质质感、拍摄角度、光影和背景" placeholder="保持不变的要素..." style="background:#1e293b; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:6px 10px; border-radius:6px; font-size:12px;">
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:12px; color:#38bdf8; font-weight:600;">🛍️ 电商 SKU 改色/改字提示词：</span>
+            <button type="button" onclick="copyEmojiText('emEcomPromptTextarea', '电商SKU改色提示词')" style="padding:3px 10px; font-size:12px; background:#0284c7; color:#fff; border:none; border-radius:5px; cursor:pointer;">📋 复制电商提示词</button>
+          </div>
+          <textarea id="emEcomPromptTextarea" rows="5" style="width:100%; background:#090d16; border:1px solid rgba(56,189,248,0.35); color:#e2e8f0; padding:8px; border-radius:6px; font-size:12px; line-height:1.5; font-family:monospace;"></textarea>
+        </div>
+
+        <!-- 子面板 C：十一、极限压测（同一只猫连换 10 个表情看 Seedream 5.5 会不会换脸） -->
+        <div id="emS6PanelStress" style="display:none;">
+          <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;">
+            10轮极限压测：第0轮画正面平静白底图，之后连换 10 个表情（大笑/生气/大哭/震惊/眯眼微笑/委屈/得意/犯困/害羞/无语）：
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+            <select id="emStressRoundSelect" onchange="buildEmojiStressPrompt()" style="background:#1e293b; border:1px solid rgba(255,255,255,0.2); color:#fbbf24; padding:5px 10px; border-radius:6px; font-size:12px; font-weight:600;">
+              <option value="大笑：眯眼，嘴巴张大">第1轮 · 大笑</option>
+              <option value="生气：眉头紧锁，龇牙鼓腮">第2轮 · 生气</option>
+              <option value="大哭：眼泪狂飙，嘴巴扁平大张">第3轮 · 大哭</option>
+              <option value="震惊：瞳孔地震，嘴巴张成O型">第4轮 · 震惊</option>
+              <option value="眯眼微笑：眼睛弯成月牙，嘴角温柔上扬">第5轮 · 眯眼微笑</option>
+              <option value="委屈：眼眶含泪，耳朵耷拉，瘪嘴">第6轮 · 委屈</option>
+              <option value="得意：歪嘴坏笑，单侧挑眉">第7轮 · 得意</option>
+              <option value="犯困：半闭眼打哈欠，鼻涕泡">第8轮 · 犯困</option>
+              <option value="害羞：脸颊两团红晕，眼神闪躲">第9轮 · 害羞</option>
+              <option value="无语：翻白眼，满头黑线，嘴角抽搐">第10轮 · 无语</option>
+            </select>
+            <button type="button" onclick="copyEmojiText('emStressPromptTextarea', '10轮极限压测提示词')" style="padding:4px 10px; font-size:12px; background:#d97706; color:#fff; border:none; border-radius:5px; cursor:pointer;">📋 复制压测提示词</button>
+          </div>
+          <textarea id="emStressPromptTextarea" rows="3" style="width:100%; background:#090d16; border:1px solid rgba(245,158,11,0.35); color:#e2e8f0; padding:8px; border-radius:6px; font-size:11.5px; font-family:monospace; margin-bottom:6px;"></textarea>
+          <img src="/static/emoji_studio/samples/stress_test_10rounds.jpg" style="width:100%; max-height:125px; object-fit:contain; border-radius:6px; background:#090d16;" alt="10轮压测对比">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 环节 10：两路搞钱实战舱（闲鱼 ¥85/套 卖 3000 单接单话术 + 微信表情开放平台上架规范） -->
+  <!-- ========================================================================= -->
+  <div id="emStep10" style="background: #1e293b; border-radius: 12px; padding: 20px; border: 1px solid rgba(255,255,255,0.08);">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 14px;">
+      <div>
+        <h3 style="margin:0; font-size: 17px; color: #f8fafc;">
+          💰 第七步（两路搞钱）：微信表情开放平台上架引流 + 闲鱼 ¥85~500/套 定制接单履约中心
+        </h3>
+        <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+          微信上架不仅吃赞赏分成，更是能被搜到的作品集与留联系方式接单入口；闲鱼/小红书接宠物、情侣萌娃、小店吉祥物定制单，复购与转介绍极高！
+        </div>
+      </div>
+      <span style="font-size:12px; background:rgba(239,68,68,0.18); color:#fca5a5; padding:4px 10px; border-radius:6px; border:1px solid rgba(239,68,68,0.4); font-weight:600;">
+        🚨 版权红线铁律：只接客户本人/自家宠物照片与原创角色（儿童照须家长本人同意），明星/动漫/品牌形象一概不接！
+      </span>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+      <!-- 左栏：闲鱼 3 大黄金客群定价 + 4 步标准接单话术一键复制 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-size:13.5px; font-weight:700; color:#fbbf24; margin-bottom:10px;">
+          🐟 闲鱼 / 小红书定制接单价格带与标准履约话术
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-bottom:12px; font-size:11.5px;">
+          <div style="background:#1e293b; padding:8px; border-radius:6px;">
+            <b style="color:#38bdf8;">🐾 养宠铲屎官 (¥85~100)</b>
+            <div style="color:#cbd5e1; margin-top:3px;">拿客户猫狗多角度照片做设定表，可选Q版或写实毛发版</div>
+          </div>
+          <div style="background:#1e293b; padding:8px; border-radius:6px;">
+            <b style="color:#f472b6;">👶 情侣与宝妈 (¥99~150)</b>
+            <div style="color:#cbd5e1; margin-top:3px;">结合平时口头禅做专属神梗，孩子照片须家长本人同意</div>
+          </div>
+          <div style="background:#1e293b; padding:8px; border-radius:6px;">
+            <b style="color:#34d399;">🧋 小店/企业吉祥物 (¥200~500)</b>
+            <div style="color:#cbd5e1; margin-top:3px;">奶茶店/宠物店/美甲店IP全套16张动图，发顾客群促活</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="background:#1e293b; padding:10px 12px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div style="font-size:12px; color:#e2e8f0;">
+              <b style="color:#38bdf8;">① 首响采图+挖口头禅话术：</b>“亲！请发2~4张宝贝不同角度清晰照片，顺便发几句您平时最爱说的口头禅或聊天截图（可打码），我给您量身定制专属神回复！”
+            </div>
+            <button type="button" onclick="copyEmojiScriptText(1)" style="padding:4px 10px; font-size:11.5px; background:#0284c7; color:#fff; border:none; border-radius:4px; white-space:nowrap; cursor:pointer;">📋 复制</button>
+          </div>
+          <div style="background:#1e293b; padding:10px 12px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div style="font-size:12px; color:#e2e8f0;">
+              <b style="color:#fbbf24;">② 定妆表确认话术（防返工）：</b>“亲，这是为您定制的多角度定妆设定表（含Q版与写实毛发版），您看花纹、眼神和工牌小配饰满意吗？确认定妆后我们立马进16张动图量产！”
+            </div>
+            <button type="button" onclick="copyEmojiScriptText(2)" style="padding:4px 10px; font-size:11.5px; background:#0284c7; color:#fff; border:none; border-radius:4px; white-space:nowrap; cursor:pointer;">📋 复制</button>
+          </div>
+          <div style="background:#1e293b; padding:10px 12px; border-radius:6px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div style="font-size:12px; color:#e2e8f0;">
+              <b style="color:#34d399;">③ 终稿交付+转介绍话术：</b>“全套16张240×240微信标准动图（已压进500KB以内）+透明底头像已打包发您！微信里直接添加到表情即可秒发，朋友问起欢迎推荐呀~”
+            </div>
+            <button type="button" onclick="copyEmojiScriptText(3)" style="padding:4px 10px; font-size:11.5px; background:#0284c7; color:#fff; border:none; border-radius:4px; white-space:nowrap; cursor:pointer;">📋 复制</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右栏：微信表情开放平台上架规范速查 & 文案一键生成 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(255,255,255,0.06);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:13.5px; font-weight:700; color:#34d399;">🟢 微信表情开放平台上架规范与商品文案生成</span>
+          <button type="button" onclick="generateEmojiListingCopy()" style="padding:4px 10px; font-size:12px; background:#10b981; color:#052e16; font-weight:700; border:none; border-radius:5px; cursor:pointer;">
+            ✨ 生成上架文案 & 闲鱼宝贝详情
+          </button>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; margin-bottom:10px; font-size:11px; text-align:center;">
+          <div style="background:#1e293b; padding:6px; border-radius:5px;">
+            <div style="color:#38bdf8; font-weight:700;">表情主图 (8/16/24张)</div>
+            <div style="color:#cbd5e1;">240×240 GIF ≤500KB</div>
+          </div>
+          <div style="background:#1e293b; padding:6px; border-radius:5px; border:1px solid rgba(248,113,113,0.4);">
+            <div style="color:#fbbf24; font-weight:700;">详情页横幅 (红线!)</div>
+            <div style="color:#fca5a5; font-weight:600;">750×400 纯画严禁有字</div>
+          </div>
+          <div style="background:#1e293b; padding:6px; border-radius:5px;">
+            <div style="color:#f472b6; font-weight:700;">表情封面图</div>
+            <div style="color:#cbd5e1;">240×240 透明无字PNG</div>
+          </div>
+          <div style="background:#1e293b; padding:6px; border-radius:5px;">
+            <div style="color:#34d399; font-weight:700;">聊天页图标</div>
+            <div style="color:#cbd5e1;">50×50 正脸大头透明PNG</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <span style="font-size:12px; color:#cbd5e1;">📝 闲鱼高转化商品标题 + 详情页文案 + 微信上架简介：</span>
+          <button type="button" onclick="copyEmojiText('emListingCopyTextarea', '闲鱼与微信上架文案')" style="padding:3px 10px; font-size:11.5px; background:#334155; color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:4px; cursor:pointer;">📋 一键复制文案</button>
+        </div>
+        <textarea id="emListingCopyTextarea" rows="5" style="width:100%; background:#090d16; border:1px solid rgba(16,185,129,0.3); color:#e2e8f0; padding:8px; border-radius:6px; font-size:12px; line-height:1.5; margin-bottom:10px;"></textarea>
+
+        <!-- 新增：微信表情商店投稿红线实时校验器 -->
+        <div style="background:#1e293b; border-radius:8px; padding:10px 12px; border:1px solid rgba(52,211,153,0.35);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12px; font-weight:700; color:#6ee7b7;">🛡️ 微信表情开放平台投稿字数红线实时校验器</span>
+            <span id="emWechatRedlineOverallBadge" style="font-size:11px; padding:2px 8px; border-radius:4px; background:#065f46; color:#ecfdf5; font-weight:700;">全部合规 ✅</span>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+            <label style="font-size:11px; color:#cbd5e1;">
+              <div style="display:flex; justify-content:space-between;"><span>专辑名称 (红线 ≤8字)：</span><b id="emCntAlbumName" style="color:#34d399;">6/8 ✅</b></div>
+              <input type="text" id="emInputAlbumName" oninput="validateWechatSubmissionRedlines()" value="麻酱赛博猫日常" style="width:100%; margin-top:3px; background:#0f172a; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:4px 8px; border-radius:4px; font-size:12px;">
+            </label>
+            <label style="font-size:11px; color:#cbd5e1;">
+              <div style="display:flex; justify-content:space-between;"><span>版权署名 (红线 ≤10字)：</span><b id="emCntCopyright" style="color:#34d399;">5/10 ✅</b></div>
+              <input type="text" id="emInputCopyright" oninput="validateWechatSubmissionRedlines()" value="LaoW工坊" style="width:100%; margin-top:3px; background:#0f172a; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:4px 8px; border-radius:4px; font-size:12px;">
+            </label>
+            <label style="font-size:11px; color:#cbd5e1;">
+              <div style="display:flex; justify-content:space-between;"><span>赞赏引导语 (红线 5~15字)：</span><b id="emCntGuideWord" style="color:#34d399;">10字 ✅</b></div>
+              <input type="text" id="emInputGuideWord" oninput="validateWechatSubmissionRedlines()" value="投喂麻酱，续点算力！" style="width:100%; margin-top:3px; background:#0f172a; border:1px solid rgba(255,255,255,0.18); color:#fef3c7; padding:4px 8px; border-radius:4px; font-size:12px;">
+            </label>
+            <label style="font-size:11px; color:#cbd5e1;">
+              <div style="display:flex; justify-content:space-between;"><span>专辑介绍 (红线 ≤80字)：</span><b id="emCntIntro" style="color:#34d399;">36/80 ✅</b></div>
+              <input type="text" id="emInputAlbumIntro" oninput="validateWechatSubmissionRedlines()" value="一只戴着橘色护目镜、嘴硬心软的打工猫，专治群聊词穷与带薪摸鱼时刻！" style="width:100%; margin-top:3px; background:#0f172a; border:1px solid rgba(255,255,255,0.18); color:#f8fafc; padding:4px 8px; border-radius:4px; font-size:12px;">
+            </label>
+          </div>
+          <div style="font-size:11px; color:#fde68a; line-height:1.5; background:#090d16; padding:6px 8px; border-radius:5px;">
+            ⚠️ <b>投稿3大铁律</b>：① 注册必选<b>「个人账号」</b>（企业号无法开通赞赏！）；② 首套必选<b>「免费表情+勾选赞赏」</b>（付费10微信豆需已有1套上架且3个月无违规）；③ 后台绑定<b>「个人视频号」</b>吃双端互链流量！
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新增：AI 表情包 7 种搞钱变现方式全景矩阵（源自《7种变现方式》教程） -->
+    <div style="margin-top: 18px; padding: 16px; border-radius: 10px; background: #0f172a; border: 1px solid rgba(168, 85, 247, 0.3);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom: 10px;">
+        <span style="font-size: 14px; font-weight: 700; color: #e9d5ff;">
+          💎 《AI 表情包搞钱全攻略》7 种变现渠道全景矩阵（一套资产 · 七鱼多吃）
+        </span>
+        <span style="font-size: 11.5px; color: #94a3b8;">
+          建议路径：先上微信免费赞赏包攒作品集 → 同步挂闲鱼 ¥85 定制单 → 切 9:16 短视频发抖音/小红书引流
+        </span>
+      </div>
+      <div id="emMonetization7Grid" style="display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;"></div>
+
+      <!-- 新增：3大真实玩家对标模型 + 矩阵定投收益计算器（源自教程5《7种变现方式》） -->
+      <div style="display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px;">
+        <div style="background:#1e293b; border-radius:8px; padding:12px; border:1px solid rgba(56,189,248,0.25);">
+          <div style="font-size:12.5px; font-weight:700; color:#38bdf8; margin-bottom:8px;">
+            🏆 教程拆解 3 大真实搞钱玩家对标模型（点击卡片一键载入同款人设与策略）：
+          </div>
+          <div id="emMonetization3BenchmarksGrid" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <div style="background:#1e293b; border-radius:8px; padding:12px; border:1px solid rgba(16,185,129,0.35);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:12.5px; font-weight:700; color:#34d399;">🧮 表情包副业月度收益 & 复利管道测算器</span>
+            <span style="font-size:11px; color:#fde047;">微信赞赏真实转化率 2%~3% (0抽成)</span>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px; font-size:11.5px; color:#cbd5e1;">
+            <label>已定投上架套数 (套)：
+              <input type="number" id="emCalcSets" value="10" min="1" max="100" oninput="calcEmojiMonthlyRevenue()" style="width:100%; margin-top:2px; background:#0f172a; border:1px solid rgba(255,255,255,0.2); color:#f8fafc; padding:4px 8px; border-radius:4px;">
+            </label>
+            <label>单套月均下载量 (次)：
+              <input type="number" id="emCalcDownloads" value="10000" step="1000" min="500" oninput="calcEmojiMonthlyRevenue()" style="width:100%; margin-top:2px; background:#0f172a; border:1px solid rgba(255,255,255,0.2); color:#f8fafc; padding:4px 8px; border-radius:4px;">
+            </label>
+            <label>闲鱼/私域月定制单 (¥85/单)：
+              <input type="number" id="emCalcXianyuOrders" value="15" min="0" oninput="calcEmojiMonthlyRevenue()" style="width:100%; margin-top:2px; background:#0f172a; border:1px solid rgba(255,255,255,0.2); color:#fbbf24; padding:4px 8px; border-radius:4px;">
+            </label>
+            <label>小红书¥9.9合集+商单 (元/月)：
+              <input type="number" id="emCalcSocialIncome" value="800" step="100" min="0" oninput="calcEmojiMonthlyRevenue()" style="width:100%; margin-top:2px; background:#0f172a; border:1px solid rgba(255,255,255,0.2); color:#f472b6; padding:4px 8px; border-radius:4px;">
+            </label>
+          </div>
+          <div id="emCalcResultBanner" style="background:#090d16; padding:10px; border-radius:6px; border:1px solid rgba(52,211,153,0.4); font-size:12px; color:#ecfdf5; line-height:1.55;"></div>
+        </div>
+      </div>
+
+      <!-- 新增：微信表情开放平台提交前 10 项防驳回交互式自检表（综合麻酱、杰哥、Stanley 三篇踩坑实录） -->
+      <div style="margin-top: 14px; background:#1e293b; border-radius:8px; padding:12px 14px; border:1px solid rgba(245,158,11,0.35);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span style="font-size:13px; font-weight:700; color:#fbbf24;">
+            ☑️ 微信表情开放平台 (sticker.weixin.qq.com) 提交审核前 10 项防驳回自检表
+          </span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="emChecklistProgressBadge" style="font-size:11.5px; padding:2px 10px; border-radius:4px; background:#065f46; color:#ecfdf5; font-weight:700;">已核对 10/10 项 · 可安全提审 🎉</span>
+            <button type="button" onclick="toggleAllWechatChecklist(true)" style="padding:2px 8px; font-size:11px; border-radius:4px; background:#334155; color:#fff; border:none; cursor:pointer;">全选通过</button>
+          </div>
+        </div>
+        <div id="emWechat10ChecklistGrid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;"></div>
+      </div>
+    </div>
+
+    <!-- 新增：闲鱼 5 张 1080×1080 轮播主图预览与下载 + 接单实操保姆级 SOP 教程 -->
+    <div id="emXianyuNannySection" style="margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.12);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom: 14px;">
+        <div>
+          <h4 style="margin:0; font-size: 16px; color: #fbbf24;">
+            🖼️ 闲鱼标准 5 张轮播主图（1080×1080 正方形高清图 · 已同步生成至文稿 `~/Documents/我的表情包/闲鱼上架资料包/`）
+          </h4>
+          <div style="font-size: 12px; color: #94a3b8; margin-top: 3px;">
+            按顺序上传这 5 张图到闲鱼：首图抓眼球 → 图2展示Q版/写实双画风 → 图3讲透四拍丝滑与神梗 → 图4展示单格微调与三档价格 → 图5展示4步省心流程
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" onclick="copyEmojiScriptText(4)" style="padding:6px 12px; font-size:12px; background:#0284c7; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:600;">
+            📱 复制「发给买家的微信添加表情3步教程」
+          </button>
+          <a href="/static/emoji_studio/xianyu/xianyu_emoji_listing_pack.zip" download="闲鱼表情包定制_5张主图+文案+保姆SOP教程.zip" class="btn btn-primary" style="padding:6px 14px; font-size:12px; background:#e11d48; border-color:#e11d48; color:#fff; text-decoration:none; font-weight:700;">
+            📥 一键下载全套闲鱼上架资料包 (.zip)
+          </a>
+        </div>
+      </div>
+
+      <!-- 5 张闲鱼主图横向画廊 -->
+      <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px;">
+        <div style="background:#0f172a; padding:8px; border-radius:8px; border:1px solid rgba(245,158,11,0.4); text-align:center;">
+          <img src="/static/emoji_studio/xianyu/xianyu_01_cover.jpg" style="width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:6px; background:#fff;">
+          <div style="font-size:12px; font-weight:700; color:#fbbf24; margin-top:6px;">主图1 · 爆款首图封面</div>
+          <a href="/static/emoji_studio/xianyu/xianyu_01_cover.jpg" download="01_闲鱼首图封面_1080.jpg" style="display:inline-block; margin-top:4px; font-size:11px; color:#38bdf8; text-decoration:none;">⬇️ 下载首图</a>
+        </div>
+        <div style="background:#0f172a; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); text-align:center;">
+          <img src="/static/emoji_studio/xianyu/xianyu_02_styles.jpg" style="width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:6px; background:#fff;">
+          <div style="font-size:12px; font-weight:700; color:#f8fafc; margin-top:6px;">主图2 · Q版/写实双画风</div>
+          <a href="/static/emoji_studio/xianyu/xianyu_02_styles.jpg" download="02_双画风对比_1080.jpg" style="display:inline-block; margin-top:4px; font-size:11px; color:#38bdf8; text-decoration:none;">⬇️ 下载图2</a>
+        </div>
+        <div style="background:#0f172a; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); text-align:center;">
+          <img src="/static/emoji_studio/xianyu/xianyu_03_4frames.jpg" style="width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:6px; background:#fff;">
+          <div style="font-size:12px; font-weight:700; color:#f8fafc; margin-top:6px;">主图3 · 四拍动作与神梗</div>
+          <a href="/static/emoji_studio/xianyu/xianyu_03_4frames.jpg" download="03_四拍法与神梗_1080.jpg" style="display:inline-block; margin-top:4px; font-size:11px; color:#38bdf8; text-decoration:none;">⬇️ 下载图3</a>
+        </div>
+        <div style="background:#0f172a; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); text-align:center;">
+          <img src="/static/emoji_studio/xianyu/xianyu_04_pricing.jpg" style="width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:6px; background:#fff;">
+          <div style="font-size:12px; font-weight:700; color:#f8fafc; margin-top:6px;">主图4 · 单格微调与套餐</div>
+          <a href="/static/emoji_studio/xianyu/xianyu_04_pricing.jpg" download="04_局部微调与套餐_1080.jpg" style="display:inline-block; margin-top:4px; font-size:11px; color:#38bdf8; text-decoration:none;">⬇️ 下载图4</a>
+        </div>
+        <div style="background:#0f172a; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); text-align:center;">
+          <img src="/static/emoji_studio/xianyu/xianyu_05_workflow.jpg" style="width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:6px; background:#fff;">
+          <div style="font-size:12px; font-weight:700; color:#f8fafc; margin-top:6px;">主图5 · 下单4步流程图</div>
+          <a href="/static/emoji_studio/xianyu/xianyu_05_workflow.jpg" download="05_下单4步流程_1080.jpg" style="display:inline-block; margin-top:4px; font-size:11px; color:#38bdf8; text-decoration:none;">⬇️ 下载图5</a>
+        </div>
+      </div>
+
+      <!-- 保姆级实操教程速查卡片 -->
+      <div style="background:#0f172a; border-radius:10px; padding:16px; border:1px solid rgba(56,189,248,0.3);">
+        <div style="font-size:14px; font-weight:700; color:#38bdf8; margin-bottom:10px;">
+          🍼 闲鱼接单实操保姆级 SOP 教程（单套交付仅需 15~25 分钟）
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; font-size:12px; color:#cbd5e1; line-height:1.6;">
+          <div style="background:#1e293b; padding:12px; border-radius:8px;">
+            <b style="color:#fbbf24;">阶段一：闲鱼发布与收图定妆（第1~5分钟）</b>
+            <div>1. 上传上方 5 张主图，开启多规格：<b>¥19.9 体验包(4张) / ¥85 全套包(16张) / ¥268 商业IP包</b>，发货选「无需寄件」。</div>
+            <div>2. 买家咨询后点上方<b>「① 首响话术」</b>要 2~4 张不同角度照片 + 口头禅。</div>
+            <div>3. 在本页【第一步】设好<b>辨识锚点</b>（如小工牌/缺角耳），复制提示词1去即梦（选 Seedream 5.5，16:9）出定妆表 <code>sheet.png</code> 发买家确认！</div>
+          </div>
+          <div style="background:#1e293b; padding:12px; border-radius:8px;">
+            <b style="color:#38bdf8;">阶段二：四宫格量产与1积分改稿（第6~18分钟）</b>
+            <div>1. 定妆确认后，在本页【分镜表】点<b>「📚 一键复制全套16条四宫格提示词」</b>。</div>
+            <div>2. 在即梦上传 <code>sheet.png</code> 作为图1，依次粘贴 16 条提示词生成 2×2 四宫格（存为 <code>01.png~16.png</code>）。</div>
+            <div>3. 哪一格有瑕疵或买家要改道具：用本页【提示词6】或在即梦点<b>「局部重绘」</b>圈出位置修改（仅扣 1 积分，0 抽卡）！</div>
+          </div>
+          <div style="background:#1e293b; padding:12px; border-radius:8px;">
+            <b style="color:#34d399;">阶段三：切240×240动图与防白嫖交付（第19~25分钟）</b>
+            <div>1. 把四宫格拖进本页【第五步切帧台】，点<b>「🚀 一键切帧合成」</b>自动对齐脚底并压进微信 500KB 内。</div>
+            <div>2. 买家确认收货前：先发<b>「🛡️ 带水印预览 GIF」</b>防白嫖。</div>
+            <div>3. 买家确认后：发送无水印高清 GIF + 点击复制<b>「📱 手机微信添加表情3步教程」</b>，引导好评与复购！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,241 @@
+<div id="resource-management" class="tab-content">
+    <div style="display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 0.85fr); gap:18px; align-items:stretch; width:100%; max-width:100%; min-width:0">
+        <div style="display:flex; flex-direction:column; gap:18px; height:100%; min-width:0">
+        <div class="step active" style="margin:0; padding:18px; min-width:0; max-width:100%; overflow:hidden; box-sizing:border-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap">
+                <div style="min-width:0">
+                    <div style="font-size:16px; font-weight:700; color:var(--accent)">产业资源多素材合并入库</div>
+                    <div style="font-size:12px; color:var(--dim); margin-top:4px">🌾 产业资源全要素数字化建档 · 敏感资料物理隔离 · 自动分流出片</div>
+                </div>
+                <span id="resourceUploadStatus" class="status warning" style="margin:0; font-size:11px">待上传</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+                <label for="resourceUploadBusiness" style="display:block; border:1px dashed rgba(74,222,128,0.45); border-radius:10px; padding:14px; background:rgba(74,222,128,0.05); cursor:pointer; text-align:center">
+                    <div style="font-weight:700; color:#86efac; margin-bottom:4px">🖼️ 对外展示图</div>
+                    <div id="resourceCountBusiness" style="font-size:11px; color:var(--dim)">可发布素材；服务端会复核证件/合同</div>
+                    <input id="resourceUploadBusiness" type="file" accept="image/*,video/*,.pdf" multiple style="display:none" onchange="onResourceCategoryFilesSelected('business')">
+                </label>
+                <label for="resourceUploadChat" style="display:block; border:1px dashed rgba(96,165,250,0.5); border-radius:10px; padding:14px; background:rgba(96,165,250,0.06); cursor:pointer; text-align:center">
+                    <div style="font-weight:700; color:#93c5fd; margin-bottom:4px">💬 聊天记录 (敏感)</div>
+                    <div id="resourceCountChat" style="font-size:11px; color:var(--dim)">OCR 抠客户 / 面积 / 意向</div>
+                    <input id="resourceUploadChat" type="file" accept="image/*,video/*,.pdf" multiple style="display:none" onchange="onResourceCategoryFilesSelected('sensitive_chat')">
+                </label>
+                <label for="resourceUploadId" style="display:block; border:1px dashed rgba(196,181,253,0.55); border-radius:10px; padding:14px; background:rgba(196,181,253,0.08); cursor:pointer; text-align:center">
+                    <div style="font-weight:700; color:#c4b5fd; margin-bottom:4px">🆔 身份证 / 证件 (敏感)</div>
+                    <div id="resourceCountId" style="font-size:11px; color:var(--dim)">OCR 抠证件号，仅本地留存</div>
+                    <input id="resourceUploadId" type="file" accept="image/*,video/*,.pdf" multiple style="display:none" onchange="onResourceCategoryFilesSelected('sensitive_id')">
+                </label>
+                <label for="resourceUploadContract" style="display:block; border:1px dashed rgba(251,191,36,0.5); border-radius:10px; padding:14px; background:rgba(251,191,36,0.05); cursor:pointer; text-align:center">
+                    <div style="font-weight:700; color:#fbbf24; margin-bottom:4px">📄 合同 / 权证 (敏感)</div>
+                    <div id="resourceCountContract" style="font-size:11px; color:var(--dim)">OCR 抠权属 / 年限（支持PDF）</div>
+                    <input id="resourceUploadContract" type="file" accept="image/*,video/*,.pdf,application/pdf" multiple style="display:none" onchange="onResourceCategoryFilesSelected('sensitive_contract')">
+                </label>
+            </div>
+            <div id="resourceFileName" style="font-size:12px; color:var(--dim); margin-top:8px; text-align:center">按类别分别上传，同一客户的所有素材会合并成 1 档；敏感文件绝不对外发布</div>
+
+            <div id="fileClassificationSection" style="display:none; margin-top:12px; border:1px solid rgba(59,130,246,0.3); border-radius:10px; padding:14px; background:rgba(59,130,246,0.05)">
+                <div style="font-size:13px; font-weight:700; color:#60a5fa; margin-bottom:10px">📋 待上传素材清单（每份文件已按上传入口自动打好敏感标签）</div>
+                <div id="fileClassificationList" style="display:grid; gap:8px; max-height:220px; overflow:auto"></div>
+                <button class="btn btn-secondary" onclick="clearResourceUploadQueue()" style="margin-top:8px; padding:5px 10px; font-size:11px">清空待上传队列</button>
+            </div>
+
+            <div style="margin-top:12px">
+                <label for="resourceCategorySelect" style="display:block; font-size:12px; color:#86efac; font-weight:700; margin-bottom:6px">建档类型（直接传聊天记录可不选，系统自动识别为需求单）</label>
+                <select id="resourceCategorySelect" onchange="renderResourceCollectionProgress(); autoSelectResourceTable();" style="width:100%; background:rgba(0,0,0,0.28); border:1px solid var(--border); border-radius:8px; padding:10px; color:var(--text)">
+                    <option value="">🤖 智能自动识别（聊天记录默认需求建档）</option>
+                    <optgroup label="五大类产业资源">
+                        <option value="land">土地信息</option>
+                        <option value="water">水域信息</option>
+                        <option value="farmhouse">农房信息</option>
+                        <option value="farm">田园农场</option>
+                        <option value="facility">农业设施</option>
+                    </optgroup>
+                    <optgroup label="资源需求">
+                        <option value="demand">需求信息</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <textarea id="resourceOperatorNotes" placeholder="补充说明：例如客户昵称、来源渠道、已确认字段（选填）" style="width:100%; min-height:80px; margin-top:12px; background:rgba(0,0,0,0.25); border:1px solid var(--border); border-radius:8px; color:var(--text); padding:10px; resize:vertical"></textarea>
+
+            <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:8px; margin-top:12px">
+                <button id="resourceUploadBtn" class="btn btn-primary" onclick="uploadResourceScreenshot()" style="padding:10px 12px">🚀 合并上传（建新档/追加已有）</button>
+                <button class="btn btn-secondary" onclick="refreshResourceProfiles()" style="padding:10px 12px">🔄 刷新档案</button>
+            </div>
+
+            <div style="margin-top:16px; border-top:1px solid rgba(255,255,255,0.06); padding-top:14px">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                    <div style="font-size:13px; font-weight:700; color:#38bdf8">📑 农业产业资源全景管理台账</div>
+                    <button class="btn btn-secondary" onclick="openMasterLedgerExcel()" style="padding:4px 10px; font-size:11px; background:rgba(56,189,248,0.12); color:#38bdf8; border:1px solid rgba(56,189,248,0.3)">📊 打开本地 Excel</button>
+                </div>
+                <div style="font-size:12px; color:var(--dim); line-height:1.5">包含全景总账与 6 大品类分账，完全对齐小程序发布表单与真实信息费变现</div>
+                <div style="margin-top:10px; padding-top:10px; border-top:1px dashed rgba(255,255,255,0.08)">
+                    <div style="font-size:12px; font-weight:700; color:#22d3ee; margin-bottom:4px">☁️ 飞书多维表格协作</div>
+                    <div style="color:var(--dim); font-size:11px; line-height:1.4">飞书表由服务端配置，页面不展示外链。读取表后可同步（电话掩码、地址截到镇、不写身份证）。</div>
+                    <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:8px">
+                        <select id="resourceTableSelect" style="background:rgba(0,0,0,0.28); border:1px solid var(--border); border-radius:8px; padding:7px; font-size:11px; color:var(--text)">
+                            <option value="">自动选择对应数据表</option>
+                        </select>
+                        <button class="btn btn-secondary" onclick="loadResourceBitableTables()" style="padding:6px 10px; font-size:11px">读取表</button>
+                    </div>
+                </div>
+                <div id="resourceBitableStatus" style="font-size:11px; color:var(--dim); margin-top:6px">归档根目录：~/Documents/农业产业资源管理（Agri Resource）</div>
+            </div>
+        </div>
+
+        <div id="resourceCollectionModule" class="step active" style="margin:0; padding:18px; flex:1; display:flex; flex-direction:column; min-width:0; max-width:100%; overflow:hidden; box-sizing:border-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px">
+                <div>
+                    <div style="font-size:16px; font-weight:700; color:var(--accent)">资源收集程度</div>
+                    <div id="resourceCollectionType" style="font-size:12px; color:var(--dim); margin-top:4px">先选择建档类型</div>
+                    <div style="font-size:11px; color:#94a3b8; margin-top:4px">字段来源：发布表单指南的基础字段 + 当前类型特定字段</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px">
+                    <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:#93c5fd; cursor:pointer" title="保存补充后自动把非敏感字段推回小程序对应记录">
+                        <input type="checkbox" id="resourceAutoPushMp" checked style="cursor:pointer">
+                        同步小程序
+                    </label>
+                    <button id="resourceSaveFieldsBtn" class="btn btn-secondary" onclick="saveResourceCollectionFields()" style="padding:6px 10px; font-size:12px" disabled>保存补充</button>
+                    <div id="resourceCollectionPercent" style="font-size:20px; font-weight:800; color:#fbbf24">0%</div>
+                </div>
+            </div>
+            <div style="height:8px; background:#111827; border-radius:999px; overflow:hidden; margin-bottom:12px">
+                <div id="resourceCollectionBar" style="height:100%; width:0%; background:#fbbf24"></div>
+            </div>
+            <div id="resourceCollectionFields" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:12px">
+                <div style="grid-column:1/-1; color:var(--dim); text-align:center; padding:18px">请选择建档类型后展示字段清单</div>
+            </div>
+        </div>
+        </div>
+
+        <div class="step active" style="margin:0; padding:18px; min-height:430px; height:100%; display:flex; flex-direction:column; min-width:0; max-width:100%; overflow:hidden; box-sizing:border-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap">
+                <div style="font-size:16px; font-weight:700; color:var(--accent)">当前解析结果</div>
+                <button class="btn btn-secondary" onclick="exportResourceProfiles()" style="padding:6px 12px; font-size:12px">导出 CSV</button>
+            </div>
+            <div id="resourceCurrentProfile" style="flex:1; min-height:350px; min-width:0; border:1px solid rgba(255,255,255,0.06); border-radius:10px; background:rgba(0,0,0,0.12); padding:14px; overflow:auto">
+                <div style="height:320px; display:flex; align-items:center; justify-content:center; color:var(--dim); text-align:center">等待截图解析结果</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📱 微信朋友圈九宫格图文全案（位于当前解析结果与产业资源台账之间·全宽核心模块） -->
+    <div id="resourceMomentsModule" class="step active" style="margin-top:18px; padding:20px; min-width:0; max-width:100%; box-sizing:border-box; border:1px solid rgba(16,185,129,0.3); border-radius:12px; background:linear-gradient(180deg, rgba(16,185,129,0.05) 0%, rgba(15,23,42,0.6) 100%); box-shadow:0 6px 20px rgba(0,0,0,0.25)">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                <span style="font-size:20px">📱</span>
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px">
+                        <span style="font-size:16px; font-weight:700; color:#047857">微信朋友圈九宫格图文全案</span>
+                        <span style="font-size:11px; color:#047857; background:#dcfce7; border:1px solid #86efac; border-radius:4px; padding:2px 8px; font-weight:600">一键制作 3x3 高清图集 & 配套朋友圈文案</span>
+                    </div>
+                    <div id="momentsCurrentAssetInfo" style="font-size:12px; color:var(--dim); margin-top:3px">
+                        当前资产标的：<span id="momentsTargetLabel" style="color:#f8fafc; font-weight:600">请在下方台账选择任意一项资产</span>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+                <label for="momentsPerspectiveSelect" style="font-size:11px; color:#94a3b8; font-weight:600">切入视角:</label>
+                <select id="momentsPerspectiveSelect" title="16个切入视角" style="padding:6px 10px; min-width:280px; max-width:420px; background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.18); border-radius:6px; color:#e2e8f0; font-size:12px">
+                    <optgroup label="算账与报价">
+                        <option value="practical_profit">【捡漏算盘流】这笔账，摊开你自己算</option>
+                        <option value="price_anchor">【报价锚点流】价钱写在明处，自己比</option>
+                        <option value="lease_clock">【租期流】还剩几年，先把期限看完</option>
+                        <option value="decision_list">【决策清单流】看地带上这张清单</option>
+                    </optgroup>
+                    <optgroup label="风险与对口">
+                        <option value="risk_warning">【避坑排雷流】看地前，这几条先问清</option>
+                        <option value="pros_cons">【优缺并陈流】好处和限制，一次说完</option>
+                        <option value="fit_check">【对号入座流】不是谁都合适</option>
+                        <option value="grand_vision">【产业对口流】这块地，到底适合干什么</option>
+                    </optgroup>
+                    <optgroup label="现场与配套">
+                        <option value="field_inspection">【实拍说话流】不吹不黑，图就是现场</option>
+                        <option value="access_first">【进场优先流】车进不去，后面都白谈</option>
+                        <option value="utility_ready">【水电路流】通不通，一条一条对</option>
+                        <option value="peer_lens">【同行走看流】进门先看路、水、电</option>
+                        <option value="ready_handover">【现成接手流】配套在不在，少走弯路</option>
+                        <option value="owner_voice">【业主原话流】业主怎么说，原文给你</option>
+                    </optgroup>
+                    <optgroup label="约看与私聊">
+                        <option value="dm_deepdive">【私聊深挖流】公开到这份上，其余微信细聊</option>
+                        <option value="visit_invite">【约看地流】资料看完，约个时间到现场</option>
+                    </optgroup>
+                </select>
+                <button id="momentsGenerateBtn" class="btn btn-primary" onclick="generateMomentsGrid()" style="padding:6px 14px; font-size:12px; background:linear-gradient(135deg,#10b981,#059669); font-weight:600; display:inline-flex; align-items:center; gap:4px">
+                    <span>✨</span> 一键制作九宫格
+                </button>
+                <button id="momentsRefreshBtn" class="btn btn-secondary" onclick="refreshMomentsGrid()" style="padding:6px 12px; font-size:12px; color:#fbbf24; border-color:rgba(251,191,36,0.35); font-weight:600; display:inline-flex; align-items:center; gap:4px">
+                    <span>🔄</span> 换个流派重新制作
+                </button>
+                <button id="momentsCopyBtn" class="btn btn-secondary" onclick="copyMomentsCopywriting()" style="padding:6px 12px; font-size:12px; display:inline-flex; align-items:center; gap:4px">
+                    <span>📋</span> 复制文案
+                </button>
+                <button id="momentsDownloadBtn" class="btn btn-secondary" onclick="downloadMomentsZip()" style="padding:6px 12px; font-size:12px; display:inline-flex; align-items:center; gap:4px">
+                    <span>📦</span> 打包下载图集
+                </button>
+            </div>
+        </div>
+        <div id="momentsGridContainer" style="display:grid; gap:12px">
+            <div style="color:var(--dim); font-size:12px; text-align:center; padding:24px 18px; background:rgba(0,0,0,0.18); border-radius:10px; border:1px dashed rgba(255,255,255,0.12)">
+                💡 点击「<strong style="color:#86efac">一键制作九宫格</strong>」或「<strong style="color:#fbbf24">换个流派重新制作</strong>」，系统将自动从资产素材库中深度匹配 <strong>实拍图片与视频高清关键帧</strong>，只用档案里写明的信息（面积、报价、租期、水电路、限制等）生成 9 张 1080x1080 卡片与配套朋友圈文案，档案没写的一律标“请私聊核实”，不编数字。
+            </div>
+        </div>
+    </div>
+
+    <div class="step active" style="margin-top:18px; padding:18px; min-width:0; max-width:100%; overflow:hidden; box-sizing:border-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:12px; flex-wrap:wrap; min-width:0">
+            <div style="min-width:0; display:flex; flex-direction:column; gap:4px">
+                <div style="display:flex; align-items:center; gap:8px">
+                    <span style="font-size:16px; font-weight:700; color:var(--accent)">客户档案与产业资源台账</span>
+                    <span id="resourceTableCountBadge" style="font-size:11px; font-weight:600; padding:1px 8px; border-radius:10px; background:rgba(74,222,128,0.12); color:#86efac; border:1px solid rgba(74,222,128,0.25)">加载中...</span>
+                </div>
+                <div style="font-size:12px; color:var(--dim)">按 YLH 编号、产业类型、客户身份和飞书同步状态维护</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:nowrap; flex-shrink:0">
+                <div style="position:relative; display:inline-flex; align-items:center; width:220px">
+                    <span style="position:absolute; left:10px; font-size:12px; color:var(--dim); pointer-events:none; line-height:1">🔍</span>
+                    <input id="resourceSearchInput" type="text"
+                           placeholder="搜索客户 / 手机 / 编号..."
+                           oninput="renderResourceProfiles()"
+                           style="width:100%; height:34px; padding:0 10px 0 28px; font-size:12px; border-radius:6px; border:1px solid var(--border); background:rgba(0,0,0,0.25); color:var(--text); box-sizing:border-box; outline:none; transition:border-color 0.2s, background 0.2s"
+                           onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(0,0,0,0.35)'"
+                           onblur="this.style.borderColor='var(--border)'; this.style.background='rgba(0,0,0,0.25)'">
+                </div>
+                <div style="width:1px; height:18px; background:rgba(255,255,255,0.12); margin:0 2px"></div>
+                <button class="btn btn-secondary" onclick="pullPendingFromMiniprogram()"
+                        style="height:34px; padding:0 12px; font-size:12px; font-weight:500; display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; border-radius:6px"
+                        title="把小程序里审核通过、本地还没有的商机批量拉进档案">
+                    <span>📥</span> 从小程序拉取待审
+                </button>
+                <button id="resourceSyncPendingBtn" class="btn btn-primary" onclick="syncAllPendingResourceProfiles()"
+                        style="height:34px; padding:0 12px; font-size:12px; font-weight:500; display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap; border-radius:6px"
+                        title="将本地待同步档案批量同步至飞书多维表格">
+                    <span>☁️</span> 同步待处理
+                </button>
+            </div>
+        </div>
+        <div style="overflow:auto; max-height:520px; max-width:100%; min-width:0; border:1px solid rgba(255,255,255,0.06); border-radius:10px">
+            <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px; min-width:1180px">
+                <thead>
+                    <tr style="color:var(--accent); background:#232738">
+                        <th style="padding:10px 8px; text-align:left">YLH编号</th>
+                        <th style="padding:10px 8px; text-align:left">客户</th>
+                        <th style="padding:10px 8px; text-align:left">联系方式</th>
+                        <th style="padding:10px 8px; text-align:left">产业类型</th>
+                        <th style="padding:10px 8px; text-align:left">标题 / 意向</th>
+                        <th style="padding:10px 8px; text-align:left">地址</th>
+                        <th style="padding:10px 8px; text-align:left">完整度</th>
+                        <th style="padding:10px 8px; text-align:left">飞书状态</th>
+                        <th style="padding:10px 8px; text-align:left">来源</th>
+                        <th style="padding:10px 8px; text-align:center; width:200px; min-width:200px">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="resourceProfilesTableBody">
+                    <tr><td colspan="10" style="padding:24px; color:var(--dim); text-align:center">正在加载...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

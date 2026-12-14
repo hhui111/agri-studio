@@ -1,0 +1,401 @@
+<div id="matrix-social" class="tab-content">
+    <!-- 🚨 串行总控离线强警示红灯横幅 -->
+    <div id="socialSerialOfflineBanner" style="display:none; margin-bottom:15px; padding:14px 18px; background:linear-gradient(135deg, rgba(239,68,68,0.18), rgba(185,28,28,0.12)); border:1.5px solid #ef4444; border-radius:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px">
+        <div style="display:flex; align-items:center; gap:10px">
+            <span style="font-size:24px">🚨</span>
+            <div>
+                <div style="font-size:14px; font-weight:800; color:#ef4444">【严重阻塞警报】矩阵获客社交串行总控离线停摆！</div>
+                <div style="font-size:12px; color:var(--text); margin-top:3px">当前处于工作时段（07:00-23:30），但串行调度进程未运行，抖音与视频号私信与评论自动化完全停滞！</div>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px">
+            <button class="btn btn-primary" onclick="if(typeof startSerialScheduler==='function'){startSerialScheduler()}else{api('serial_scheduler_start').then(()=>location.reload())}" style="background:#dc2626; border-color:#b91c1c; font-size:12px; padding:6px 14px; font-weight:700">🚀 立即自愈启动总控</button>
+        </div>
+    </div>
+
+    <div style="margin-bottom:20px; padding:15px; background:rgba(74,222,128,0.1); border-radius:12px; border:1px solid rgba(74,222,128,0.2)">
+        <p style="color:var(--accent); font-weight:600; margin-bottom:4px">📱 模式：串行窗口差异化防封控回复 · 未勾选只进草稿</p>
+        <p style="color:var(--dim); font-size:13px">根据三农受众活跃峰值与双平台风控策略排期，每天 <b>07:30-09:30（早高峰）、11:30-13:30（午间档）、14:30-16:00（午后档）、17:00-19:00（傍晚档）、20:00-23:00（夜间黄金档）</b> 运行：各平台单窗严格1轮（全天最多5轮，限速防封）。不勾选自动发送时只生成草稿，硬拦截广告与无效会话不进发布队列。</p>
+        <p id="socialNextWindow" style="color:#86efac; font-size:13px; margin:8px 0 10px">下一回复窗口：读取中...</p>
+        <div style="border-top:1px dashed rgba(74,222,128,0.25); padding-top:10px; margin-top:10px; display:grid; grid-template-columns: 1fr 1fr; gap:8px; font-size:12px; color:var(--dim)">
+            <div>✅ 五个回复窗口，每窗每平台一轮</div>
+            <div>✅ 不勾选自动发送时只生成草稿</div>
+            <div>✅ 硬拦截广告不进入发布队列</div>
+            <div>✅ 高意向排在待人工队列前面</div>
+            <div>✅ 登录勾以当日巡检核对为准</div>
+            <div>✅ 回复与曝光分阶段，由串行总控接力</div>
+        </div>
+    </div>
+
+    <!-- 今日统计面板 - 双平台分列 -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:20px">
+        <!-- 抖音今日统计 -->
+        <div class="step active" style="margin:0; padding:15px">
+            <div style="font-size:14px; font-weight:700; color:#4ade80; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid rgba(74,222,128,0.2)">🎵 抖音回复今日数据</div>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px">
+                <div style="text-align:center">
+                    <div style="font-size:22px; font-weight:700; color:#4ade80" id="statDouyinPatrol">0</div>
+                    <div style="font-size:11px; color:var(--dim); margin-top:3px">🔁 今日巡检</div>
+                </div>
+                <div style="text-align:center">
+                    <div style="font-size:22px; font-weight:700; color:#60a5fa" id="statDouyinDrafts">0</div>
+                    <div style="font-size:11px; color:var(--dim); margin-top:3px">📝 新草稿</div>
+                </div>
+                <div style="text-align:center">
+                    <div style="font-size:22px; font-weight:700; color:#fbbf24" id="statDouyinPending">0</div>
+                    <div style="font-size:11px; color:var(--dim); margin-top:3px">✋ 待人工</div>
+                </div>
+                <div style="text-align:center">
+                    <div style="font-size:22px; font-weight:700; color:#10b981" id="statDouyinSent">0</div>
+                    <div style="font-size:11px; color:var(--dim); margin-top:3px">✅ 已发送</div>
+                </div>
+            </div>
+        </div>
+        <!-- 视频号今日统计 -->
+        <div class="step active" style="margin:0; padding:15px">
+            <div style="font-size:14px; font-weight:700; color:#10b981; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid rgba(16,185,129,0.2)">💚 视频号回复今日数据</div>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:10px">
+                <div style="text-align:center">
+                    <div style="font-size:22px; font-weight:700; color:#10b981" id="statWechatPatrol">0</div>
+                    <div style="font-size:11px; color:var(--dim); margin-top:3px">🔁 今日巡检</div>
+                </div>
+                <div style="text-align:center">
+                    <div style="font-size:22px; font-weight:700; color:#60a5fa" id="statWechatDrafts">0</div>
+                    <div style="font-size:11px; color:var(--dim); margin-top:3px">📝 新草稿</div>
+                </div>
+                <div style="text-align:center">
+                    <div style="font-size:22px; font-weight:700; color:#fbbf24" id="statWechatPending">0</div>
+                    <div style="font-size:11px; color:var(--dim); margin-top:3px">✋ 待人工</div>
+                </div>
+                <div style="text-align:center">
+                    <div style="font-size:22px; font-weight:700; color:#4ade80" id="statWechatSent">0</div>
+                    <div style="font-size:11px; color:var(--dim); margin-top:3px">✅ 已发送</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 平台控制区域 -->
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-bottom:20px">
+        <!-- 抖音侧 -->
+        <div class="step active" style="margin-bottom:0; display:flex; flex-direction:column; gap:15px; padding:15px">
+            <div style="font-size:18px; font-weight:700; color:#4ade80; border-bottom:1px solid rgba(74,222,128,0.2); padding-bottom:10px; margin-bottom:5px">🎵 抖音回复自动化</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.18); border-radius:8px">
+                <span style="font-size:12px; color:var(--dim)">选择是否开启全自动回复（若不勾选则仅生成草稿进入待处理队列）：</span>
+                <div style="display:flex; gap:12px">
+                    <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#fbbf24; cursor:pointer; white-space:nowrap">
+                        <input type="checkbox" id="chkDouyinAutoCommentSend"> 评论自动发送
+                    </label>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#fbbf24; cursor:pointer; white-space:nowrap">
+                        <input type="checkbox" id="chkDouyinAutoPrivateSend"> 私信自动发送
+                    </label>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr; gap:15px">
+                <!-- 抖音账号1 Card -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px">
+                    <div style="font-weight:600; font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center">
+                        <span>👤 <span id="socialDouyinAccName1">账号 1</span> <span id="socialDouyinLogin1" style="font-size:11px; margin-left:6px; color:var(--dim)"></span></span>
+                        <span id="socialDouyinStatus1" class="status info" style="margin:0; padding:2px 8px; font-size:11px">等待启动...</span>
+                    </div>
+                    <div style="display:flex; gap:8px">
+                        <button class="btn btn-primary" id="btnStartDouyin1" onclick="startSocial('douyin', '1')" style="flex:2; background:linear-gradient(135deg,#22c55e,#4ade80); padding:6px 12px; font-size:12px">🚀 启动</button>
+                        <button class="btn btn-secondary" onclick="peekBrowser('douyin', '1')" style="flex:1; padding:6px 12px; font-size:12px">👀 实况</button>
+                        <button class="btn btn-danger" onclick="stopSocial('douyin', '1')" style="padding:6px 12px; font-size:12px">停止</button>
+                    </div>
+                </div>
+                <!-- 抖音账号2 Card -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px">
+                    <div style="font-weight:600; font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center">
+                        <span>👤 <span id="socialDouyinAccName2">账号 2</span> <span id="socialDouyinLogin2" style="font-size:11px; margin-left:6px; color:var(--dim)"></span></span>
+                        <span id="socialDouyinStatus2" class="status info" style="margin:0; padding:2px 8px; font-size:11px">等待启动...</span>
+                    </div>
+                    <div style="display:flex; gap:8px">
+                        <button class="btn btn-primary" id="btnStartDouyin2" onclick="startSocial('douyin', '2')" style="flex:2; background:linear-gradient(135deg,#22c55e,#4ade80); padding:6px 12px; font-size:12px">🚀 启动</button>
+                        <button class="btn btn-secondary" onclick="peekBrowser('douyin', '2')" style="flex:1; padding:6px 12px; font-size:12px">👀 实况</button>
+                        <button class="btn btn-danger" onclick="stopSocial('douyin', '2')" style="padding:6px 12px; font-size:12px">停止</button>
+                    </div>
+                </div>
+                <!-- 抖音账号3 Card -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px">
+                    <div style="font-weight:600; font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center">
+                        <span>👤 <span id="socialDouyinAccName3">账号 3</span> <span id="socialDouyinLogin3" style="font-size:11px; margin-left:6px; color:var(--dim)"></span></span>
+                        <span id="socialDouyinStatus3" class="status info" style="margin:0; padding:2px 8px; font-size:11px">等待启动...</span>
+                    </div>
+                    <div style="display:flex; gap:8px">
+                        <button class="btn btn-primary" id="btnStartDouyin3" onclick="startSocial('douyin', '3')" style="flex:2; background:linear-gradient(135deg,#22c55e,#4ade80); padding:6px 12px; font-size:12px">🚀 启动</button>
+                        <button class="btn btn-secondary" onclick="peekBrowser('douyin', '3')" style="flex:1; padding:6px 12px; font-size:12px">👀 实况</button>
+                        <button class="btn btn-danger" onclick="stopSocial('douyin', '3')" style="padding:6px 12px; font-size:12px">停止</button>
+                    </div>
+                </div>
+                <!-- 抖音调度器总控 Card -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px">
+                    <div style="font-weight:600; font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between">
+                        <span>⚙️ 回复巡检调度总控</span>
+                        <span id="douyinStatus" class="status info" style="margin:0; padding:2px 8px; font-size:11px">检测中...</span>
+                    </div>
+                    <div id="douyinScheduleDetail" style="font-size:12px; color:var(--dim); line-height:1.6; margin-bottom:8px">正在读取调度状态...</div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button class="btn btn-primary" id="btnStartDouyin" onclick="startSocial('douyin')" style="flex:2; background:linear-gradient(135deg,#8b5cf6,#a78bfa); padding:6px 12px; font-size:12px">🔄 启动调度器</button>
+                        <button class="btn btn-danger" onclick="stopSocial('douyin')" style="padding:6px 12px; font-size:12px">停止</button>
+                        <button class="btn btn-secondary" onclick="resetReplyGuard()" style="padding:6px 12px; font-size:12px; background:rgba(248,113,113,0.15); color:var(--danger); border:1px solid rgba(248,113,113,0.3)">🔓 解除熔断</button>
+                        <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:var(--dim); cursor:pointer; margin-left:5px;">
+                            <input type="checkbox" id="chkAttachDouyin" checked> 接管免登录
+                        </label>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+        <!-- 视频号侧 -->
+        <div class="step active" style="margin-bottom:0; display:flex; flex-direction:column; gap:15px; padding:15px">
+            <div style="font-size:18px; font-weight:700; color:#10b981; border-bottom:1px solid rgba(16,185,129,0.2); padding-bottom:10px; margin-bottom:5px">💚 视频号回复自动化</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.18); border-radius:8px">
+                <span style="font-size:12px; color:var(--dim)">选择是否开启全自动回复（若不勾选则仅生成草稿/模拟且不发送）：</span>
+                <div style="display:flex; gap:12px">
+                    <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#fbbf24; cursor:pointer; white-space:nowrap">
+                        <input type="checkbox" id="chkWechatAutoCommentSend"> 评论自动发送
+                    </label>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#fbbf24; cursor:pointer; white-space:nowrap">
+                        <input type="checkbox" id="chkWechatAutoPrivateSend"> 私信自动发送
+                    </label>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr; gap:15px">
+                <!-- 视频号账号1 Card -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px">
+                    <div style="font-weight:600; font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center">
+                        <span>👤 <span id="socialWechatAccName1">视频号账号 1</span> <span id="socialWechatLogin1" style="font-size:11px; margin-left:6px; color:var(--dim)"></span></span>
+                        <span id="socialWechatStatus1" class="status info" style="margin:0; padding:2px 8px; font-size:11px">等待启动...</span>
+                    </div>
+                    <div style="display:flex; gap:8px">
+                        <button class="btn btn-primary" id="btnStartWechat1" onclick="startSocial('wechat', '1')" style="flex:2; background:linear-gradient(135deg,#059669,#10b981); padding:6px 12px; font-size:12px">🚀 启动</button>
+                        <button class="btn btn-secondary" onclick="peekBrowser('wechat', '1')" style="flex:1; padding:6px 12px; font-size:12px">👀 实况</button>
+                        <button class="btn btn-danger" onclick="stopSocial('wechat', '1')" style="padding:6px 12px; font-size:12px">停止</button>
+                    </div>
+                </div>
+                <!-- 视频号账号2 Card -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px">
+                    <div style="font-weight:600; font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center">
+                        <span>👤 <span id="socialWechatAccName2">视频号账号 2</span> <span id="socialWechatLogin2" style="font-size:11px; margin-left:6px; color:var(--dim)"></span></span>
+                        <span id="socialWechatStatus2" class="status info" style="margin:0; padding:2px 8px; font-size:11px">等待启动...</span>
+                    </div>
+                    <div style="display:flex; gap:8px">
+                        <button class="btn btn-primary" id="btnStartWechat2" onclick="startSocial('wechat', '2')" style="flex:2; background:linear-gradient(135deg,#059669,#10b981); padding:6px 12px; font-size:12px">🚀 启动</button>
+                        <button class="btn btn-secondary" onclick="peekBrowser('wechat', '2')" style="flex:1; padding:6px 12px; font-size:12px">👀 实况</button>
+                        <button class="btn btn-danger" onclick="stopSocial('wechat', '2')" style="padding:6px 12px; font-size:12px">停止</button>
+                    </div>
+                </div>
+                <!-- 视频号账号3 Card -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px">
+                    <div style="font-weight:600; font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center">
+                        <span>👤 <span id="socialWechatAccName3">视频号账号 3</span> <span id="socialWechatLogin3" style="font-size:11px; margin-left:6px; color:var(--dim)"></span></span>
+                        <span id="socialWechatStatus3" class="status info" style="margin:0; padding:2px 8px; font-size:11px">等待启动...</span>
+                    </div>
+                    <div style="display:flex; gap:8px">
+                        <button class="btn btn-primary" id="btnStartWechat3" onclick="startSocial('wechat', '3')" style="flex:2; background:linear-gradient(135deg,#059669,#10b981); padding:6px 12px; font-size:12px">🚀 启动</button>
+                        <button class="btn btn-secondary" onclick="peekBrowser('wechat', '3')" style="flex:1; padding:6px 12px; font-size:12px">👀 实况</button>
+                        <button class="btn btn-danger" onclick="stopSocial('wechat', '3')" style="padding:6px 12px; font-size:12px">停止</button>
+                    </div>
+                </div>
+                <!-- 视频号调度器总控 Card -->
+                <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); padding:12px; border-radius:8px">
+                    <div style="font-weight:600; font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between">
+                        <span>⚙️ 视频号巡检总控</span>
+                        <span id="wechatStatus" class="status info" style="margin:0; padding:2px 8px; font-size:11px">检测中...</span>
+                    </div>
+                    <div id="wechatScheduleDetail" style="font-size:12px; color:var(--dim); line-height:1.6; margin-bottom:8px">正在读取调度状态...</div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button class="btn btn-primary" id="btnStartWechat" onclick="startSocial('wechat')" style="flex:2; background:linear-gradient(135deg,#8b5cf6,#a78bfa); padding:6px 12px; font-size:12px">🔄 启动调度器</button>
+                        <button class="btn btn-danger" onclick="stopSocial('wechat')" style="padding:6px 12px; font-size:12px">停止</button>
+                        <label style="display:flex; align-items:center; gap:4px; font-size:11px; color:var(--dim); cursor:pointer; margin-left:5px;">
+                            <input type="checkbox" id="chkAttachWechat" checked> 接管免登录
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Reply Guard Health -->
+    <div class="step active">
+        <div class="step-header" style="justify-content: space-between">
+            <div class="step-title">🛡️ 抖音/视频号回复健康状态</div>
+            <button class="btn btn-secondary" onclick="refreshReplyGuardHealth()" style="padding:4px 12px; font-size:12px">🔄 刷新</button>
+        </div>
+        <div class="step-body" style="padding-left:0">
+            <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:12px; height:180px;">
+                <div style="overflow:auto; height:100%; border:1px solid #334155; border-radius:4px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:12px; color:#cbd5e0;">
+                        <thead style="background:rgba(255,255,255,0.05); position:sticky; top:0;">
+                            <tr>
+                                <th style="padding:10px; border:1px solid #334155;">账号编号/昵称</th>
+                                <th style="padding:10px; border:1px solid #334155;">状态</th>
+                                <th style="padding:10px; border:1px solid #334155;">本小时</th>
+                                <th style="padding:10px; border:1px solid #334155;">今日</th>
+                                <th style="padding:10px; border:1px solid #334155;">连续失败</th>
+                                <th style="padding:10px; border:1px solid #334155;">暂停到</th>
+                                <th style="padding:10px; border:1px solid #334155;">最近异常</th>
+                            </tr>
+                        </thead>
+                        <tbody id="replyGuardHealthTableBody">
+                            <tr><td colspan="7" style="padding:20px; text-align:center;">正在加载防封控状态...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="border:1px solid #334155; padding:10px; display:flex; flex-direction:column; height:100%; min-height:0; overflow:hidden; box-sizing:border-box; border-radius:4px; font-size:12px; color:#cbd5e0;">
+                    <div style="font-weight:700; margin-bottom:8px; color:#93c5fd; flex-shrink:0;">风控事件</div>
+                    <div id="replyGuardEvents" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:6px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leads Viewer -->
+    <div class="step active">
+        <div class="step-header" style="justify-content: space-between">
+            <div class="step-title">🎯 商机账本 <span id="leadsLedgerSummary" style="font-size:12px;color:#94a3b8;font-weight:500"></span></div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <label style="font-size:12px;color:#94a3b8">排序
+                    <select id="leadsSortMode" onchange="onLeadsSortModeChange(this.value)" style="margin-left:4px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px;">
+                        <option value="time_desc">🕒 最新时间优先</option>
+                        <option value="todo_first">📌 待跟进优先</option>
+                        <option value="time_asc">🕓 最早时间优先</option>
+                    </select>
+                </label>
+                <button class="btn btn-secondary" onclick="exportLeads()" style="padding:4px 12px; font-size:12px; background:var(--accent2)">📊 导出 Excel</button>
+                <button class="btn btn-secondary" onclick="refreshLeads()" style="padding:4px 12px; font-size:12px">🔄 刷新</button>
+                <button class="btn btn-secondary" onclick="openLeadsFile()" style="padding:4px 12px; font-size:12px">📂 打开文件</button>
+            </div>
+        </div>
+        <div class="step-body" style="padding-left:0">
+                <div id="leadsTableContainer" style="overflow:auto; max-height:520px; border:1px solid #334155;">
+                    <table id="leadsTable" style="width:100%; border-collapse:collapse; font-size:12px; color:#cbd5e0;">
+                        <thead style="background:rgba(255,255,255,0.05); position:sticky; top:0;">
+                            <tr>
+                                <th style="padding:10px; border:1px solid #334155; cursor:pointer; user-select:none;" onclick="toggleLeadsTimeSort()" title="点击切换最新/最早时间排序">时间 <span id="leadsTimeSortArrow" style="color:#38bdf8">▾</span></th>
+                                <th style="padding:10px; border:1px solid #334155;">平台/来源</th>
+                                <th style="padding:10px; border:1px solid #334155;">昵称</th>
+                                <th style="padding:10px; border:1px solid #334155;">联系电话</th>
+                                <th style="padding:10px; border:1px solid #334155;">来源 / 需求 / 关注资源 / 沟通摘要</th>
+                                <th style="padding:10px; border:1px solid #334155; text-align:center;">状态/操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leadsTableBody">
+                            <tr><td colspan="6" style="padding:20px; text-align:center;">正在加载商机...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+        </div>
+    </div>
+
+    <!-- Reply Work Queue -->
+    <div class="step active">
+        <div class="step-header" style="justify-content: space-between">
+            <div class="step-title">📌 待处理队列（高意向 / 人工确认）</div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <label style="font-size:12px;color:#94a3b8">业务池
+                    <select id="replyQueueModeFilter" onchange="refreshReplyWorkQueue(true)" style="margin-left:4px;background:#0f172a;color:#38bdf8;border:1px solid #0284c7;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:600;">
+                        <option value="active">📌 今日紧急待回复</option>
+                        <option value="reactivation">🔥 3-5天降价追访激活</option>
+                    </select>
+                </label>
+                <label style="font-size:12px;color:#94a3b8">平台
+                    <select id="replyQueuePlatformFilter" style="margin-left:4px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px;">
+                        <option value="">全部平台</option>
+                        <option value="抖音">抖音</option>
+                        <option value="视频号">视频号</option>
+                        <option value="微信">微信</option>
+                    </select>
+                </label>
+                <label style="font-size:12px;color:#94a3b8">账号
+                    <select id="replyQueueAccountFilter" style="margin-left:4px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px;">
+                        <option value="">全部账号</option>
+                    </select>
+                </label>
+                <span id="replyQueueFilterSummary" style="font-size:12px;color:#64748b;"></span>
+                <button class="btn btn-secondary" onclick="refreshReplyWorkQueue(true)" style="padding:4px 12px; font-size:12px">🔄 刷新</button>
+                <button class="btn btn-secondary" onclick="triggerImmediateSocialSync()" style="padding:4px 12px; font-size:12px; background:#0f766e; color:#fff; border-color:#0d9488;">⚡ 全网抓取同步</button>
+                <button class="btn btn-primary" id="btnBatchPublishQueue" onclick="batchPublishAllPendingReplies()" style="padding:4px 12px; font-size:12px; background:#0284c7; border-color:#0369a1;">⚡ 批量安全发布</button>
+            </div>
+        </div>
+        <div class="step-body" style="padding-left:0">
+            <div style="overflow:auto; max-height:420px; border:1px solid #334155;">
+                <table style="width:100%; border-collapse:collapse; font-size:12px; color:#cbd5e0;">
+                    <thead style="background:rgba(255,255,255,0.05); position:sticky; top:0;">
+                        <tr>
+                            <th style="padding:10px; border:1px solid #334155; width:52px; text-align:center;">序号</th>
+                            <th style="padding:10px; border:1px solid #334155; width:130px;">平台/账号</th>
+                            <th style="padding:10px; border:1px solid #334155; width:75px; text-align:center;">时间</th>
+                            <th style="padding:10px; border:1px solid #334155; width:155px;">客户/来源</th>
+                            <th style="padding:10px; border:1px solid #334155; width:75px; text-align:center;">状态</th>
+                            <th style="padding:10px; border:1px solid #334155;">最后三条评论/私信</th>
+                            <th style="padding:10px; border:1px solid #334155;">类型/等级</th>
+                            <th style="padding:10px; border:1px solid #334155;">采集进度/目标/回复内容</th>
+                            <th style="padding:10px; border:1px solid #334155;">草稿</th>
+                            <th style="padding:10px; border:1px solid #334155;">人工回复纠正</th>
+                            <th style="padding:10px; border:1px solid #334155;">信息回复依据</th>
+                            <th style="padding:10px; border:1px solid #334155; width:110px; text-align:center;">确认 / 发布</th>
+                        </tr>
+                    </thead>
+                    <tbody id="replyWorkQueueTableBody">
+                        <tr><td colspan="12" style="padding:20px; text-align:center;">正在加载待处理队列...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Profile Viewer -->
+    <div class="step active">
+        <div class="step-header" style="justify-content: space-between">
+            <div class="step-title">👥 抖音客户档案 (customer_profiles.json)</div>
+            <button class="btn btn-secondary" onclick="refreshCustomerProfiles()" style="padding:4px 12px; font-size:12px">🔄 刷新</button>
+        </div>
+        <div class="step-body" style="padding-left:0">
+            <div style="overflow:auto; max-height:340px; border:1px solid #334155;">
+                <table style="width:100%; border-collapse:collapse; font-size:12px; color:#cbd5e0;">
+                    <thead style="background:rgba(255,255,255,0.05); position:sticky; top:0;">
+                        <tr>
+                            <th style="padding:10px; border:1px solid #334155;">最近互动</th>
+                            <th style="padding:10px; border:1px solid #334155;">账号</th>
+                            <th style="padding:10px; border:1px solid #334155;">昵称</th>
+                            <th style="padding:10px; border:1px solid #334155;">状态</th>
+                            <th style="padding:10px; border:1px solid #334155;">意向</th>
+                            <th style="padding:10px; border:1px solid #334155;">联系方式</th>
+                            <th style="padding:10px; border:1px solid #334155;">最近消息</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerProfilesTableBody">
+                        <tr><td colspan="7" style="padding:20px; text-align:center;">正在加载客户档案...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-time Console Logs -->
+    <div class="step active">
+        <div class="step-header" style="justify-content: space-between">
+            <div class="step-title">📟 巡检控制台日志</div>
+            <button class="btn btn-secondary" onclick="refreshSocialStatsAndLogs()" style="padding:4px 12px; font-size:11px">🔄 刷新统计/日志</button>
+        </div>
+        <div class="step-body" style="padding-left:0">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px">
+                <div>
+                    <div style="font-size:12px; font-weight:700; color:#4ade80; margin-bottom:6px">🎵 抖音回复日志</div>
+                    <div id="douyinConsole" class="log-panel" style="display:block; height:220px; background:#000; font-size:12px; color:#cbd5e0; white-space: pre-wrap;">
+                        等待任务启动...
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:12px; font-weight:700; color:#10b981; margin-bottom:6px">💚 视频号回复日志</div>
+                    <div id="socialWechatConsole" class="log-panel" style="display:block; height:220px; background:#000; font-size:12px; color:#cbd5e0; white-space: pre-wrap;">
+                        等待任务启动...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

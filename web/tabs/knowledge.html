@@ -1,0 +1,500 @@
+<div id="knowledge-base" class="tab-content">
+    <!-- 顶部主导航分栏 -->
+    <div class="knowledge-nav-tabs" style="display:flex; gap:10px; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:12px; flex-wrap:wrap; align-items:center">
+        <button class="btn btn-primary kb-nav-btn" id="kbNavBtnAtlas" onclick="switchKbSubView('atlas')" style="font-weight:700; padding:8px 16px; font-size:13px; display:flex; align-items:center; gap:6px">
+            <span>🌐</span> 业务知识中心与零下载直展
+        </button>
+        <button class="btn btn-secondary kb-nav-btn" id="kbNavBtnFeishu" onclick="switchKbSubView('feishu')" style="font-weight:600; padding:8px 16px; font-size:13px; display:flex; align-items:center; gap:6px">
+            <span>🔗</span> 飞书 Wiki 空间同步
+        </button>
+        <button class="btn btn-secondary kb-nav-btn" id="kbNavBtnResearch" onclick="switchKbSubView('research')" style="font-weight:600; padding:8px 16px; font-size:13px; display:flex; align-items:center; gap:6px">
+            <span>🚀</span> AI 产业深度研究
+        </button>
+        <button class="btn btn-secondary kb-nav-btn" id="kbNavBtnIntel" onclick="switchKbSubView('intel')" style="font-weight:600; padding:8px 16px; font-size:13px; display:flex; align-items:center; gap:6px">
+            <span>🧠</span> 视频情报与曝光复核
+        </button>
+        <span style="margin-left:auto; font-size:12px; color:var(--dim); display:flex; align-items:center; gap:6px">
+            <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981"></span>
+            知识真源: <code>/path/to/home/Documents</code> (已严格剥离运行日志与脚本)
+        </span>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- 子视图 1：🌐 全域业务知识中心 (Curated Business Knowledge & Zero-Download Explorer) -->
+    <!-- ========================================================================================= -->
+    <div id="kbSubViewAtlas" class="kb-subview" style="display:block">
+
+        <!-- 核心业务知识七大维度导航胶囊 (Knowledge Dimensions Bar) -->
+        <div class="step active" style="margin-bottom:16px; padding:12px 16px; background:linear-gradient(135deg, rgba(30,41,59,0.5), rgba(15,23,42,0.6)); border:1px solid var(--border); border-radius:12px">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px">
+                <div style="font-size:13.5px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px">
+                    <span>📚</span> 业务知识体系七大核心分类（标准 · 守则 · 流程SOP · 认知学习 · 专题研报 · 业务复盘 · 💰搞钱底牌）
+                </div>
+                <div id="kbAtlasTotalStats" style="font-size:12px; color:var(--dim); font-weight:600">正在统计精选知识资产...</div>
+            </div>
+
+            <!-- 七大维度胶囊列表 -->
+            <div id="kbDimensionPillsBar" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin">
+                <button class="kb-dim-pill active" id="kbDimPill_all" onclick="filterByDimension('all')">
+                    <span class="dim-icon">🌐</span>
+                    <span class="dim-name">全域精选</span>
+                    <span class="dim-count" id="kbDimCount_all">...</span>
+                </button>
+                <button class="kb-dim-pill" id="kbDimPill_monetization" onclick="filterByDimension('monetization')" style="border-color:rgba(234,179,8,0.4); background:rgba(234,179,8,0.08)">
+                    <span class="dim-icon">💰</span>
+                    <span class="dim-name" style="color:#eab308; font-weight:700">搞钱底牌与赢单库</span>
+                    <span class="dim-count" id="kbDimCount_monetization" style="background:#eab308; color:#000; font-weight:800">...</span>
+                </button>
+                <button class="kb-dim-pill" id="kbDimPill_standards" onclick="filterByDimension('standards')">
+                    <span class="dim-icon">📐</span>
+                    <span class="dim-name">标准与规范</span>
+                    <span class="dim-count" id="kbDimCount_standards">...</span>
+                </button>
+                <button class="kb-dim-pill" id="kbDimPill_rules" onclick="filterByDimension('rules')">
+                    <span class="dim-icon">⛔</span>
+                    <span class="dim-name">守则与红线</span>
+                    <span class="dim-count" id="kbDimCount_rules">...</span>
+                </button>
+                <button class="kb-dim-pill" id="kbDimPill_sop" onclick="filterByDimension('sop')">
+                    <span class="dim-icon">🔄</span>
+                    <span class="dim-name">流程与SOP</span>
+                    <span class="dim-count" id="kbDimCount_sop">...</span>
+                </button>
+                <button class="kb-dim-pill" id="kbDimPill_learning" onclick="filterByDimension('learning')">
+                    <span class="dim-icon">💡</span>
+                    <span class="dim-name">认知与学习</span>
+                    <span class="dim-count" id="kbDimCount_learning">...</span>
+                </button>
+                <button class="kb-dim-pill" id="kbDimPill_domain" onclick="filterByDimension('domain')">
+                    <span class="dim-icon">📑</span>
+                    <span class="dim-name">专题研报</span>
+                    <span class="dim-count" id="kbDimCount_domain">...</span>
+                </button>
+                <button class="kb-dim-pill" id="kbDimPill_review" onclick="filterByDimension('review')">
+                    <span class="dim-icon">📈</span>
+                    <span class="dim-name">复盘与进化</span>
+                    <span class="dim-count" id="kbDimCount_review">...</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 业务板块知识地图 (可折叠) -->
+        <div class="step active" style="margin-bottom:16px; padding:14px 16px; background:linear-gradient(135deg, rgba(20,101,52,0.06), rgba(15,118,110,0.04)); border:1px solid rgba(20,101,52,0.2); border-radius:12px">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+                <div style="font-size:13.5px; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:8px">
+                    <span>🗺️</span> 业务板块知识分布地图
+                </div>
+                <div style="display:flex; gap:8px; align-items:center">
+                    <button class="btn btn-secondary btn-small" onclick="loadKnowledgeAtlas()" style="padding:2px 8px; font-size:11px">🔄 刷新</button>
+                    <button class="btn btn-secondary btn-small" id="kbAtlasCollapseBtn" onclick="toggleAtlasSection()" style="padding:2px 8px; font-size:11px" title="折叠/展开业务地图">🔼 折叠地图</button>
+                </div>
+            </div>
+
+            <!-- 业务板块卡片网格 -->
+            <div id="kbDepartmentCardsGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; transition:all 0.25s ease">
+                <div style="grid-column:1/-1; padding:18px; text-align:center; color:var(--dim)">⏳ 正在加载业务板块知识地图...</div>
+            </div>
+        </div>
+
+        <!-- 全局高精全文检索栏 -->
+        <div class="step active" style="margin-bottom:16px; padding:14px 16px; background:var(--card); border:1px solid var(--border); border-radius:12px">
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap">
+                <div style="position:relative; flex:1; min-width:260px">
+                    <input type="text" id="kbSearchInput" placeholder="🔍 检索各业务知识（如：劳务定额、防封红线、客拓SOP、张潇雨案例、大棚造价、Prompt金库）..."
+                           style="width:100%; padding:10px 36px 10px 14px; border-radius:8px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:13.5px; font-weight:600; outline:none"
+                           onkeydown="if(event.key==='Enter') executeKnowledgeSearch()">
+                    <span id="kbSearchClearBtn" onclick="clearKnowledgeSearch()" style="position:absolute; right:12px; top:10px; cursor:pointer; color:var(--dim); display:none; font-size:14px">✕</span>
+                </div>
+                <select id="kbSearchDeptSelect" style="padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:13px; font-weight:600; outline:none">
+                    <option value="all">🌐 全部业务板块</option>
+                    <option value="xiaoyu">🀄 业务统筹（Xiaoyu）</option>
+                    <option value="labor">🏗️ 造价管理（Cost Management）</option>
+                    <option value="ft">🚢 外贸经营管理（Lao W）</option>
+                    <option value="matrix">📱 视频矩阵（Agri Matrix）</option>
+                    <option value="resource">🌾 产业资源（Agri Resource）</option>
+                    <option value="conversion">💬 私域转化（Conversion）</option>
+                    <option value="drama">🎭 产业短剧（Short Drama）</option>
+                    <option value="videoops">📊 运营助手（Video Ops）</option>
+                    <option value="personal">💡 商业认知与财富飞轮</option>
+                    <option value="dedao">📚 得到商业经典与大师课</option>
+                    <option value="digital_agri">🌱 农业数字服务与Prompt</option>
+                    <option value="resource_mat">📋 获客标准物料与测算</option>
+                    <option value="evolution">🧬 00_系统复盘与进化</option>
+                </select>
+                <select id="kbSearchDimensionSelect" style="padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:13px; font-weight:600; outline:none">
+                    <option value="all">🏷️ 全部知识维度</option>
+                    <option value="monetization">💰 搞钱底牌与赢单库</option>
+                    <option value="standards">📐 标准与规范</option>
+                    <option value="rules">⛔ 守则与红线</option>
+                    <option value="sop">🔄 业务流程与SOP</option>
+                    <option value="learning">💡 认知与学习</option>
+                    <option value="domain">📑 知识专题与研报</option>
+                    <option value="review">📈 复盘与进化</option>
+                </select>
+                <button class="btn btn-primary" onclick="executeKnowledgeSearch()" style="padding:10px 20px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px">
+                    <span>⚡</span> 检索知识
+                </button>
+            </div>
+
+            <!-- 快捷业务标签 -->
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+                <span style="font-size:11.5px; color:var(--dim); font-weight:600">🎯 典型知识检索:</span>
+                <span class="kb-quick-tag" onclick="quickSearchKeyword('定额')">📐 劳务计价定额</span>
+                <span class="kb-quick-tag" onclick="quickSearchKeyword('防封红线')">⛔ 防封熔断红线</span>
+                <span class="kb-quick-tag" onclick="quickSearchKeyword('SOP')">🔄 业务标准工作流</span>
+                <span class="kb-quick-tag" onclick="quickSearchKeyword('财富飞轮')">💡 3C成长与商业认知</span>
+                <span class="kb-quick-tag" onclick="quickSearchKeyword('案例课')">📚 得到商业案例课</span>
+                <span class="kb-quick-tag" onclick="quickSearchKeyword('大棚造价')">📑 大棚造价测算</span>
+                <span class="kb-quick-tag" onclick="quickSearchKeyword('UQD')">🚢 外贸UQD客拓SOP</span>
+                <span class="kb-quick-tag" onclick="quickSearchKeyword('数据复盘')">📈 矩阵账号数据复盘</span>
+            </div>
+
+            <!-- 搜索结果折叠区 (默认隐藏) -->
+            <div id="kbSearchResultsWrapper" style="display:none; margin-top:14px; border-top:1px solid var(--border); padding-top:12px">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                    <span id="kbSearchResultsSummary" style="font-size:12.5px; font-weight:700; color:var(--accent)">找到 0 条高置信度知识文档</span>
+                    <button class="btn btn-secondary btn-small" onclick="closeSearchResults()" style="padding:2px 8px; font-size:11px">收起结果</button>
+                </div>
+                <div id="kbSearchResultsList" style="max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:4px"></div>
+            </div>
+        </div>
+
+        <!-- 两栏沉浸式业务知识工作台与零下载直展中心 -->
+        <div id="kbWorkspaceGrid" class="kb-workspace-grid">
+            <!-- 左栏：精选知识清单与分级过滤 -->
+            <div id="kbExplorerCol" class="step active" style="margin:0; padding:14px; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; height:100%">
+                <!-- 头部工具栏：模式切换与排版宽度切换 -->
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border)">
+                    <div style="font-size:13px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:6px">
+                        <span>📖</span>
+                        <span id="kbListModeTitle">业务知识清单</span>
+                        <span id="kbListCountBadge" style="font-size:11px; padding:1px 6px; border-radius:10px; background:rgba(16,185,129,0.15); color:#10b981; font-weight:600">...</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:3px; background:var(--card2); border:1px solid var(--border); border-radius:6px; padding:2px">
+                        <button class="kb-layout-btn active" id="kbBtnRatioStd" onclick="setKbLayoutRatio('std')" title="标准比例 (460px)">标准</button>
+                        <button class="kb-layout-btn" id="kbBtnRatioWide" onclick="setKbLayoutRatio('wide')" title="加宽列表 (560px)">加宽</button>
+                        <button class="kb-layout-btn" id="kbBtnRatioCompact" onclick="setKbLayoutRatio('compact')" title="紧凑列表 (380px)">紧凑</button>
+                    </div>
+                </div>
+
+                <!-- 知识筛选控制区：板块与维度双级联下拉 -->
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:10px">
+                    <div>
+                        <label style="font-size:10.5px; color:var(--dim); font-weight:700; text-transform:uppercase; margin-bottom:3px; display:block">业务板块</label>
+                        <select id="kbExplorerDeptSelect" onchange="onExplorerDeptChange(this.value)" style="width:100%; padding:6px 8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:12px; font-weight:700; outline:none">
+                            <option value="all">🌐 全域板块 (全部)</option>
+                            <option value="业务统筹（Xiaoyu）">🀄 业务统筹</option>
+                            <option value="造价管理（Cost Management）">🏗️ 造价管理</option>
+                            <option value="外贸经营管理（Lao W）">🚢 外贸经营</option>
+                            <option value="账号管理与视频分发（Agri Matrix）">📱 视频矩阵</option>
+                            <option value="农业产业资源管理（Agri Resource）">🌾 产业资源</option>
+                            <option value="微信客户维护（Client Conversion）">💬 私域转化</option>
+                            <option value="产业短剧平台（Short Drama）">🎭 产业短剧</option>
+                            <option value="短视频运营助手（Video Ops）">📊 运营助手</option>
+                            <option value="私人助理（personl）">💡 商业认知与财富飞轮</option>
+                            <option value="得到课程">📚 得到商业案例课</option>
+                            <option value="农业数字信息服务">🌱 农业数字服务与Prompt</option>
+                            <option value="农业矩阵私域获客物料库">📋 获客标准物料</option>
+                            <option value="00_系统复盘与进化">🧬 系统复盘与进化</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:10.5px; color:var(--dim); font-weight:700; text-transform:uppercase; margin-bottom:3px; display:block">知识维度</label>
+                        <select id="kbExplorerDimSelect" onchange="onExplorerDimChange(this.value)" style="width:100%; padding:6px 8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:12px; font-weight:700; outline:none">
+                            <option value="all">🏷️ 全部知识维度</option>
+                            <option value="monetization">💰 搞钱底牌与赢单库</option>
+                            <option value="standards">📐 业务标准与规范</option>
+                            <option value="rules">⛔ 业务守则与红线</option>
+                            <option value="sop">🔄 业务流程与SOP</option>
+                            <option value="learning">💡 认知与学习内容</option>
+                            <option value="domain">📑 知识专题与研报</option>
+                            <option value="review">📈 系统与业务复盘</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 二级专业分类快捷筛选胶囊栏 (动态按板块展开) -->
+                <div id="kbSubCategorySection" style="margin-bottom:8px; display:none; padding:7px 10px; border-radius:8px; background:var(--card2); border:1px solid var(--border)">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px">
+                        <span style="font-size:10.5px; color:var(--dim); font-weight:700">📁 二级专业子分类</span>
+                        <span id="kbSubCatActiveName" style="font-size:10.5px; color:#10b981; font-weight:700">全部</span>
+                    </div>
+                    <div id="kbSubCategoryPillsBar" style="display:flex; gap:5px; overflow-x:auto; padding-bottom:2px; scrollbar-width:thin">
+                        <!-- JS 动态渲染 -->
+                    </div>
+                </div>
+
+                <!-- 快捷内搜索输入框 -->
+                <div style="position:relative; margin-bottom:8px">
+                    <input type="text" id="kbExplorerFilterInput" placeholder="🔍 快速过滤当前列表..."
+                           style="width:100%; padding:6px 28px 6px 10px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:11.5px; outline:none"
+                           oninput="onExplorerFilterInput(this.value)">
+                    <span id="kbExplorerFilterClear" onclick="clearExplorerFilterInput()" style="position:absolute; right:8px; top:6px; cursor:pointer; color:var(--dim); display:none; font-size:12px">✕</span>
+                </div>
+
+                <!-- 知识列表展示容器 (精选卡片流) -->
+                <div id="kbExplorerFileList" style="flex:1; min-height:0; overflow-y:auto; border:1px solid var(--border); border-radius:8px; background:var(--card2); padding:6px; display:flex; flex-direction:column; gap:6px">
+                    <div style="padding:20px; text-align:center; color:var(--dim); font-size:12px">⏳ 正在加载业务知识清单...</div>
+                </div>
+            </div>
+
+            <!-- 右栏：零下载沉浸式全屏知识阅读器 -->
+            <div id="kbViewerCol" class="step active" style="margin:0; padding:16px; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; height:100%">
+                <!-- 预览器头部元数据卡片 -->
+                <div style="border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px">
+                        <div style="display:flex; align-items:flex-start; gap:10px; min-width:240px; flex:1">
+                            <span id="kbViewerIcon" style="font-size:26px; flex-shrink:0; margin-top:2px">📄</span>
+                            <div style="min-width:0; flex:1">
+                                <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px; flex-wrap:wrap">
+                                    <span id="kbViewerDimTag" style="font-size:11px; padding:2px 8px; border-radius:4px; background:rgba(59,130,246,0.12); color:#3b82f6; font-weight:700; display:none">📐 标准规范</span>
+                                    <span id="kbViewerDeptTag" style="font-size:11px; padding:2px 8px; border-radius:4px; background:rgba(16,185,129,0.12); color:#10b981; font-weight:700; display:none">🀄 业务统筹</span>
+                                    <span id="kbViewerExtTag" style="font-size:10.5px; padding:1px 6px; border-radius:4px; background:var(--card2); border:1px solid var(--border); color:var(--dim); font-family:monospace; display:none">MD</span>
+                                </div>
+                                <div id="kbViewerFileName" style="font-size:16px; font-weight:700; color:var(--text); line-height:1.4">请选择左侧知识文档进行沉浸式直展阅读</div>
+                                <div id="kbViewerRelPath" style="font-size:11px; color:var(--dim); font-family:monospace; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis" title="点击可复制相对路径">知识真源已就绪</div>
+                            </div>
+                        </div>
+
+                        <!-- 操作动作按钮组 -->
+                        <div style="display:flex; gap:6px; align-items:center; flex-shrink:0; margin-top:4px">
+                            <button id="kbBtnOpenTypora" class="btn btn-primary" onclick="openCurrentInTypora()" style="display:none; padding:4px 10px; font-size:12px; background:#0284c7; border:none; font-weight:600">
+                                💻 Typora 打开
+                            </button>
+                            <button class="btn btn-secondary" onclick="copyKnowledgeContent()" style="padding:4px 10px; font-size:12px">
+                                📋 复制正文
+                            </button>
+                            <a id="kbBtnRawFile" href="#" target="_blank" class="btn btn-secondary" style="padding:4px 10px; font-size:12px; text-decoration:none; display:none">
+                                🔗 原始文件
+                            </a>
+                            <button class="btn btn-secondary" onclick="printKnowledgeContent()" style="padding:4px 10px; font-size:12px">
+                                🖨️ 打印/PDF
+                            </button>
+                            <button id="kbBtnToggleFullPreview" class="btn btn-secondary" onclick="toggleKbFullPreview()" style="padding:4px 10px; font-size:12px; font-weight:600" title="切换全屏直展/恢复双栏">
+                                ⛶ 全屏直展
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 交互式 SheetJS 工作表切换栏 (仅 Excel / CSV 时展示) -->
+                <div id="kbViewerSheetTabs" style="display:none; gap:6px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border); overflow-x:auto"></div>
+
+                <!-- 核心预览舞台 -->
+                <div id="kbViewerBody" style="flex:1; min-height:0; overflow-y:auto; border:1px solid var(--border); border-radius:8px; background:#ffffff; position:relative">
+                    <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; color:var(--dim); padding:40px; text-align:center">
+                        <span style="font-size:46px; margin-bottom:12px">💡</span>
+                        <h3 style="font-size:16px; font-weight:700; color:var(--text); margin-bottom:6px">业务知识中心：即点即展</h3>
+                        <p style="font-size:12.5px; color:var(--dim); max-width:480px; line-height:1.6">
+                            已全面剔除运行代码脚本与中间执行日志。<br>
+                            点击左侧任意业务知识条目，可直接查看：<br>
+                            <b>业务计价定额与合同规范</b> · <b>风控与防封安全红线</b> · <b>标准工作流SOP</b><br>
+                            <b>得到大师课认知体系</b> · <b>宏观研报与造价测算</b> · <b>业务数据复盘</b>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- 子视图 2：🔗 飞书 Wiki 空间同步 (保留原生所有 ID 与逻辑) -->
+    <!-- ========================================================================================= -->
+    <div id="kbSubViewFeishu" class="kb-subview" style="display:none">
+        <div style="margin-bottom:18px; padding:15px; background:rgba(59,130,246,0.08); border-radius:12px; border:1px solid rgba(59,130,246,0.2)">
+            <p style="color:#3b82f6; font-weight:600; margin-bottom:4px">📚 模式：飞书知识库多端同步与内容检索</p>
+            <p style="color:var(--dim); font-size:13px">连接飞书开放平台 Wiki (知识空间)，支持实时提取云端政策/技术文档，并将本地编排的周报及策划报告一键同步挂载到飞书知识空间。</p>
+        </div>
+
+        <!-- 知识空间连接配置 -->
+        <div class="step active" style="margin-bottom:20px; padding:15px">
+            <div style="font-size:14px; font-weight:700; color:#3b82f6; margin-bottom:12px; border-bottom:1px solid rgba(59,130,246,0.1); padding-bottom:8px">
+                🔗 飞书 Wiki 知识空间配置
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:12px; align-items:center">
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">飞书知识库空间 Space ID</label>
+                    <input type="text" id="kbFeishuSpaceId" value="73499182390123" placeholder="例如: 73499182390123" style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px">
+                </div>
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">默认挂载父节点 Token (Node Token)</label>
+                    <input type="text" id="kbFeishuParentToken" placeholder="可选，留空则发布在知识库根目录" style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px">
+                </div>
+                <div style="padding-top:18px">
+                    <button class="btn btn-primary" onclick="testFeishuWikiConnection()" style="padding:8px 16px; font-size:13px; font-weight:600">
+                        🔌 测试连接
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 飞书知识库节点树与云端同步 -->
+        <div class="step active" style="margin-bottom:20px; padding:15px">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:8px">
+                <div style="font-size:14px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:6px">
+                    <span>📑</span> 飞书知识库云端节点清单 (在线同步状态)
+                </div>
+                <div style="display:flex; gap:8px">
+                    <button class="btn btn-secondary btn-small" onclick="loadFeishuWikiNodes()">🔄 刷新节点树</button>
+                    <button class="btn btn-secondary btn-small" onclick="openCreateWikiNodeModal()">➕ 新建云端文档</button>
+                </div>
+            </div>
+            <div id="kbFeishuNodeList" style="max-height:300px; overflow-y:auto; border:1px solid var(--border); border-radius:6px; padding:8px; background:var(--card2)">
+                <div style="padding:15px; text-align:center; color:var(--dim); font-size:12.5px">
+                    ⏳ 正在探测飞书知识空间授权及节点数据...
+                </div>
+            </div>
+        </div>
+
+        <!-- 本地复盘与研报一键推送到飞书 -->
+        <div class="step active" style="margin-bottom:20px; padding:15px">
+            <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:8px">
+                📤 本地业务报告推送到飞书知识库
+            </div>
+            <div style="display:grid; grid-template-columns: 2fr 1fr auto; gap:12px; align-items:center">
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">选择本地产出的报告/文档</label>
+                    <select id="kbLocalReportSelect" style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px">
+                        <option value="">-- 选择待同步的报告 --</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">同步目标格式</label>
+                    <select id="kbSyncTargetFormat" style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px">
+                        <option value="docx">飞书云文档 (DocX 原生排版)</option>
+                        <option value="wiki_node">知识库独立节点 (Wiki Node)</option>
+                    </select>
+                </div>
+                <div style="padding-top:18px">
+                    <button class="btn btn-primary" onclick="syncLocalReportToFeishu()" style="padding:8px 18px; font-size:13px; font-weight:700">
+                        🚀 确认同步至飞书
+                    </button>
+                </div>
+            </div>
+            <div id="kbFeishuSyncStatus" style="margin-top:10px; font-size:12px; display:none"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- 子视图 3：🚀 AI 产业深度研究 (保留原生所有 ID 与逻辑) -->
+    <!-- ========================================================================================= -->
+    <div id="kbSubViewResearch" class="kb-subview" style="display:none">
+        <div style="margin-bottom:18px; padding:15px; background:rgba(16,185,129,0.08); border-radius:12px; border:1px solid rgba(16,185,129,0.2)">
+            <p style="color:#10b981; font-weight:600; margin-bottom:4px">🌱 模式：AI 产业深度研究引擎 (自动检索 + 专家归纳 + 行业研报生成)</p>
+            <p style="color:var(--dim); font-size:13px">基于本地知识库结合权威开源农业研报（四川省/农业农村部数据），自主发起多轮深度追问研究，自动输出高质量决策研报并归档。</p>
+        </div>
+
+        <!-- 启动深度研究任务 -->
+        <div class="step active" style="margin-bottom:20px; padding:15px">
+            <div style="font-size:14px; font-weight:700; color:#10b981; margin-bottom:12px; border-bottom:1px solid rgba(16,185,129,0.1); padding-bottom:8px">
+                🔍 开启产业专项研究
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px">
+                <div>
+                    <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">研究课题 / 产业方向</label>
+                    <input type="text" id="kbResearchTopicInput" placeholder="例如: 2026年四川土地流转价格走势与农业高标准农田建设补贴标准" style="width:100%; padding:10px 12px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13.5px; font-weight:600">
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:12px; align-items:center">
+                    <div>
+                        <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">研究深度</label>
+                        <select id="kbResearchDepth" style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px">
+                            <option value="quick">⚡ 敏捷洞察 (3轮搜索，快速摘要，约30秒)</option>
+                            <option value="deep" selected>🔬 深度专题研报 (6轮穷尽检索，多维推演，约2分钟)</option>
+                            <option value="exhaustive">🏛️ 战略白皮书 (10轮全网覆盖，政策+财务测算+风险，约4分钟)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px">知识归档位置</label>
+                        <select id="kbResearchSaveLocation" style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:13px">
+                            <option value="00_系统复盘与进化">00_系统复盘与进化</option>
+                            <option value="业务统筹（Xiaoyu）">业务统筹（Xiaoyu）</option>
+                            <option value="农业产业资源管理（Agri Resource）">农业产业资源管理（Agri Resource）</option>
+                            <option value="造价管理（Cost Management）">造价管理（Cost Management）</option>
+                            <option value="外贸经营管理（Lao W）">外贸经营管理（Lao W）</option>
+                        </select>
+                    </div>
+                    <div style="padding-top:18px">
+                        <button class="btn btn-primary" id="kbBtnStartResearch" onclick="startIndustryResearch()" style="padding:9px 20px; font-size:13.5px; font-weight:700">
+                            🚀 发起深度研究
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 研究执行进度看板 -->
+            <div id="kbResearchProgressBox" style="display:none; margin-top:16px; padding:12px; border-radius:8px; background:var(--card2); border:1px solid var(--border)">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                    <span id="kbResearchStatusText" style="font-size:13px; font-weight:700; color:#10b981">正在准备研究知识库...</span>
+                    <span id="kbResearchTimeElapsed" style="font-size:12px; color:var(--dim); font-family:monospace">00:00</span>
+                </div>
+                <div style="width:100%; height:6px; background:var(--border); border-radius:3px; overflow:hidden">
+                    <div id="kbResearchProgressBar" style="width:5%; height:100%; background:linear-gradient(90deg, #10b981, #06b6d4); transition:width 0.3s ease"></div>
+                </div>
+                <div id="kbResearchLogs" style="margin-top:10px; max-height:140px; overflow-y:auto; font-size:11.5px; font-family:monospace; color:var(--dim); line-height:1.5"></div>
+            </div>
+        </div>
+
+        <!-- 历史研究成果库 -->
+        <div class="step active" style="margin-bottom:20px; padding:15px">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:8px">
+                <div style="font-size:14px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:6px">
+                    <span>📑</span> 历史产业研报成果库
+                </div>
+                <button class="btn btn-secondary btn-small" onclick="loadResearchReportsList()">🔄 刷新成果</button>
+            </div>
+            <div id="kbResearchReportsList" style="max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:8px">
+                <div style="padding:20px; text-align:center; color:var(--dim)">⏳ 正在检索已归档研报...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================================= -->
+    <!-- 子视图 4：🧠 视频情报与曝光复核 (保留原生所有 ID 与逻辑) -->
+    <!-- ========================================================================================= -->
+    <div id="kbSubViewIntel" class="kb-subview" style="display:none">
+        <div style="margin-bottom:18px; padding:15px; background:rgba(139,92,246,0.08); border-radius:12px; border:1px solid rgba(139,92,246,0.2)">
+            <p style="color:#8b5cf6; font-weight:600; margin-bottom:4px">📊 模式：视频矩阵情报透视与爆款复盘</p>
+            <p style="color:var(--dim); font-size:13px">对矩阵分发、短剧及投流账号的播放互动数据、爆款脚本特征、完播率曲线进行沉淀并一键提炼业务经验。</p>
+        </div>
+
+        <!-- 视频曝光大盘统计 -->
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:20px">
+            <div class="step active" style="margin:0; padding:14px; border-left:4px solid #8b5cf6">
+                <div style="font-size:11.5px; color:var(--dim); font-weight:600">总跟踪视频资产</div>
+                <div id="kbIntelTotalVideos" style="font-size:22px; font-weight:800; color:var(--text); margin-top:4px">--</div>
+                <div style="font-size:10.5px; color:#8b5cf6; margin-top:2px">包含短视频与产业短剧成片</div>
+            </div>
+            <div class="step active" style="margin:0; padding:14px; border-left:4px solid #10b981">
+                <div style="font-size:11.5px; color:var(--dim); font-weight:600">累计全网曝光量</div>
+                <div id="kbIntelTotalViews" style="font-size:22px; font-weight:800; color:var(--text); margin-top:4px">--</div>
+                <div style="font-size:10.5px; color:#10b981; margin-top:2px">抖音/快手/视频号跨平台</div>
+            </div>
+            <div class="step active" style="margin:0; padding:14px; border-left:4px solid #06b6d4">
+                <div style="font-size:11.5px; color:var(--dim); font-weight:600">高潜力爆款片段</div>
+                <div id="kbIntelViralCount" style="font-size:22px; font-weight:800; color:var(--text); margin-top:4px">--</div>
+                <div style="font-size:10.5px; color:#06b6d4; margin-top:2px">完播率 > 18% 或分享破千</div>
+            </div>
+            <div class="step active" style="margin:0; padding:14px; border-left:4px solid #f59e0b">
+                <div style="font-size:11.5px; color:var(--dim); font-weight:600">脚本知识库转化率</div>
+                <div id="kbIntelConversionRate" style="font-size:22px; font-weight:800; color:var(--text); margin-top:4px">--</div>
+                <div style="font-size:10.5px; color:#f59e0b; margin-top:2px">引流至微信私域落地线索</div>
+            </div>
+        </div>
+
+        <!-- 视频与情报列表 -->
+        <div class="step active" style="padding:16px">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:8px">
+                <div style="font-size:14px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:6px">
+                    <span>🎬</span> 视频资产表现透视与经验提取
+                </div>
+                <div style="display:flex; gap:8px">
+                    <button class="btn btn-secondary btn-small" onclick="loadVideoIntelligenceDashboard()">🔄 刷新情报</button>
+                    <button class="btn btn-primary btn-small" onclick="extractVideoInsightsToKnowledge()">💡 一键提炼到复盘库</button>
+                </div>
+            </div>
+            <div id="kbVideoIntelTable" style="max-height:400px; overflow-y:auto">
+                <div style="padding:24px; text-align:center; color:var(--dim)">⏳ 正在汇总视频矩阵情报数据...</div>
+            </div>
+        </div>
+    </div>
+</div>

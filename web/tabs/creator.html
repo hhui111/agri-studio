@@ -1,0 +1,496 @@
+<div class="tab-content-inner creator-assistant-shell">
+
+  <!-- ============ 区块 1：今日运营助手 (顶部黄金位) ============ -->
+  <div class="step active" style="margin-bottom: 0;">
+    <div class="step-header">
+      <div class="step-num">🤖</div>
+      <div class="creator-assistant-header" style="width:100%;">
+        <div>
+          <span class="creator-assistant-kicker">Hermes Short Video Copilot</span>
+          <span class="creator-assistant-title">Hermes 短视频运营助手 · 账号运营</span>
+          <div style="font-size:12px; color:var(--dim); margin-top:5px;">由 Hermes 短视频运营助手专职管理：账号诊断、选题入队、算法推流协同与矩阵发布管理。</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-small" id="btn-sync-all" onclick="creatorScrapeAll()" title="同步全部账号数据">
+            <span class="spinner" id="scrape-all-spinner" style="display: none;"></span>
+            🔄 同步数据
+          </button>
+          <button class="btn btn-danger btn-small" id="btn-stop-sync" onclick="creatorStopSync()" style="display:none;">
+            ⏹️ 停止同步
+          </button>
+          <button class="btn btn-secondary btn-small" id="btn-open-excel" onclick="creatorOpenExcel()" disabled>
+            📊 Excel
+          </button>
+          <button class="btn btn-secondary btn-small" onclick="assistantRefreshDataNow()" title="立即触发采集，不等 cron">
+            ⚡ 实时刷数
+          </button>
+          <button class="btn btn-primary btn-small" onclick="assistantOpenCommandCenter()" title="一屏看矩阵健康与队列">
+            🎯 矩阵快照
+          </button>
+          <button class="btn btn-secondary btn-small" onclick="assistantOpenTrendForecast()" title="话题趋势预测">
+            🔮 热点趋势
+          </button>
+          <button class="btn btn-secondary btn-small" onclick="assistantOpenWeeklyRoiModal()" title="矩阵周度投入产出比与转化审计">
+            📈 周度ROI
+          </button>
+          <button class="btn btn-secondary btn-small" onclick="assistantBatchSendAll()" title="6号各出1题送生产">
+            🚀 一键成组
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-body" style="padding-left: 0;">
+      <div id="creator-run-status" class="status info" style="display: none; margin-bottom: 12px;">
+        <span class="spinner"></span>
+        <span id="creator-status-text">正在后台执行数据审计中...</span>
+      </div>
+
+      <div class="creator-command-bar">
+        <div class="creator-current-account">
+          <span>当前运营账号</span>
+          <strong id="assist-current-account">🎵 芋灵辉·农业信息咨询中心</strong>
+          <span id="assist-current-account-health" class="status info" style="margin:0;font-size:10px;">等待数据</span>
+        </div>
+        <button class="btn btn-secondary btn-small" onclick="assistantOpenAccountArchive()">切换账号 / 查看档案</button>
+      </div>
+
+      <!-- 📡 抖音/视频号最新推荐算法与规范 · 主动指导横幅 -->
+      <div id="assist-algo-live-banner" style="margin-bottom:12px; padding:10px 14px; border-radius:10px; background:linear-gradient(90deg, rgba(16,185,129,0.10), rgba(59,130,246,0.10)); border:1px solid rgba(45,212,191,0.32); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="flex:1; min-width:260px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:12px; font-weight:800; color:#2dd4bf;">📡 抖音 &amp; 视频号最新推荐算法与规范 · 主动指导闭环</span>
+            <span id="assist-algo-status-pill" style="font-size:10px; padding:2px 8px; border-radius:999px; background:rgba(34,197,94,0.18); color:#4ade80; border:1px solid rgba(34,197,94,0.4); font-weight:700;">⚡ 诊断→选题→写稿→复盘 全链路驱动中</span>
+            <span id="assist-algo-updated-at" style="font-size:11px; color:var(--dim);">每15天自动更新</span>
+          </div>
+          <div id="assist-algo-formula-bar" style="font-size:11px; color:#cbd5e1; margin-top:5px; line-height:1.5;">
+            🎵 <b>抖音加权链：</b>收藏率 &gt; 复访/复看率 &gt; 铁粉深度互动 &gt; 长停留 &gt; 前3/5s留存（7天长效赛马） ｜ 💚 <b>视频号双引擎：</b>熟人真实互动(在看/转发) &gt; 整体停留 &gt; 复看/收藏 &gt; 搜一搜关键词匹配
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn btn-secondary btn-small" style="font-size:11px; padding:4px 10px;" onclick="creatorRefreshPushMechanism()">🔎 抓取最新规则</button>
+          <button class="btn btn-secondary btn-small" style="font-size:11px; padding:4px 10px;" onclick="assistantOpenPushMechanismDrawer()">📡 查看算法规范全貌</button>
+        </div>
+      </div>
+
+      <!-- 单一主流程：诊断 · 选题 · 送生产 -->
+      <div class="creator-flow-grid">
+
+        <div class="step creator-flow-card is-primary">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="creator-flow-step">1</span>
+            <h3 class="creator-flow-title">诊断最近 3 条视频</h3>
+          </div>
+          <div class="creator-flow-desc">识别推荐、停留、完播、转化中最需要处理的一环。</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto;" onclick="assistantRunDiagnose()">
+            <span class="spinner" id="assist-diag-spinner" style="display:none;"></span>
+            一键诊断全部账号
+          </button>
+          <div id="assist-diag-summary" class="creator-flow-result">尚未诊断</div>
+        </div>
+
+        <div class="step creator-flow-card">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="creator-flow-step">2</span>
+            <h3 class="creator-flow-title">生成 3 个运营选题</h3>
+          </div>
+          <div class="creator-flow-desc">基于当前账号诊断和历史高分结构，生成可执行候选。</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto;" onclick="assistantProposeTopics()">
+            <span class="spinner" id="assist-topic-spinner" style="display:none;"></span>
+            为当前账号生成
+          </button>
+          <div id="assist-topic-summary" class="creator-flow-result">当前：芋灵辉·农业信息咨询中心</div>
+        </div>
+
+        <div class="step creator-flow-card">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="creator-flow-step">3</span>
+            <h3 class="creator-flow-title">确认并送入生产</h3>
+          </div>
+          <div class="creator-flow-desc">确认最佳选题后进入内容生产队列，不重复录入。</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto;" onclick="assistantSendTopSelected()" disabled id="btn-assist-send">
+            先生成选题
+          </button>
+          <div id="assist-send-summary" class="creator-flow-result">等待选择</div>
+        </div>
+
+      </div>
+
+      <details class="creator-result-drawer" id="assist-diagnose-results">
+        <summary>🩺 账号诊断结果</summary>
+        <div class="creator-result-body" id="assist-diagnose-panel">
+          <div style="text-align:center; color:var(--dim); padding:18px;">完成第 1 步后在这里查看结论</div>
+        </div>
+      </details>
+
+      <details class="creator-result-drawer" id="assist-topic-results">
+        <summary>🎯 选题候选 <span style="font-weight:400;">· <span id="assist-topic-account">当前账号</span></span></summary>
+        <div class="creator-result-body" id="assist-topic-panel">
+          <div style="text-align:center; color:var(--dim); padding:18px;">完成第 2 步后在这里选择最佳选题</div>
+        </div>
+      </details>
+
+      <details class="creator-result-drawer">
+        <summary>🛡️ 数据健康与运行日志</summary>
+        <div class="creator-result-body">
+          <div id="creator-health-summary" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:10px;"></div>
+          <div id="creator-log-box" class="log-panel" style="display:block;height:120px;margin:0;background:#07090e;border-color:rgba(74,222,128,.2);"></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ============ 发布登录槽（从成片页迁入） ============ -->
+  <details class="step creator-secondary-section" id="creator-publish-accounts" style="margin-bottom:0;">
+    <summary class="step-header">
+      <div class="step-num">📱</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:10px;">
+        <div>
+          <span class="step-title">发布登录 · 浏览器账号槽</span>
+          <div style="font-size:12px; color:var(--dim); margin-top:6px;">抖音/视频号用本机有头浏览器登录态发布，与上方运营档案是同一套六账号。</div>
+        </div>
+        <span class="creator-section-toggle"></span>
+      </div>
+    </summary>
+    <div class="step-body" style="padding-left:0">
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-icon">➕</span>
+          <span class="section-label">添加账号</span>
+        </div>
+        <div class="section-body">
+          <div class="form-row cols-4">
+            <div class="field-group">
+              <span class="field-label">平台</span>
+              <select id="matrixAccountPlatform" class="styled-select">
+                <option value="douyin">🎵 抖音</option>
+                <option value="wechat">🟧 视频号</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <span class="field-label">账号昵称</span>
+              <input id="matrixAccountName" class="styled-input" placeholder="如 芋灵辉农业信息" />
+            </div>
+            <div class="field-group">
+              <span class="field-label">账号 ID（可选）</span>
+              <input id="matrixAccountNo" class="styled-input" placeholder="抖音号/视频号 ID" />
+            </div>
+            <div class="field-group">
+              <span class="field-label">分组</span>
+              <input id="matrixAccountGroup" class="styled-input" placeholder="默认分组" />
+            </div>
+          </div>
+          <div class="action-bar">
+            <button class="btn btn-primary" type="button" onclick="matrixAddAccount()">➕ 新增账号</button>
+            <button class="btn btn-secondary" type="button" onclick="matrixLoadState()">🔄 刷新状态</button>
+          </div>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-label">账号列表</span>
+          <span class="section-desc" id="matrixAccountCount"></span>
+        </div>
+        <div class="matrix-platform-tabs">
+          <button class="active" type="button" onclick="matrixSetPlatformFilter('all', this)">全部</button>
+          <button type="button" onclick="matrixSetPlatformFilter('douyin', this)">🎵 抖音</button>
+          <button type="button" onclick="matrixSetPlatformFilter('wechat', this)">🟧 视频号</button>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix-table matrix-accounts-table">
+            <thead>
+              <tr>
+                <th>账号</th>
+                <th class="col-center">平台</th>
+                <th class="col-center">浏览器槽位</th>
+                <th class="col-center">发布方式</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="matrixAccountRows">
+              <tr><td colspan="5" class="empty-hint">正在加载账号...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div id="matrixAuthConfigHint" class="matrix-auth-hint" style="margin-top:12px"></div>
+    </div>
+  </details>
+
+  <!-- ============ 次要区块：发布复盘（默认折叠） ============ -->
+  <details class="step creator-secondary-section" style="margin-bottom:0;">
+    <summary class="step-header">
+      <div class="step-num">🕐</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:10px;">
+        <div>
+          <span class="step-title">发布复盘 · 2h / 24h / 72h</span>
+          <div style="font-size:12px; color:var(--dim); margin-top:6px;">2h 看启动 · 24h 看内容 · 72h 决定复刻或淘汰</div>
+        </div>
+        <span class="creator-section-toggle"></span>
+      </div>
+    </summary>
+    <div class="step-body" style="padding-left:0;">
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px;">
+        <button class="btn btn-secondary btn-small" onclick="assistantRunDueReviews()">▶️ 跑到期复盘</button>
+        <button class="btn btn-secondary btn-small" onclick="assistantLoadReviews()">🔄 刷新</button>
+      </div>
+      <div id="assist-review-panel" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="text-align:center; color:var(--dim); padding:16px;">暂无发布复盘任务</div>
+      </div>
+      <details style="margin-top:12px;">
+        <summary style="cursor:pointer; font-size:12px; color:var(--dim); padding:6px 0;">🧠 自学习 / 自愈预案（原模块，点开查看）</summary>
+        <div id="creator-evolution-panel" style="display:flex; flex-direction:column; gap:12px; margin-top:8px;"></div>
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          <button class="btn btn-secondary btn-small" onclick="creatorSelfHealExecute(true)">🛠️ 执行自愈预案</button>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- ============ 次要区块：选题分发与生产承接看板 ============ -->
+  <details class="step creator-secondary-section" id="creator-topic-dispatch-section" style="margin-bottom:0;" open>
+    <summary class="step-header">
+      <div class="step-num">📋</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:10px;">
+        <div>
+          <span class="step-title">选题分发与生产承接看板 · Topic Dispatch Board</span>
+          <div style="font-size:12px; color:var(--dim); margin-top:6px;">双向追踪参谋选题流转：入队待产 → 矩阵日更消费 → 成片终审与发布回写闭环</div>
+        </div>
+        <span class="creator-section-toggle"></span>
+      </div>
+    </summary>
+    <div class="step-body" style="padding-left:0;">
+      <!-- 汇总胶囊指标与过滤工具栏 -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding:10px; background:rgba(255,255,255,0.03); border-radius:6px; border:1px solid var(--border);">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge" id="board-pill-total" style="font-size:11px; padding:3px 8px; background:rgba(255,255,255,0.08); border:1px solid var(--border);">队列总量: --</span>
+          <span class="badge" id="board-pill-queued" style="font-size:11px; padding:3px 8px; background:rgba(234,179,8,0.15); color:#eab308; border:1px solid rgba(234,179,8,0.3);">⏳ 待生产: --</span>
+          <span class="badge" id="board-pill-consumed" style="font-size:11px; padding:3px 8px; background:rgba(34,197,94,0.15); color:#22c55e; border:1px solid rgba(34,197,94,0.3);">✅ 已投产: --</span>
+          <span class="badge" id="board-pill-held" style="font-size:11px; padding:3px 8px; background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.3);">⏸️ 缺素材: --</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <select id="board-filter-platform" class="form-select" style="font-size:11px; padding:3px 8px; border-radius:4px;" onchange="assistantLoadTopicBoard()">
+            <option value="all">全部平台</option>
+            <option value="douyin">抖音矩阵</option>
+            <option value="wechat">视频号矩阵</option>
+          </select>
+          <select id="board-filter-status" class="form-select" style="font-size:11px; padding:3px 8px; border-radius:4px;" onchange="assistantLoadTopicBoard()">
+            <option value="all">全部状态</option>
+            <option value="queued">待生产 (queued)</option>
+            <option value="consumed">已投产 (consumed)</option>
+            <option value="held_no_media">缺素材 (held)</option>
+          </select>
+          <button class="btn btn-secondary btn-small" onclick="assistantLoadTopicBoard()">🔄 刷新看板</button>
+        </div>
+      </div>
+
+      <!-- 看板内容流容器 -->
+      <div id="assist-topic-board-panel" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="text-align:center; color:var(--dim); padding:16px;">正在拉取选题分发队列...</div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ============ 次要区块：账号档案（默认折叠） ============ -->
+  <details class="step creator-secondary-section" id="creator-account-archive" style="margin-bottom:0;">
+    <summary class="step-header">
+      <div class="step-num">📊</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:10px;">
+        <div>
+          <span class="step-title">账号档案</span>
+          <div style="font-size:12px; color:var(--dim); margin-top:6px;">切换账号、查看指标、粉丝画像与历史明细。</div>
+        </div>
+        <span class="creator-section-toggle"></span>
+      </div>
+    </summary>
+    <div class="step-body" style="padding-left:0;">
+
+      <!-- 账号列表 + 详情 -->
+      <div class="creator-account-layout" style="display:grid;grid-template-columns:220px 1fr;gap:20px;">
+        <!-- 左侧账号列表 -->
+        <div class="step" style="padding: 14px; height: fit-content; margin-bottom: 0;">
+          <h3 style="font-size: 13px; color: var(--dim); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">📱 矩阵账号</h3>
+          <div style="display: flex; flex-direction: column; gap: 6px;" id="creator-account-list">
+            <!-- 6 账号按钮由 creator.js renderAccountList() 从后端 creatorData.accounts 动态渲染 -->
+            <!-- 此处不再硬编码昵称，避免与 data/six_account_playbook.json 重复维护 -->
+            <div style="font-size: 11px; color: var(--dim); padding: 8px 0;">⏳ 加载账号列表…</div>
+          </div>
+          <button class="btn btn-secondary" id="btn-scrape-current" style="width: 100%; margin-top: 12px; font-size: 12px; padding: 6px 10px;" onclick="creatorScrapeCurrent()">
+            🔄 单账号重同步
+          </button>
+        </div>
+
+        <!-- 右侧详情 -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- 账号头 -->
+          <div class="step" style="padding: 14px; margin-bottom: 0;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div id="creator-acc-avatar" style="width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #000;">Y</div>
+                <div>
+                  <h2 id="creator-acc-name" style="font-size: 16px; font-weight: 600;">加载中...</h2>
+                  <p id="creator-acc-id" style="font-size: 11px; color: var(--dim);">ID: -</p>
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <span id="creator-acc-platform-tag" class="status success" style="margin-top: 0; padding: 3px 8px; font-size: 11px; font-weight: bold;">抖音创作者</span>
+                <p id="creator-acc-time" style="font-size: 10px; color: var(--dim); margin-top: 3px;">更新时间: -</p>
+              </div>
+            </div>
+            <div id="creator-account-health-panel" style="margin-top:10px; border-top:1px solid var(--border); padding-top:8px;"></div>
+          </div>
+
+          <!-- 核心指标 -->
+          <div class="step" style="margin-bottom: 0; padding: 16px;">
+            <h3 style="font-size: 13px; font-weight: bold; color: var(--dim); margin-bottom: 10px;">📊 核心运营指标</h3>
+            <div style="display: none;" id="creator-no-data" class="status error">⚠️ 暂无该账号的采集数据，请点击"单账号重同步"。</div>
+            <div id="creator-data-container">
+              <div style="display: flex; gap: 6px; margin-bottom: 10px;" id="overview-time-tabs">
+                <button class="btn btn-secondary btn-small active" onclick="switchOverviewTime('yesterday')" style="font-size: 11px; padding: 3px 10px;">昨日</button>
+                <button class="btn btn-secondary btn-small" onclick="switchOverviewTime('7days')" style="font-size: 11px; padding: 3px 10px;">近7天</button>
+                <button class="btn btn-secondary btn-small" onclick="switchOverviewTime('30days')" style="font-size: 11px; padding: 3px 10px;">近30天</button>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px;" id="metrics-card-grid"></div>
+              <div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;" id="creator-demographics-section">
+                <div style="background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px;">
+                  <h4 style="font-size: 11px; color: var(--dim); margin-bottom: 8px; font-weight: bold;">🚻 粉丝性别</h4>
+                  <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 11px;">
+                      <span>🙋‍♂️ 男: <b id="gender-male-val">--</b></span>
+                      <span>🙋‍♀️ 女: <b id="gender-female-val">--</b></span>
+                    </div>
+                    <div class="progress-bar" style="margin-top: 0; background: var(--border); height: 10px; border-radius: 5px;">
+                      <div class="fill" id="gender-male-bar" style="width: 0%; background: var(--accent2); border-radius: 5px 0 0 5px;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div style="background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px;">
+                  <h4 style="font-size: 11px; color: var(--dim); margin-bottom: 8px; font-weight: bold;">🎂 年龄分布</h4>
+                  <div style="display: flex; flex-direction: column; gap: 5px; font-size: 10px;" id="age-dist-container"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 作品表现 -->
+          <div class="step" style="margin-bottom: 0; padding: 16px;" id="creator-work-performance-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <h3 style="font-size:13px; font-weight:bold; color:var(--dim); margin:0;">🎥 作品表现</h3>
+              <span id="creator-work-performance-status" class="status info" style="margin:0;font-size:11px;">等待数据</span>
+            </div>
+            <div id="creator-work-performance-panel" style="display:flex; flex-direction:column; gap:10px;">
+              <div style="text-align:center;color:var(--dim);padding:14px;">暂无作品表现分析</div>
+            </div>
+          </div>
+
+          <!-- 截图 -->
+          <details class="step" style="margin-bottom: 0;" id="creator-screenshots-section">
+            <summary style="cursor:pointer; font-size:13px; font-weight:bold; color:var(--dim); padding:6px 0;">📸 数据审计截图</summary>
+            <div style="position: relative; width: 100%; border-radius: 8px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); cursor: pointer; margin-top:10px;" onclick="openLargeScreenshot()">
+              <img id="creator-big-screenshot" src="" style="width: 100%; height: auto; max-height: 320px; object-fit: contain;" alt="成果截图" />
+              <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.65); padding: 6px 10px; font-size: 11px; display: flex; justify-content: space-between; color: var(--text);">
+                <span id="creator-screenshot-title">截图预览</span>
+                <span style="color: var(--accent2);">🔍 点击看原图</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 6px; margin-top: 8px; overflow-x: auto;" id="creator-screenshot-thumbnails"></div>
+          </details>
+
+          <!-- 明细 -->
+          <details class="step" style="margin-bottom: 0; padding: 16px;" id="creator-tables-section">
+            <summary style="cursor:pointer; font-size:13px; font-weight: bold; color: var(--dim); padding:6px 0;">📋 账号数据明细（作品/对标/图文）</summary>
+            <div style="display: flex; gap: 6px; margin-top:10px; margin-bottom:10px;" id="creator-table-tabs">
+              <button class="btn btn-secondary btn-small active" onclick="switchDetailTable('video')" style="font-size: 10px; padding: 2px 8px;" id="tab-table-video">🎥 作品</button>
+              <button class="btn btn-secondary btn-small" onclick="switchDetailTable('benchmark')" style="font-size: 10px; padding: 2px 8px;" id="tab-table-benchmark">📈 对标</button>
+              <button class="btn btn-secondary btn-small" onclick="switchDetailTable('article')" style="font-size: 10px; padding: 2px 8px;" id="tab-table-article">✍️ 图文</button>
+            </div>
+            <div id="creator-table-container" style="overflow-x: auto; max-height: 320px;">
+              <div style="text-align: center; color: var(--dim); padding: 14px;">暂无明细数据</div>
+            </div>
+          </details>
+
+          <!-- 推流机制（全链路主动指导中枢） -->
+          <details class="step" id="creator-push-mechanism-drawer" style="margin-bottom:0; padding: 16px;" open>
+            <summary style="cursor:pointer; font-size:13px; font-weight:bold; color:#2dd4bf; padding:6px 0;">📡 抖音/视频号最新推荐算法与推流规范中枢（15天定期自动更新 · 全链路主动指导）</summary>
+            <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+              <button class="btn btn-secondary btn-small" onclick="creatorRefreshPushMechanism()">🔎 抓取最新</button>
+            </div>
+            <div id="creator-push-mechanism-panel" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
+          </details>
+
+          <!-- J: UUID→slot 映射管理 -->
+          <details class="step" style="margin-bottom:0; padding: 16px;" ontoggle="if(this.open) assistantSlotMapLoad()">
+            <summary style="cursor:pointer; font-size:13px; font-weight:bold; color:var(--dim); padding:6px 0;">🗂️ 矩阵账号 UUID → 编号映射（发布回调准确定位复盘）</summary>
+            <div style="margin-top:10px;">
+              <div style="font-size:11px; color:var(--dim); margin-bottom:10px;">
+                矩阵发布任务里的 UUID（如 <code>acc_xxx</code>）与 accounts.json 显式 slot 字段严格统一映射，复盘登记准确定位（已彻底废除位置顺序推断）。
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; padding:10px; background:var(--card2); border-radius:6px;">
+                <input id="slot-uuid" placeholder="UUID (matrix account_id)" style="flex:2; min-width:140px; padding:4px 8px; font-size:11px; background:var(--card); border:1px solid var(--border); color:var(--text); border-radius:4px;" />
+                <select id="slot-platform" style="flex:1; min-width:80px; padding:4px 6px; font-size:11px; background:var(--card); border:1px solid var(--border); color:var(--text); border-radius:4px;">
+                  <option value="douyin">🎵 抖音</option>
+                  <option value="wechat">💚 视频号</option>
+                </select>
+                <select id="slot-num" style="flex:1; min-width:60px; padding:4px 6px; font-size:11px; background:var(--card); border:1px solid var(--border); color:var(--text); border-radius:4px;">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                </select>
+                <input id="slot-note" placeholder="备注(选填)" style="flex:1; min-width:100px; padding:4px 8px; font-size:11px; background:var(--card); border:1px solid var(--border); color:var(--text); border-radius:4px;" />
+                <button class="btn btn-primary btn-small" onclick="assistantSlotMapSave()" style="font-size:11px; padding:4px 12px;">💾 保存</button>
+                <button class="btn btn-secondary btn-small" onclick="assistantSlotMapSyncFromMatrix()" style="font-size:11px; padding:4px 12px;" title="从矩阵账号列表自动填充">🔄 从矩阵同步</button>
+              </div>
+              <div id="slot-map-list" style="font-size:11px;">
+                <div style="color:var(--dim); padding:8px;">加载中...</div>
+              </div>
+              <div id="slot-map-msg" style="font-size:11px; color:var(--dim); margin-top:6px;"></div>
+            </div>
+          </details>
+
+          <!-- 作战闭环（下沉） -->
+          <details class="step" style="margin-bottom:0; padding: 16px;">
+            <summary style="cursor:pointer; font-size:13px; font-weight:bold; color:var(--dim); padding:6px 0;">🚨 作战闭环（原今日作战区，点开查看）</summary>
+            <div id="creator-action-plan" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
+          </details>
+
+        </div>
+      </div>
+
+      <!-- 账号方向优化建议报告（保留）-->
+      <div style="margin-top:16px;">
+        <details class="step" style="margin-top: 0;">
+          <summary style="cursor:pointer; font-size:13px; font-weight:bold; color:var(--dim); padding:6px 0;">🧭 账号方向优化建议（AI 报表）</summary>
+          <div id="creator-report-content" style="background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-size: 13px; line-height: 1.7; color: #cbd5e0; overflow-x: auto; margin-top:10px;">
+            <p style="color: var(--dim); text-align: center;">🧭 暂无账号方向优化建议，请先同步账号数据。</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+  </details>
+
+</div>
+
+<!-- Large Screenshot Modal -->
+<div id="creator-screenshot-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 99999; justify-content: center; align-items: center; padding: 20px;" onclick="closeLargeScreenshot()">
+  <div style="position: relative; max-width: 95%; max-height: 95%;">
+    <img id="creator-modal-img" alt="截图大图预览" src="" style="max-width: 100%; max-height: 90vh; border-radius: 8px; border: 3px solid var(--border);" />
+    <div style="text-align: center; color: var(--text); font-size: 14px; margin-top: 10px;" id="creator-modal-title">截图</div>
+  </div>
+</div>
+
+<!-- Weekly ROI Modal -->
+<div id="assist-weekly-roi-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); z-index: 99998; justify-content: center; align-items: center; padding: 20px;" onclick="if(event.target.id==='assist-weekly-roi-modal')this.style.display='none';">
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 780px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
+    <div style="padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 18px;">📈</span>
+        <h3 style="margin: 0; font-size: 15px; font-weight: 600;">矩阵周度经营 ROI 审计分析</h3>
+      </div>
+      <button class="btn btn-secondary btn-small" onclick="document.getElementById('assist-weekly-roi-modal').style.display='none'" style="padding: 2px 8px;">✕ 关闭</button>
+    </div>
+    <div id="assist-weekly-roi-body" style="padding: 16px; overflow-y: auto; font-size: 12px; line-height: 1.6; color: var(--text);">
+      <div style="text-align: center; color: var(--dim); padding: 30px;">加载周度 ROI 报表中...</div>
+    </div>
+  </div>
+</div>

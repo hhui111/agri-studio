@@ -1,0 +1,21 @@
+<!-- 📜 短视频矩阵 (矩阵官) · 完整运行历史与全息执行台账 -->
+<div class="workflow-container" style="padding: 16px;">
+    <div id="matrix-history-ledger-mount"></div>
+</div>
+
+<script>
+window.initMatrixHistoryTab = function() {
+    if (typeof window.createUniversalHistoryLedger === 'function') {
+        window.MATRIX_HISTORY_LEDGER = window.createUniversalHistoryLedger({
+            mountId: 'matrix-history-ledger-mount',
+            botId: 'matrix-officer',
+            botName: '短视频矩阵 (矩阵官)',
+            themeColor: '#7c3aed',
+            lightBg: '#f5f3ff'
+        });
+    }
+};
+if (document.getElementById('matrix-history-ledger-mount')) {
+    window.initMatrixHistoryTab();
+}
+</script>

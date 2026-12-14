@@ -1,0 +1,1068 @@
+<div class="tab-content active" id="contentRouterContent">
+
+    <!-- ===== 流水线画布视图 ===== -->
+    <div id="crPipelineView">
+
+        <!-- ===== 四大平行独立业务板块快捷导航栏 ===== -->
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px; padding:12px 18px; background:var(--card2); border:1px solid var(--border); border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.15)">
+            <div style="display:flex; align-items:center; gap:8px">
+                <span style="font-size:13px; font-weight:800; color:var(--text)">🧭 四大平行独立业务板块：</span>
+                <span style="font-size:11px; color:var(--dim)">业务架构互不嵌套 · 底层引擎互不从属 · 生产出片互不干扰</span>
+            </div>
+            <div id="crModuleSwitchNav" style="display:flex; gap:8px; flex-wrap:wrap">
+                <button type="button" id="crBtnModule_loop" onclick="crSwitchModule('loop')" class="btn btn-secondary" style="font-size:12px; padding:6px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; border-color:#10b981; background:rgba(16,185,129,.18); color:#34d399; font-weight:700; box-shadow:0 0 10px rgba(16,185,129,.25); transition:all .2s">
+                    <span>♻️ 【板块一】六账号每日内容循环</span>
+                    <span id="crBadgeModule_loop" style="font-size:10px; background:rgba(16,185,129,.3); padding:1px 6px; border-radius:8px">矩阵日更 6 条</span>
+                </button>
+                <button type="button" id="crBtnModule_pathA" onclick="crSwitchModule('pathA')" class="btn btn-secondary" style="font-size:12px; padding:6px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; border-color:rgba(251,146,60,.4); background:transparent; color:#fb923c; font-weight:600; box-shadow:none; transition:all .2s">
+                    <span>📁 【板块二】路径 A 实拍一鱼四吃</span>
+                    <span id="crBadgeModule_pathA" style="font-size:10px; background:rgba(251,146,60,.2); padding:1px 6px; border-radius:8px">资产推介 4 条</span>
+                </button>
+                <button type="button" id="crBtnModule_pathB" onclick="crSwitchModule('pathB')" class="btn btn-secondary" style="font-size:12px; padding:6px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; border-color:rgba(139,92,246,.4); background:transparent; color:#c4b5fd; font-weight:600; box-shadow:none; transition:all .2s">
+                    <span>🤖 【板块三】路径 B AI 农业智库</span>
+                    <span id="crBadgeModule_pathB" style="font-size:10px; background:rgba(139,92,246,.2); padding:1px 6px; border-radius:8px">工业级深度长视频</span>
+                </button>
+                <button type="button" id="crBtnModule_pathC" onclick="crSwitchModule('pathC')" class="btn btn-secondary" style="font-size:12px; padding:6px 14px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; border-color:rgba(6,182,212,.4); background:transparent; color:#22d3ee; font-weight:600; box-shadow:none; transition:all .2s">
+                    <span>📣 【板块四】路径 C 需求发布</span>
+                    <span id="crBadgeModule_pathC" style="font-size:10px; background:rgba(6,182,212,.2); padding:1px 6px; border-radius:8px">替客户找地</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- 【板块一】六账号每日内容循环（矩阵日更总控 · 稳定出片6条）           -->
+        <!-- ============================================================== -->
+        <div id="crLoopSection">
+        <!-- ===== 六账号每日自动闭环总控 ===== -->
+        <div id="crLoopControl" style="margin-bottom:24px; padding:18px; border-radius:14px; border:1px solid rgba(52,211,153,.35); background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(34,211,238,.05))">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap">
+                <div>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                        <span style="font-size:18px; font-weight:800; color:var(--text)">♻️ 【板块一】六账号每日内容循环（矩阵日更总控）</span>
+                        <span id="crLoopStatusBadge" style="font-size:11px; padding:3px 9px; border-radius:10px; background:rgba(148,163,184,.16); color:var(--dim)">读取中</span>
+                    </div>
+                    <div id="crLoopMessage" style="margin-top:6px; color:var(--dim); font-size:12px; line-height:1.6">
+                        账号数据 → 分账号选题 → 标题/文案/话题 → AI素材 → 合成质检 → 合格自动发布 → 档案 → 次日复盘优化
+                    </div>
+                    <div id="crLoopProgressWrap" style="display:none; margin-top:9px; width:min(620px,82vw)">
+                        <div style="height:7px; border-radius:5px; overflow:hidden; background:rgba(148,163,184,.16)">
+                            <div id="crLoopProgressBar" style="width:0%; height:100%; border-radius:5px; background:linear-gradient(90deg,#34d399,#22d3ee); transition:width .35s"></div>
+                        </div>
+                        <div id="crLoopProgressText" style="margin-top:4px; color:#34d399; font-size:11px">启动请求已提交</div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                    <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text); cursor:pointer" title="开启后每天定时自动运行：自动生成选题、文案与AI素材，自动确认素材并进入混剪合成，直至全部视频合成完成处于待发布状态">
+                        <input type="checkbox" id="crLoopEnabled" onchange="crLoopSaveConfig()"> 每日自动运行
+                    </label>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text); cursor:pointer" title="混剪+质检全部完成、6 条都到 awaiting_publish 时，自动串行触发浏览器发布">
+                        <input type="checkbox" id="crLoopAutoPublish" onchange="crLoopSaveConfig()"> 跑完自动发布
+                    </label>
+                    <input type="time" id="crLoopStartTime" value="08:30" onchange="crLoopSaveConfig()" style="height:30px; padding:2px 8px; border-radius:7px; border:1px solid var(--border); background:var(--card2); color:var(--text)">
+                    <button class="btn btn-secondary" onclick="crLoopSaveConfig()" style="height:30px; padding:4px 11px; font-size:11px">💾 保存循环</button>
+                    <button class="btn btn-primary" id="crLoopStartBtn" onclick="crLoopStartNow()" style="height:30px; padding:4px 13px; font-size:11px">▶ 立即跑一轮</button>
+                    <button class="btn btn-secondary" id="crLoopResumeBtn" onclick="crLoopResume()" style="display:none;height:30px;padding:4px 12px;font-size:11px;border-color:rgba(52,211,153,.45);color:#34d399" title="复用本轮选题和账号计划，只续跑未交付账号">⏯ 断点续跑</button>
+                    <button class="btn btn-secondary" id="crLoopResumeRevBtn" onclick="crLoopResumeAcceptRevisions()" style="display:none;height:30px;padding:4px 12px;font-size:11px;border-color:rgba(250,204,21,.5);color:#facc15" title="读取被审证拦截的文案，用官方修订稿回填后从断点继续（图/视频/合成/发布）——增长循环内重新审证">📝 采纳修订稿续跑</button>
+                    <button type="button" class="btn btn-secondary" id="crLoopGoAiConfirmBtn" onclick="goToAiMediaConfirmation()" style="height:30px; padding:4px 12px; font-size:11px; border-color:rgba(245,158,11,.5); background:rgba(245,158,11,.1); color:#b45309; font-weight:700" title="一键跳转到 ④ 成片与发布 的 AI 素材合格确认面板，审核并确认生成的图片/视频素材">🔍 一键去AI素材合格确认</button>
+                    <button class="btn btn-secondary" onclick="crLoopOpenTestPicker()" style="height:30px; padding:4px 12px; font-size:11px; border-color:rgba(59,130,246,.4); color:#60a5fa" title="只跑指定的 1 个账号，用于逐个测试内容差异化效果">🧪 单账号测试</button>
+                    <button class="btn btn-secondary" onclick="crLoopBulkRetry()" style="height:30px; padding:4px 12px; font-size:11px; border-color:rgba(251,191,36,.4); color:#fbbf24" title="重试所有「引擎忙碌 / 未找到 iframe / TargetClosedError」等可自愈的发布失败任务；同账号同标题只重试最新一条">🔁 批量重试失败</button>
+                    <button class="btn btn-danger" id="crLoopStopBtn" onclick="crLoopStopAll()" style="height:30px; padding:4px 13px; font-size:11px; background:#b91c1c; border-color:#b91c1c; color:#fff">🛑 一键终止</button>
+                    <div style="display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:7px; background:var(--card2); border:1px solid var(--border); font-size:11px; white-space:nowrap" title="根据每日自动运行开关与设定时间自动计算的下次启动时间">
+                        <span style="color:var(--dim)">下次自动启动:</span>
+                        <span id="crLoopNextRun" style="font-weight:700; color:#38bdf8">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div data-cr-advanced="1" data-cr-advanced-display="block" style="display:none; margin-top:12px; padding:12px; border:1px solid rgba(167,139,250,.28); border-radius:10px; background:rgba(139,92,246,.05)">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
+                    <div>
+                        <div style="font-size:13px; font-weight:800; color:#c4b5fd">🧩 分镜图片来源与强绑定</div>
+                        <div style="font-size:11px; color:var(--dim); margin-top:3px">6账号 × 数量根据口播时长自适应；人工覆盖时外部文件名：douyin_1_01.png … wechat_3_06.png</div>
+                    </div>
+                    <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap">
+                        <select id="crLoopImageSource" onchange="crLoopSaveConfig()" style="height:30px; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:3px 8px">
+                            <option value="hybrid">外部优先，缺口自动生成</option>
+                            <option value="auto">全部自动生成</option>
+                            <option value="external">只用外部图片</option>
+                        </select>
+                        <input id="crLoopExternalDir" onchange="crLoopSaveConfig()" placeholder="外部图片文件夹" style="height:30px; width:min(420px,70vw); background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:3px 9px">
+                        <span id="crLoopExternalReady" style="font-size:11px;color:#34d399">已识别 0 / 36</span>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(167,139,250,.25)">
+                    <div>
+                        <div style="font-size:13px;font-weight:800;color:#93c5fd">🎬 外部视频素材输入</div>
+                        <div style="font-size:11px;color:var(--dim);margin-top:3px">6账号 × 段数由口播时长自适应计算；人工覆盖时命名：douyin_1_01.mp4 … wechat_3_06.mp4</div>
+                    </div>
+                    <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+                        <select id="crLoopVideoSource" onchange="crLoopSaveConfig()" style="height:30px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:3px 8px">
+                            <option value="hybrid">外部优先，缺口自动生成</option>
+                            <option value="auto">全部自动生成</option>
+                            <option value="external">只用外部视频</option>
+                        </select>
+                        <input id="crLoopExternalVideoDir" readonly placeholder="点击右侧选择文件夹" style="height:30px;width:min(360px,64vw);background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:3px 9px">
+                        <button class="btn btn-secondary" onclick="crLoopSelectExternalVideoDir()" style="height:30px;padding:4px 10px;font-size:11px">📂 选择</button>
+                        <span id="crLoopExternalVideoReady" style="font-size:11px;color:#60a5fa">已识别 0 / 36</span>
+                    </div>
+                </div>
+            </div>
+
+                <!-- 双路径生产与封面片尾配置（由业务统筹完整整合并归位至矩阵增长总控） -->
+                                <!-- 矩阵6账号日更素材轨道配置（真实素材轨 + AI素材轨配比，用于日常日更流水线稳定出片6条） -->
+                <div id="dailyPathConfigPanel" style="margin-top:14px; padding:16px; border-radius:12px; background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(34,211,238,0.05)); border:1px solid rgba(16,185,129,0.3)">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px">
+                        <div>
+                            <div style="display:flex; align-items:center; gap:8px">
+                                <span style="font-size:16px">🛤️</span>
+                                <span style="font-weight:800; color:#34d399; font-size:14px">矩阵6账号日更素材轨道配比与片尾配置</span>
+                                <span style="font-size:11px; padding:2px 8px; border-radius:8px; background:#dcfce7; border:1px solid #86efac; color:#047857; font-weight:600">稳定产出 6 条/天</span>
+                            </div>
+                            <div id="dailyPathConfigDesc" style="font-size:11px; color:var(--dim); margin-top:4px">
+                                管理日常6账号自动跑批所需的素材配比：真实素材轨（默认4条）+ AI素材轨（默认2条）= 每日稳定出片6条；独立于路径A与路径B
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px">
+                            <button type="button" class="btn btn-secondary" onclick="loadDailyPathConfig()" style="font-size:11px; padding:5px 12px">📥 读取配置</button>
+                            <button type="button" class="btn btn-primary" onclick="saveDailyPathConfig()" style="font-size:11px; padding:5px 14px; background:linear-gradient(135deg,#047857,#0f766e); color:#fff">💾 保存配置</button>
+                        </div>
+                    </div>
+
+                    <!-- 真实素材轨与 AI 素材轨横向两列平行配置卡片 -->
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:12px; margin-bottom:12px">
+                        <!-- 真实素材轨 -->
+                        <div style="padding:12px; border-radius:10px; background:rgba(15,23,42,.6); border:1px solid rgba(251,146,60,.35)">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+                                <div style="display:flex; align-items:center; gap:6px">
+                                    <span style="font-size:15px">📁</span>
+                                    <span style="font-size:13px; font-weight:700; color:#fb923c">真实素材日更轨</span>
+                                </div>
+                                <span style="font-size:10px; color:#047857; background:#dcfce7; border:1px solid #86efac; padding:1px 6px; border-radius:6px; font-weight:600">日常实勘/实拍</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text)">
+                                    <span style="color:#fb923c; font-weight:600">视频条数</span>
+                                    <input type="number" id="pathRealCount" min="0" max="12" value="4" style="width:58px; height:28px; padding:2px 6px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-weight:600">
+                                </label>
+                                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text)">
+                                    <span style="color:#fb923c; font-weight:600">封面</span>
+                                    <select id="pathRealCoverType" onchange="syncEnding('pathRealCoverType', 'pathRealEndingType')" style="height:28px; padding:2px 6px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:11px">
+                                        <option value="poster" selected>招商海报（默认）</option>
+                                        <option value="policy">政策解读</option>
+                                        <option value="technique">农技实操</option>
+                                        <option value="market">市场行情</option>
+                                        <option value="experience">避坑实录</option>
+                                        <option value="none">无封面</option>
+                                        <option value="auto">AI 智能匹配</option>
+                                    </select>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text)">
+                                    <span style="color:#fb923c; font-weight:600">片尾</span>
+                                    <select id="pathRealEndingType" style="height:28px; padding:2px 6px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:11px">
+                                        <option value="remotion" selected>招商海报片尾（默认）</option>
+                                        <option value="policy">政策解读片尾</option>
+                                        <option value="technique">农技实操片尾</option>
+                                        <option value="market">市场行情片尾</option>
+                                        <option value="experience">避坑实录片尾</option>
+                                        <option value="static">静态片尾</option>
+                                        <option value="none">无片尾</option>
+                                        <option value="auto">AI 闭环匹配</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- AI 素材轨 -->
+                        <div style="padding:12px; border-radius:10px; background:rgba(15,23,42,.6); border:1px solid rgba(139,92,246,.35)">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+                                <div style="display:flex; align-items:center; gap:6px">
+                                    <span style="font-size:15px">🤖</span>
+                                    <span style="font-size:13px; font-weight:700; color:#c4b5fd">AI 素材日更轨</span>
+                                </div>
+                                <span style="font-size:10px; color:#ddd6fe; background:rgba(139,92,246,.15); padding:1px 6px; border-radius:6px">通识图表/标准</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text)">
+                                    <span style="color:#c4b5fd; font-weight:600">视频条数</span>
+                                    <input type="number" id="pathAiCount" min="0" max="12" value="2" style="width:58px; height:28px; padding:2px 6px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-weight:600">
+                                </label>
+                                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text)">
+                                    <span style="color:#c4b5fd; font-weight:600">封面</span>
+                                    <select id="pathAiCoverType" onchange="syncEnding('pathAiCoverType', 'pathAiEndingType', true)" style="height:28px; padding:2px 6px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:11px">
+                                        <option value="auto" selected>AI 智能推荐（非海报）</option>
+                                        <option value="policy">政策解读</option>
+                                        <option value="technique">农技实操</option>
+                                        <option value="market">市场行情</option>
+                                        <option value="experience">避坑实录</option>
+                                        <option value="none">无封面</option>
+                                    </select>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text)">
+                                    <span style="color:#c4b5fd; font-weight:600">片尾</span>
+                                    <select id="pathAiEndingType" style="height:28px; padding:2px 6px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:11px">
+                                        <option value="auto" selected>AI 闭环匹配（非海报）</option>
+                                        <option value="policy">政策解读片尾</option>
+                                        <option value="technique">农技实操片尾</option>
+                                        <option value="market">市场行情片尾</option>
+                                        <option value="experience">避坑实录片尾</option>
+                                        <option value="static">静态片尾</option>
+                                        <option value="none">无片尾</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 口播音色指定 -->
+                    <div style="padding:10px 12px; border-radius:8px; background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.25); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+                        <div style="display:flex; align-items:center; gap:8px">
+                            <span style="font-size:14px">🎙️</span>
+                            <span style="font-weight:700; color:#60a5fa; font-size:12px">口播音色指定</span>
+                            <span style="font-size:11px; color:var(--dim)">（日更合成口播音色；选“🎲 随机”则全库智能轮选）</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; flex:1; max-width:420px">
+                            <select id="pathVoiceRole" onfocus="if(typeof crLoadDailyVoiceRoles==='function')crLoadDailyVoiceRoles()" onchange="if(typeof renderDailyPathConfigDesc==='function')renderDailyPathConfigDesc(window._dailyPathPlan||{})" style="flex:1; padding:5px 8px; border-radius:6px; border:1px solid var(--border); background:var(--card2); color:var(--text); font-size:12px; cursor:pointer">
+                                <optgroup label="🎲 智能分类随机轮选（每条视频在组内自动轮巡，推荐）">
+                                    <option value="group:四川纯正方言">🌶️ 仅四川纯正真人方言随机（5 种真人实录克隆轮巡）</option>
+                                    <option value="accent:sichuan">🌶️ 全部四川方言音色随机（真人原声 + 豆包川话 7 种轮巡）</option>
+                                    <option value="group:豆包高质量音色">✨ 仅豆包高质量音色随机（7 种自然语音轮巡）</option>
+                                    <option value="group:普通话男声">🗣️ 仅普通话男声随机（5 种专家/带货/老板轮巡）</option>
+                                    <option value="group:普通话女声">🗣️ 仅普通话女声随机（5 种主持/顾问/种草轮巡）</option>
+                                    <option value="random" selected>🎲 全库所有可用音色随机（全库 41 种大轮选）</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="pathConfigHint" style="margin-top:8px; font-size:11px; color:var(--dim)">合计将生产 <b id="pathTotalHint">6</b> 条 · 素材去重：开</div>
+                </div>
+
+
+
+                <!-- 过程安全可视化提示词与素材上传看板（主视图模式） -->
+                <div id="crLoopVisualSafetySection" style="margin-top:14px; padding:14px; border:2px solid #c4b5fd; border-radius:12px; background:#f5f3ff">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px">
+                        <div>
+                            <div style="display:flex; align-items:center; gap:8px">
+                                <span style="font-size:16px">🛡️</span>
+                                <span style="font-size:14px; font-weight:800; color:var(--text)">过程安全可视化 · 提示词生成与外部素材回填</span>
+                                <span id="crLoopSafetyStateTag" style="font-size:11px; padding:2px 8px; border-radius:10px; background:#ede9fe; color:#5b21b6; font-weight:600">等待生成</span>
+                            </div>
+                            <div style="font-size:11px; color:#3e5148; margin-top:4px">
+                                规则：自动步骤完成后停在提示词断点 ➔ 外部生图/生视频 ➔ 上传对应槽位 ➔ 确认后点击进入下一步合成
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+                            <button type="button" class="btn btn-secondary" onclick="goToAiMediaConfirmation()" style="height:34px; padding:4px 14px; font-size:12px; font-weight:700; border-color:#f59e0b; color:#b45309; background:#fffbeb" title="一键跳转到 ④ 成片与发布 的 AI 素材合格确认面板，审核并确认生成的图片/视频素材">
+                                🔍 去AI素材合格确认
+                            </button>
+                            <button class="btn btn-primary" id="crLoopNextSynthesizeBtn" onclick="crLoopConfirmAndSynthesize()" style="display:none; height:34px; padding:4px 18px; font-size:12px; font-weight:800; background:#047857; border-color:#065f46; color:#fff">
+                                ▶ 素材已就绪，进入下一步视频合成
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="crLoopPromptBoard" style="display:grid; gap:12px">
+                        <div style="font-size:12px; color:var(--text); padding:16px; text-align:center; background:var(--inset); border:1px solid var(--border); border-radius:8px">
+                            ⏳ 正在准备提示词看板… 启动跑批后将按账号实时呈现分镜提示词与上传入口。
+                        </div>
+                    </div>
+                </div>
+
+            <div id="crLoopTimeline" style="margin-top:14px; padding:12px 6px; background:var(--card); border-radius:10px; border:1px solid var(--border); overflow-x:auto">
+              <div id="crLoopTimelineTrack" style="display:grid; grid-template-columns:repeat(8,minmax(150px,1fr)); gap:8px; min-width:1200px">
+                <div style="grid-column:1/-1; color:var(--dim); font-size:12px; padding:10px; text-align:center">⏳ 正在读取真实执行流水…</div>
+              </div>
+            </div>
+
+            <div id="crLoopAccounts" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:9px; margin-top:10px">
+                <div style="grid-column:1/-1; color:var(--dim); font-size:12px; padding:10px">⏳ 正在读取6账号计划…</div>
+            </div>
+
+            <div id="crLoopResultsSection" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:rgba(15,23,42,.42); border:1px solid rgba(52,211,153,.28)">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px">
+                    <div>
+                        <div style="font-size:14px; font-weight:800; color:#34d399">🎬 本轮生产结果</div>
+                        <div id="crLoopResultsSummary" style="margin-top:3px; font-size:11px; color:var(--dim)">读取成片记录…</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="crLoopRefresh()" style="height:26px; padding:3px 10px; font-size:11px">🔄 刷新结果</button>
+                </div>
+                <div id="crLoopResults" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px"></div>
+            </div>
+        </div>
+
+        <!-- 单阶段真实日志弹层（时间轴点击某列时展开）-->
+        <div id="crLoopStageLog" style="display:none; margin-top:12px; padding:14px 16px; background:var(--card); border:1px solid var(--border); border-radius:12px">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px">
+            <div style="font-size:13px; font-weight:700; color:var(--text)" id="crLoopStageLogTitle">阶段日志</div>
+            <button onclick="crLoopCloseStageLog()" style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:16px">✕</button>
+          </div>
+          <div id="crLoopStageLogBody" style="max-height:220px; overflow-y:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11px; line-height:1.6; color:var(--dim); white-space:pre-wrap"></div>
+        </div>
+
+        <!-- 常驻实时执行日志（现代终端视窗，5s 轮询，支持关键词检索/级别过滤/单行高亮/快捷复制）-->
+        <div id="crLoopLiveLog" class="cr-terminal-container" data-cr-advanced="1" style="display:none">
+          <div class="cr-terminal-header">
+            <div style="display:flex; align-items:center; gap:8px">
+              <div class="cr-terminal-traffic-lights">
+                <span class="cr-terminal-traffic-dot close"></span>
+                <span class="cr-terminal-traffic-dot min"></span>
+                <span class="cr-terminal-traffic-dot max"></span>
+              </div>
+              <span class="cr-terminal-title">
+                <span>📡 实时执行流水</span>
+                <span class="cr-terminal-status-badge">
+                  <span class="cr-terminal-status-dot" id="crLoopLiveDot"></span>
+                  <span id="crLoopLiveStatusText">LIVE</span>
+                </span>
+              </span>
+              <span id="crLoopLiveMeta" class="cr-terminal-meta">读取中…</span>
+            </div>
+            <div class="cr-terminal-toolbar">
+              <div class="cr-terminal-search-wrap">
+                <span class="cr-terminal-search-icon">🔍</span>
+                <input type="text" id="crLoopLiveSearch" class="cr-terminal-search-input" placeholder="搜索关键词..." oninput="crLoopRenderLive()" autocomplete="off">
+              </div>
+              <select id="crLoopLiveFilter" class="cr-terminal-select" onchange="crLoopRenderLive()">
+                <option value="all">全部阶段</option>
+                <option value="account">账号/受理</option>
+                <option value="topic">选题/热点</option>
+                <option value="script">文案/审证/封面</option>
+                <option value="ai_media">AI素材/确认</option>
+                <option value="compose">混剪/心跳</option>
+                <option value="done">已完成/失败</option>
+              </select>
+              <select id="crLoopLiveLevel" class="cr-terminal-select" onchange="crLoopRenderLive()">
+                <option value="all">全部级别</option>
+                <option value="INFO">INFO</option>
+                <option value="WARN">WARN</option>
+                <option value="ERROR">ERROR</option>
+              </select>
+              <button id="crLoopLiveAutoscrollBtn" class="cr-terminal-btn active" onclick="crLoopToggleAutoscroll()" title="锁定顶部显示最新">
+                <span>⬆️ 锁定顶部</span>
+              </button>
+              <input type="checkbox" id="crLoopLiveAutoscroll" checked style="display:none">
+              <button id="crLoopLivePauseBtn" class="cr-terminal-btn" onclick="crLoopTogglePauseBtn()" title="暂停或恢复实时跟随">
+                <span id="crLoopLivePauseIcon">⏸️ 暂停</span>
+              </button>
+              <input type="checkbox" id="crLoopLivePause" style="display:none">
+              <button class="cr-terminal-btn" onclick="crLoopCopyLive()" title="复制全部当前显示日志">
+                <span>📋 复制</span>
+              </button>
+              <button class="cr-terminal-btn" onclick="crLoopClearLive()" title="清空当前面板显示（不影响服务端）">
+                <span>🧹 清屏</span>
+              </button>
+              <button id="crLoopLiveFsBtn" class="cr-terminal-btn" onclick="crLoopFullscreenLive()" title="全屏查看">
+                <span>⛶ 全屏</span>
+              </button>
+            </div>
+          </div>
+          <div id="crLoopLiveBody" class="cr-terminal-body"></div>
+        </div>
+
+        <!-- 装饰性 6 节点 SVG 画布已彻底下线；真实执行流水见上方「时间轴」 -->
+
+        <!-- 6 账号 playbook 编辑器（抽屉面板）-->
+        <div id="crPlaybookEditor" style="display:none; margin-top:16px; padding:18px 22px; background:var(--card); border:1px solid rgba(167,139,250,.35); border-radius:14px">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(167,139,250,.2)">
+                <div style="font-size:16px; font-weight:700; color:#a78bfa">📘 6 账号内容策略 Playbook</div>
+                <div style="display:flex; gap:8px">
+                    <button class="btn btn-primary btn-small" onclick="crSavePlaybook()" style="background:linear-gradient(135deg,#6d28d9,#5b21b6); color:#fff">💾 保存</button>
+                    <button class="btn btn-secondary btn-small" onclick="crClosePlaybookEditor()">关闭</button>
+                </div>
+            </div>
+            <div id="crPlaybookBody" style="font-size:13px; color:var(--dim); max-height:480px; overflow-y:auto">加载中...</div>
+        </div>
+
+        <!-- 详情面板已随装饰性画布下线移除 -->
+
+        <!-- 图例 + 工具条 -->
+        <div data-cr-advanced="1" data-cr-advanced-display="flex" style="display:none; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:18px; padding:12px 18px; background:var(--card); border:1px solid var(--border); border-radius:10px; font-size:12px; color:var(--dim)">
+            <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap">
+                <span style="display:flex; align-items:center; gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></span> 空闲</span>
+                <span style="display:flex; align-items:center; gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:var(--accent2)"></span> 运行中</span>
+                <span style="display:flex; align-items:center; gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#fb923c"></span> 卡住</span>
+                <span style="display:flex; align-items:center; gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:var(--warn)"></span> 待确认</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                <button class="btn btn-secondary" onclick="crRefreshOverview()" style="font-size:11px; padding:4px 12px; height:26px">🔄 刷新状态</button>
+                <button class="btn btn-secondary" onclick="crOpenPlaybookEditor()" style="font-size:11px; padding:4px 12px; height:26px; border-color:rgba(167,139,250,.4); color:#a78bfa">📘 编辑 Playbook</button>
+                <button class="btn btn-secondary" onclick="crOpenTrashPanel()" style="font-size:11px; padding:4px 12px; height:26px; border-color:rgba(251,146,60,0.4)">🗑️ 回收站 <span id="crTrashBadge" style="display:none; margin-left:2px; padding:0 5px; border-radius:8px; background:rgba(251,146,60,0.25); color:#fb923c"></span></button>
+                <button class="btn btn-secondary" onclick="crOpenSettingsPanel()" style="font-size:11px; padding:4px 12px; height:26px">⚙️ 核销设置</button>
+                <button class="btn btn-secondary" onclick="goMatrixSub('asr-video-pipeline')" style="font-size:11px; padding:4px 12px; height:26px">去 ③ 回填分镜素材</button>
+            </div>
+        </div>
+
+        <!-- 回收站面板 -->
+        <div id="crTrashPanel" style="display:none; margin-top:16px; padding:18px 22px; background:var(--card); border:1px solid rgba(251,146,60,0.35); border-radius:14px">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px">
+                <div style="font-size:16px; font-weight:700; color:#fb923c">🗑️ 核销回收站</div>
+                <div style="display:flex; gap:8px">
+                    <button class="btn btn-secondary" onclick="crRestoreAllTrash()" style="font-size:11px; padding:4px 12px; height:26px">↩️ 全部恢复</button>
+                    <button class="btn btn-secondary" onclick="crPurgeTrash()" style="font-size:11px; padding:4px 12px; height:26px; border-color:rgba(248,113,113,0.4); color:#f87171">🧹 立即清理超期</button>
+                    <button class="btn btn-secondary" onclick="crCloseTrashPanel()" style="font-size:11px; padding:4px 12px; height:26px">收起</button>
+                </div>
+            </div>
+            <div style="font-size:12px; color:var(--dim); margin-bottom:10px" id="crTrashHint">核销的 AI 素材先进回收站，保留 7 天。超期自动清理，期间可一键恢复。</div>
+            <div id="crTrashList" style="display:grid; gap:8px"></div>
+        </div>
+
+        <!-- 核销设置面板 -->
+        <div id="crSettingsPanel" style="display:none; margin-top:16px; padding:18px 22px; background:var(--card); border:1px solid rgba(34,211,238,0.3); border-radius:14px">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px">
+                <div style="font-size:16px; font-weight:700; color:var(--accent2)">⚙️ 核销与回收站设置</div>
+                <button class="btn btn-secondary" onclick="crCloseSettingsPanel()" style="font-size:11px; padding:4px 12px; height:26px">收起</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px; font-size:13px">
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer">
+                    <input type="checkbox" id="crSetAutoWriteoff" onchange="crSaveSettings()">
+                    <span><b>发布成功后自动核销</b>该片 AI 素材 <span style="color:var(--dim)">（默认关闭；手动确认为主，防误删）</span></span>
+                </label>
+                <label style="display:flex; align-items:center; gap:10px; cursor:pointer">
+                    <input type="checkbox" id="crSetUseTrash" onchange="crSaveSettings()">
+                    <span><b>核销走回收站缓冲</b> <span style="color:var(--dim)">（默认开启；关闭则核销即硬删不可恢复）</span></span>
+                </label>
+                <div style="display:flex; align-items:center; gap:10px">
+                    <span>回收站保留</span>
+                    <input type="number" id="crSetRetention" min="0" max="90" value="7" onchange="crSaveSettings()" style="width:60px; padding:4px 6px; background:var(--bg); border:1px solid var(--border); border-radius:6px; color:var(--text); text-align:center">
+                    <span>天后自动清理</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- ============================================================== -->
+        <!-- 【板块二】路径 A · 实拍原片一鱼四吃（产业资产实勘推介工坊）         -->
+        <!-- ============================================================== -->
+        <div id="sectionPathARealShot" style="display:none; padding:18px 20px; border-radius:14px; border:1px solid #fdba74; background:linear-gradient(135deg,rgba(251,146,60,.08),rgba(255,255,255,.98),#ffffff); box-shadow:0 4px 16px rgba(251,146,60,.1)">
+            <!-- 统一规范顶栏（高对比度精美排版） -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(251,146,60,.3)">
+                <div style="flex:1; min-width:320px">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                        <span style="font-size:20px">📁</span>
+                        <span style="font-size:16px; font-weight:800; color:#c2410c">【板块二】路径 A · 实拍原片一鱼四吃（产业资产实勘推介工坊）</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#ffedd5; color:#9a3412; border:1px solid #fdba74; font-weight:700">🎯 单资产切出 4 条正交片</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#d1fae5; color:#065f46; border:1px solid #6ee7b7; font-weight:700">✅ 抖音+视频号双平台安全区合规 (左右居中 X:184~897px · Y:250~1390px)</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; font-weight:700">🛡️ 4路运镜 + 3声纹防雷同</span>
+                    </div>
+                    <div style="font-size:12px; color:#334155; margin-top:6px; line-height:1.6; font-weight:500">
+                        面向线下单宗土地资产（如青白江 25 亩水田），单原片/实勘图片一键切出 4 条正交差异化营销片（4路运镜 + 3主播声纹 + 4首专属BGM + 4维正交剧本 + 双平台安全区合规），专为招商变现服务；与矩阵日更及农业智库完全平行独立。
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-shrink:0">
+                    <span style="font-size:11px; color:#9a3412; background:#fff7ed; padding:4px 10px; border-radius:6px; border:1px solid #fed7aa; font-weight:700">业务归属：土地流转与产业资产招商</span>
+                </div>
+            </div>
+
+            <!-- 路径 A 内容容器（保留ID，去除多重边框与冗余标题栏） -->
+            <div id="pathARealShotContainer" style="margin:0; padding:0; border:none; background:transparent">
+                            <!-- 路径 A 核心工作台：实拍原片「一鱼四吃」制片引擎 -->
+                            <div id="realShotFourPromosPanel">
+                                <div style="display:grid; grid-template-columns: 1.1fr 1.3fr auto; gap:10px; align-items:end; flex-wrap:wrap">
+                                    <div>
+                                        <div style="font-size:12px; font-weight:700; color:#0f172a; margin-bottom:5px">1. 选择产业资源档案（自动带出实勘指标與文案）：</div>
+                                        <select id="realShot4PromosResourceSelect" class="styled-select" onchange="onRealShot4PromosResourceChange()" style="width:100%; height:38px; font-size:12px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; font-weight:600; padding:0 8px">
+                                            <option value="YLHTD2026091501" data-video="/path/to/home/Documents/农业产业资源管理（Agri Resource）/01_产业资源资产库/01_土地流转_TD/YLHTD2026091501_农业用地25亩/01_公开多媒体素材/videos/YLHTD2026091501_补充实拍_06_现场业主原片.mp4">
+                                                YLHTD2026091501 · 成都青白江25亩水田（陈哥·刚收割净地·半年付）
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:8px">
+                                            <div style="font-size:12px; font-weight:700; color:#0f172a; white-space:nowrap">2. 实拍原片及实勘图片：</div>
+                                            <span id="realShot4PromosMediaCountBadge" style="font-size:11px; color:#047857; font-weight:700; background:#d1fae5; padding:3px 9px; border-radius:999px; border:1px solid #34d399; white-space:nowrap; overflow:hidden; text-overflow:ellipsis" title="已载入素材数量及核销状态">已载入 1个视频，5张图片</span>
+                                        </div>
+                                        <div style="display:flex; gap:6px">
+                                            <input id="realShot4PromosSourceVideo" type="text" class="styled-input" value="/path/to/home/Documents/农业产业资源管理（Agri Resource）/01_产业资源资产库/01_土地流转_TD/YLHTD2026091501_农业用地25亩/01_公开多媒体素材/videos/YLHTD2026091501_补充实拍_06_现场业主原片.mp4" style="flex:1; height:38px; font-size:12px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; padding:0 10px; font-weight:500" placeholder="选中的视频与图片路径或素材文件夹（支持多选或整个文件夹）" />
+                                            <button type="button" class="btn btn-secondary" onclick="selectRealShot4PromosFolder()" style="height:38px; padding:0 12px; font-size:12px; white-space:nowrap; background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; font-weight:700; border-radius:6px" title="选择素材文件夹（一次选择一个素材文件夹，自动读取内部全部视频与图片）">📁 选素材文件夹</button>
+                                            <button type="button" class="btn btn-secondary" onclick="selectRealShot4PromosVideo()" style="height:38px; padding:0 12px; font-size:12px; white-space:nowrap; background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; font-weight:700; border-radius:6px" title="调用 Mac 访达原生多选窗口（按住 Shift 或 Cmd 键可多选）">📂 多选原片/图片</button>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; gap:8px; align-items:center">
+                                        <button type="button" id="btnStartRealShot4Promos" class="btn btn-primary" onclick="startRealShotFourPromos()" style="height:38px; padding:0 16px; font-size:13px; font-weight:800; background:linear-gradient(135deg,#059669,#047857); color:#ffffff; border:none; box-shadow:0 2px 8px rgba(5,150,105,.35); white-space:nowrap; border-radius:6px; cursor:pointer" title="根据当前选中的素材文件夹和文案主题，生成 4 条完全不重样的高清推广视频">
+                                            🚀 一键制作 4 条推广视频（当前主题）
+                                        </button>
+                                        <button type="button" id="btnStartRealShot16Promos" class="btn btn-secondary" onclick="startRealShot16Promos()" style="height:38px; padding:0 14px; font-size:12px; font-weight:700; background:#fff7ed; color:#c2410c; border:1px solid #fdba74; white-space:nowrap; border-radius:6px" title="一次性全自动生成 4×4=16 条全案矩阵推广视频（涵盖现状实勘、成本算账、农业风控、设施招商四大主题）">
+                                            🌟 制作 4×4=16 全案
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="if(typeof goToPublishingDashboard==='function'){goToPublishingDashboard();}else{if(typeof switchSubTab==='function')switchSubTab('content-acquisition','ai-fast-mix');}" style="height:38px; padding:0 12px; font-size:12px; white-space:nowrap; background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; font-weight:700; border-radius:6px">
+                                            📺 去发布看板
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 素材批次：上传素材自动分成四批，选一批就只用这批素材、文案按这批主题写 -->
+                                <div id="realShotBatchBar" style="margin-top:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 14px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px">
+                                    <span style="font-size:12px; font-weight:800; color:#166534">🗂️ 素材批次：</span>
+                                    <select id="realShot4PromosBatchSelect" class="styled-select" onchange="onRealShotBatchChange()" style="height:34px; font-size:12px; padding:0 10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; font-weight:600; max-width:520px">
+                                        <option value="">不按批次（用下方全部素材）</option>
+                                    </select>
+                                    <span id="realShotBatchHint" style="font-size:11px; color:#475569"></span>
+                                </div>
+
+                                <!-- 文案主题切换与即时微调工具栏 -->
+                                <div style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px">
+                                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                                        <span style="font-size:12px; font-weight:800; color:#0369a1; display:flex; align-items:center; gap:4px">
+                                            📝 营销文案策划主题：
+                                        </span>
+                                        <select id="realShot4PromosThemeSelect" class="styled-select" onchange="onRealShotThemeChange()" style="height:34px; font-size:12px; padding:0 10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; font-weight:600">
+                                            <option value="all_16">🌟 4×4=16 条矩阵全案（实勘+算账+风控+设施四大主题正交闭环）</option>
+                                            <option value="harvest">🌾 现状实勘·刚需直推（实景拍摄·现场交付）</option>
+                                            <option value="greenhouse">🌱 产业定位·适种规划（结合土质与配套因地制宜）</option>
+                                            <option value="bargain">💰 成本精算·真实底牌（付款周期/政策补贴透明测算）</option>
+                                            <option value="risk_control">🛡️ 农业风控·硬核排雷（水电路网现场实测·合规交底）</option>
+                                            <option value="ai_dynamic">🤖 AI 智能全新创作（根据所选资源特点实时生成全新剧本）</option>
+                                        </select>
+                                        <button type="button" class="btn btn-secondary" onclick="shuffleRealShotSpecs()" style="height:34px; padding:0 10px; font-size:11px; background:#ffffff; color:#334155; border:1px solid #cbd5e1; font-weight:700; border-radius:6px" title="同主题下快速换一套微调台词与钩子">🎲 换一批文案</button>
+                                        <button type="button" class="btn btn-secondary" onclick="randomizeRealShotSichuanVoices()" style="height:34px; padding:0 10px; font-size:11px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-weight:700; border-radius:6px" title="在5大纯正四川真人原声中为视频重新随机匹配音色">🌶️ 随机匹配四川话</button>
+                                        <button type="button" class="btn btn-secondary" onclick="generateAiRealShotSpecs()" style="height:34px; padding:0 10px; font-size:11px; background:#e0e7ff; color:#3730a3; border:1px solid #a5b4fc; font-weight:700; border-radius:6px" title="调用大模型实时针对当前资源生成全新原创脚本">🤖 AI重写剧本</button>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:8px">
+                                        <button type="button" id="btnToggleRealShotSpecsDrawer" class="btn btn-secondary" onclick="toggleRealShotSpecsDrawer()" style="height:34px; padding:0 12px; font-size:12px; font-weight:700; color:#0369a1; background:#e0f2fe; border:1px solid #7dd3fc; border-radius:6px" title="展开或收起视频的标题与字幕台词，支持直接手动修改">
+                                            ✏️ 展开查看/微调矩阵文案 ▼
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 4条文案即时微调抽屉（默认折叠，展开后可直接修改标题与台词） -->
+                                <div id="realShotSpecsDrawer" style="display:none; margin-top:10px; padding:14px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,.04)">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px">
+                                        <span style="font-size:12px; font-weight:800; color:#0f172a">
+                                            ✏️ 4 条成片文案与口播字幕即时微调（修改后制片直接生效）：
+                                        </span>
+                                        <span style="font-size:11px; color:#475569; font-weight:500">
+                                            💡 提示：您可直接修改下方任意标题与台词，一键制片将严格按照您修改的内容进行语音合成与安全区字幕渲染。
+                                        </span>
+                                    </div>
+                                    <div id="realShotSpecsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px">
+                                        <!-- JS 动态填充 4 个视频卡片 -->
+                                    </div>
+                                </div>
+
+                                <!-- 防雷同机制说明与已选素材标签栏 -->
+                                <div id="realShotMediaChipsWrap" style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-radius:6px; background:#f0fdf4; border:1px dashed #34d399">
+                                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap">
+                                        <span style="font-size:11px; color:#065f46; font-weight:800">🛡️ 同平台发布防雷同保障：</span>
+                                        <span style="font-size:11px; color:#1e3a2f; font-weight:500">4路差异化运镜（推/拉/摇/探）+ 3位主播声纹隔离 + 4首专属BGM + 4维正交剧本 + 独立色彩矩阵，同平台发布100%原创无重复判定</span>
+                                    </div>
+                                    <div id="realShotMediaChipsList" style="display:flex; gap:4px; flex-wrap:wrap; align-items:center"></div>
+                                </div>
+
+                                <!-- 实时合成进度条 -->
+                                <div id="realShot4PromosProgressWrap" style="display:none; margin-top:12px; padding:12px 14px; border-radius:8px; background:#f8fafc; border:1px solid #86efac; box-shadow:0 2px 8px rgba(16,185,129,.08)">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; margin-bottom:6px">
+                                        <span id="realShot4PromosProgressMsg" style="color:#047857; font-weight:700">正在启动合成引擎...</span>
+                                        <span id="realShot4PromosProgressPct" style="color:#065f46; font-family:monospace; font-weight:800">0%</span>
+                                    </div>
+                                    <div style="height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden">
+                                        <div id="realShot4PromosProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg,#10b981,#059669); transition:width .35s ease"></div>
+                                    </div>
+                                </div>
+
+                                <!-- 4条成片直出预览网格（规则满铺 4 列响应式布局） -->
+                                <style>
+                                    .path-a-promos-grid {
+                                        margin-top: 14px;
+                                        display: grid;
+                                        grid-template-columns: repeat(4, minmax(0, 1fr));
+                                        gap: 14px;
+                                        width: 100%;
+                                        box-sizing: border-box;
+                                    }
+                                    @media (max-width: 1280px) {
+                                        .path-a-promos-grid {
+                                            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                                            gap: 12px;
+                                        }
+                                    }
+                                    @media (max-width: 680px) {
+                                        .path-a-promos-grid {
+                                            grid-template-columns: 1fr !important;
+                                            gap: 10px;
+                                        }
+                                    }
+                                    .path-a-promo-card {
+                                        background: #ffffff;
+                                        border-radius: 12px;
+                                        padding: 12px;
+                                        display: flex;
+                                        flex-direction: column;
+                                        gap: 9px;
+                                        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+                                        border: 1px solid #cbd5e1;
+                                        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+                                        min-width: 0;
+                                        position: relative;
+                                    }
+                                    .path-a-promo-card:hover {
+                                        transform: translateY(-2px);
+                                        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+                                    }
+                                </style>
+                                <div id="realShot4PromosResultGrid" class="path-a-promos-grid" style="display:none; margin-top:14px; width:100%"></div>
+                            </div>
+                        </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- 【板块三】路径 B · AI 农业智库（部委标准与造价深度长视频工作台）     -->
+        <!-- ============================================================== -->
+        <div id="sectionPathBAiKnowledge" style="display:none; padding:18px 20px; border-radius:14px; border:1px solid #c4b5fd; background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(255,255,255,.98),#ffffff); box-shadow:0 4px 16px rgba(139,92,246,.1)">
+            <!-- 统一规范顶栏（高对比度精美排版） -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(139,92,246,.25)">
+                <div style="flex:1; min-width:320px">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                        <span style="font-size:20px">🤖</span>
+                        <span style="font-size:16px; font-weight:800; color:#6d28d9">【板块三】路径 B · AI 农业智库（部委标准与造价深度长视频工作台）</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; font-weight:700">📚 5大农业工业知识专题</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; font-weight:700">📑 GB/T 与 NY/T 部委标准</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#f1f5f9; color:#0f172a; border:1px solid #cbd5e1; font-weight:700">🎨 Slate-800 实色工业卡片</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; font-weight:700">📐 1080×1920 竖屏</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; font-weight:700">⏱️ 60s+ 工业深度</span>
+                    </div>
+                    <div style="font-size:12px; color:#334155; margin-top:6px; line-height:1.6; font-weight:500">
+                        面向国家标准（GB/T、NY/T）、温室大棚造价、延包三十年政策，独立装配生成 1080×1920 竖屏工业级知识长视频（纯色 Slate-800 浮层卡片 + 片尾 Card 5 备忘录截屏 + y=1520 次级分词字幕安全区）；与矩阵日更及一鱼四吃完全平行独立。
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-shrink:0">
+                    <span style="font-size:11px; color:#5b21b6; background:#f5f3ff; padding:4px 10px; border-radius:6px; border:1px solid #ddd6fe; font-weight:700">业务归属：国家部委标准与深度农业智库</span>
+                </div>
+            </div>
+
+            <!-- 路径 B 内容容器（保留ID，去除多重边框与冗余标题栏） -->
+            <div id="pathBAiKnowledgeContainer" style="margin:0; padding:0; border:none; background:transparent">
+                            <!-- 路径B核心操作操控台 -->
+                            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; box-shadow:0 2px 8px rgba(0,0,0,.02)">
+                                <!-- 第一行：选题系列选择、集数选择、权威依据标识与BGM选择 -->
+                                <div style="display:grid; grid-template-columns: 2.2fr 1fr 2fr 1fr; gap:10px; align-items:center; margin-bottom:10px">
+                                    <div>
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px">
+                                            <span style="font-size:12px; font-weight:800; color:#5b21b6">1. 📚 智库专题系列 / AI 蓝图：</span>
+                                            <button type="button" id="btnSyncGdriveKnowledge" onclick="syncGdriveKnowledgeSeries()" class="btn btn-secondary" style="height:22px; padding:0 8px; font-size:11px; font-weight:700; color:#0369a1; background:#e0f2fe; border:1px solid #7dd3fc; border-radius:4px; display:inline-flex; align-items:center; gap:3px; cursor:pointer" title="根据 Google Drive 云端知识库最新增量文档，自动动态增加全新专题合集">
+                                                ☁️ 云端自动扩展
+                                            </button>
+                                        </div>
+                                        <select id="kbTopicSeriesSelect" class="styled-select" onchange="onKnowledgeSeriesChange()" style="width:100%; height:36px; font-size:12px; padding:0 8px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; font-weight:600">
+                                            <optgroup label="🏛️ 5大农业工业知识专题合集（基础标杆）">
+                                                <option value="series_land_extension_30y" selected>📜 第二轮土地延包30年全解读（6集 · 政策规范）</option>
+                                                <option value="series_greenhouse_cost_accounting">🍓 日光温室造价与避坑精算（5集 · NY/T 2133-2012）</option>
+                                                <option value="series_grain_subsidy_handbook">🌾 种粮补贴申报与合规实务（4集 · 2026年农业农村部规范）</option>
+                                                <option value="series_socialized_machinery_services">🚜 农机社会化服务作业标准（5集 · NY/T 3015-2016）</option>
+                                                <option value="series_disaster_prevention_weather">⛅ 农业防灾减灾与气象防御手册（4集 · 全国农技推广中心指南）</option>
+                                            </optgroup>
+                                            <optgroup label="☁️ 谷歌云盘知识库动态专题（随云端自动扩充）">
+                                                <option value="gdrive_series_autumn_grain_procurement">🌾 2026全国秋粮收购与粮储流通全实操（3集 · 国粮明电〔2026〕5号）</option>
+                                                <option value="gdrive_series_agri_finance_insurance">💰 农业信贷担保与政策性农险理赔实战全案（3集 · 财金〔2024〕18号）</option>
+                                                <option value="gdrive_series_special_subsidies_park">🏛️ 现代农业产业园与优势产业集群申报评定（2集 · 农规发〔2024〕3号）</option>
+                                                <option value="gdrive_series_central_16_subsidies">📑 2026中央财政强农惠农富农16项补贴申领全解（2集 · 财农〔2026〕12号）</option>
+                                                <option value="gdrive_series_farmland_construction_guard">🏗️ 高标准农田建设管护与特别国债资金落地全案（2集 · GB/T 30600）</option>
+                                                <option value="gdrive_series_land_market_contract_demo">📜 农村集体土地流转与“农地入市”合同合规实务（2集 · 农政发〔2021〕1号）</option>
+                                                <option value="gdrive_series_smart_machinery_services">🚜 智慧农业高质高效装备与社会化服务托管规范（2集 · NY/T 3887）</option>
+                                                <option value="gdrive_series_disaster_mitigation_spray">⛅ 农业防灾减灾与大面积单产提升“一喷多促”实战（2集 · 农农发〔2026〕15号）</option>
+                                                <option value="gdrive_series_agri_quality_geography_brand">🛡️ 农产品质量安全承诺合格证与地理标志保护（2集 · 部令第4号）</option>
+                                                <option value="gdrive_series_national_crop_plan_15th">🗺️ 全国种植业发展十五五规划与乡村振兴战略（2集 · 农办农〔2026〕18号）</option>
+                                                <option value="gdrive_series_fertilizer_supply_chain">📦 化肥农资商业储备保供稳价与大宗产销对接（2集 · 发改经贸规〔2022〕1444号）</option>
+                                                <option value="gdrive_series_business_tools_empowerment">🔧 农机国家标准立项与现代农业职业技能实务（2集 · 国标委发〔2024〕11号）</option>
+                                                <option value="gdrive_series_daily_intelligence">📊 全国农业每日情报与前沿商机动态研判（2集 · 智库每日情报）</option>
+                                            </optgroup>
+                                            <optgroup label="🤖 4大 AI 智库维度深度蓝图">
+                                                <option value="dim_industrial_features">🏭 产业定位与经济指标（现代设施农业标准）</option>
+                                                <option value="dim_seasonal_phenology">🌱 节气物候与农事防灾（寒潮与极端天气预警）</option>
+                                                <option value="dim_policy_timeliness">⚖️ 政策时效与合规申报（中央一号文直达解读）</option>
+                                                <option value="dim_customer_concerns">🛡️ 客户核心痛点与法律避坑（土地流转合同纠纷）</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:12px; font-weight:800; color:#5b21b6; margin-bottom:5px">2. 🎬 剧集选择：</div>
+                                        <select id="kbEpisodeSelect" class="styled-select" onchange="onKnowledgeEpisodeChange()" style="width:100%; height:36px; font-size:12px; padding:0 8px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; font-weight:600">
+                                            <option value="1">第 1 集</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:12px; font-weight:800; color:#0369a1; margin-bottom:5px">3. 📑 权威依据与行业标准：</div>
+                                        <div style="height:36px; display:flex; align-items:center; padding:0 10px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">
+                                            <span id="kbAuthorityBadge" style="font-size:11px; color:#0369a1; font-weight:700">NY/T 2133-2012 · 农业农村部规划设计院</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:12px; font-weight:800; color:#047857; margin-bottom:5px">4. 🎵 背景配乐：</div>
+                                        <select id="kbBgmSelect" class="styled-select" style="width:100%; height:36px; font-size:12px; padding:0 8px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; font-weight:600">
+                                            <option value="neutral_policy_deep_dive.mp3" selected>🏛️ 深度政策解说</option>
+                                            <option value="smart_agri_innovation.mp3">🚀 现代科技农业</option>
+                                            <option value="rural_warm_piano.mp3">🌾 舒缓乡村琴声</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- 第二行：视频标题与核心操作按钮组 -->
+                                <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap">
+                                    <div style="flex:1; min-width:240px">
+                                        <input type="text" id="kbVideoTitleInput" class="styled-input" placeholder="成片主标题（例如：日光温室承重钢骨架选型三大工程红线）" style="width:100%; height:38px; font-size:12px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; padding:0 12px; font-weight:600" />
+                                    </div>
+                                    <button type="button" id="btnToggleKnowledgeDrawer" class="btn btn-secondary" onclick="toggleKnowledgeCardsDrawer()" style="height:38px; padding:0 10px; font-size:12px; font-weight:700; color:#5b21b6; background:#ede9fe; border:1px solid #c4b5fd; white-space:nowrap; border-radius:6px" title="展开或收起 4 张工业级卡片技术指标与口播文案">
+                                        ✏️ 微调4张卡片 ▼
+                                    </button>
+                                    <button type="button" id="btnReviewKnowledgeBatch" class="btn btn-secondary" onclick="openKnowledgeSeriesReviewModal()" style="height:38px; padding:0 12px; font-size:12px; font-weight:700; color:#0369a1; background:#e0f2fe; border:1px solid #7dd3fc; white-space:nowrap; border-radius:6px; cursor:pointer" title="全景查看与审核本合集每一集的核心口播文案、黄金Hook与工业卡片指标">
+                                        📋 审核合集全套文案
+                                    </button>
+                                    <label style="display:inline-flex; align-items:center; gap:4px; font-size:11px; color:#065f46; font-weight:600; cursor:pointer; background:#ecfdf5; padding:4px 8px; border-radius:5px; border:1px solid #a7f3d0;" title="勾选后，已制作完成的分集直接跳过，仅制作未完成剧集">
+                                        <input type="checkbox" id="kbBatchSkipExistingMain" checked style="cursor:pointer"> 跳过已生成
+                                    </label>
+                                    <button type="button" id="btnStartKnowledgeBatch" class="btn btn-primary" onclick="startKnowledgeBatchVideo()" style="height:38px; padding:0 14px; font-size:12px; font-weight:800; background:linear-gradient(135deg,#059669,#047857); color:#ffffff; border:none; box-shadow:0 2px 8px rgba(5,150,105,.35); white-space:nowrap; border-radius:6px; cursor:pointer" title="审核全部文案后，一键自动批量制作合集内的全部视频与专属封面并入库">
+                                        🎬 一键制作合集全部视频
+                                    </button>
+                                    <button type="button" id="btnStartKnowledgeVideo" class="btn btn-primary" onclick="startKnowledgeVideo()" style="height:38px; padding:0 14px; font-size:12px; font-weight:800; background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#ffffff; border:none; box-shadow:0 2px 8px rgba(124,58,237,.35); white-space:nowrap; border-radius:6px; cursor:pointer" title="仅制作当前选中的单集视频">
+                                        🚀 制作当前分集
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" onclick="if(typeof goToPublishingDashboard==='function'){goToPublishingDashboard();}else{if(typeof switchSubTab==='function')switchSubTab('content-acquisition','ai-fast-mix');}" style="height:38px; padding:0 10px; font-size:12px; white-space:nowrap; background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; font-weight:700; border-radius:6px">
+                                        📺 去发布看板
+                                    </button>
+                                </div>
+
+                                <!-- 4张 Slate-800 工业卡片即时微调抽屉（默认折叠，展开后可直接修改参数与文案） -->
+                                <div id="kbCardsDrawer" style="display:none; margin-top:10px; padding:14px; border-radius:8px; background:#ffffff; border:1px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,.06)">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px">
+                                        <span style="font-size:12px; font-weight:800; color:#0f172a">
+                                            ✏️ 4 张 Slate-800 工业级实色数据卡片与口播台词即时微调（修改后制片直接压制生效）：
+                                        </span>
+                                        <button type="button" class="btn btn-secondary" onclick="resetKnowledgeCardsToDefault()" style="height:28px; padding:0 10px; font-size:11px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; font-weight:700; border-radius:4px">
+                                            🔄 还原默认指标
+                                        </button>
+                                    </div>
+
+                                    <!-- 4 卡片编辑器网格布局 -->
+                                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:10px">
+                                        <!-- 卡片 1 编辑器 -->
+                                        <div style="padding:10px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1">
+                                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+                                                <span style="font-size:11px; font-weight:800; color:#0284c7">📌 Card 1 · 核心规范与准入红线</span>
+                                                <span style="font-size:10px; color:#64748b; font-weight:600">15%~40%</span>
+                                            </div>
+                                            <input type="text" id="kbCard1Title" class="styled-input" style="width:100%; height:28px; font-size:11px; margin-bottom:4px; font-weight:600; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="卡片主标题" />
+                                            <input type="text" id="kbCard1Sub" class="styled-input" style="width:100%; height:26px; font-size:10px; margin-bottom:6px; color:#475569; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px; font-weight:500" placeholder="权威规范依据" />
+                                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-bottom:4px">
+                                                <input type="text" id="kbCard1Item1_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="指标1键" />
+                                                <input type="text" id="kbCard1Item1_v" class="styled-input" style="height:24px; font-size:10px; color:#0369a1; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="指标1值" />
+                                                <input type="text" id="kbCard1Item2_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="指标2键" />
+                                                <input type="text" id="kbCard1Item2_v" class="styled-input" style="height:24px; font-size:10px; color:#0369a1; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="指标2值" />
+                                                <input type="text" id="kbCard1Item3_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="指标3键" />
+                                                <input type="text" id="kbCard1Item3_v" class="styled-input" style="height:24px; font-size:10px; color:#0369a1; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="指标3值" />
+                                                <input type="text" id="kbCard1Item4_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="指标4键" />
+                                                <input type="text" id="kbCard1Item4_v" class="styled-input" style="height:24px; font-size:10px; color:#0369a1; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="指标4值" />
+                                            </div>
+                                            <input type="text" id="kbCard1Warn" class="styled-input" style="width:100%; height:24px; font-size:10px; color:#b91c1c; font-weight:700; background:#fff1f2; border:1px solid #fecdd3; border-radius:4px" placeholder="底部红线警告" />
+                                        </div>
+
+                                        <!-- 卡片 2 编辑器 -->
+                                        <div style="padding:10px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1">
+                                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+                                                <span style="font-size:11px; font-weight:800; color:#047857">💰 Card 2 · 真实成本核算账本</span>
+                                                <span style="font-size:10px; color:#64748b; font-weight:600">40%~65%</span>
+                                            </div>
+                                            <input type="text" id="kbCard2Title" class="styled-input" style="width:100%; height:28px; font-size:11px; margin-bottom:4px; font-weight:600; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="卡片主标题" />
+                                            <input type="text" id="kbCard2Sub" class="styled-input" style="width:100%; height:26px; font-size:10px; margin-bottom:6px; color:#475569; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px; font-weight:500" placeholder="测算口径说明" />
+                                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-bottom:4px">
+                                                <input type="text" id="kbCard2Item1_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="科目1键" />
+                                                <input type="text" id="kbCard2Item1_v" class="styled-input" style="height:24px; font-size:10px; color:#047857; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="科目1值" />
+                                                <input type="text" id="kbCard2Item2_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="科目2键" />
+                                                <input type="text" id="kbCard2Item2_v" class="styled-input" style="height:24px; font-size:10px; color:#047857; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="科目2值" />
+                                                <input type="text" id="kbCard2Item3_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="科目3键" />
+                                                <input type="text" id="kbCard2Item3_v" class="styled-input" style="height:24px; font-size:10px; color:#047857; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="科目3值" />
+                                                <input type="text" id="kbCard2Item4_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="科目4键" />
+                                                <input type="text" id="kbCard2Item4_v" class="styled-input" style="height:24px; font-size:10px; color:#047857; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="科目4值" />
+                                            </div>
+                                            <input type="text" id="kbCard2Hidden" class="styled-input" style="width:100%; height:24px; font-size:10px; color:#b45309; font-weight:700; background:#fffbeb; border:1px solid #fde68a; border-radius:4px" placeholder="隐形成本陷阱预警" />
+                                        </div>
+
+                                        <!-- 卡片 3 编辑器 -->
+                                        <div style="padding:10px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1">
+                                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+                                                <span style="font-size:11px; font-weight:800; color:#b45309">⚖️ Card 3 · 政策合规与防雷指南</span>
+                                                <span style="font-size:10px; color:#64748b; font-weight:600">65%~85%</span>
+                                            </div>
+                                            <input type="text" id="kbCard3Title" class="styled-input" style="width:100%; height:28px; font-size:11px; margin-bottom:4px; font-weight:600; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="卡片主标题" />
+                                            <input type="text" id="kbCard3Sub" class="styled-input" style="width:100%; height:26px; font-size:10px; margin-bottom:6px; color:#475569; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px; font-weight:500" placeholder="合规审查核心依据" />
+                                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-bottom:4px">
+                                                <input type="text" id="kbCard3Item1_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="条款1键" />
+                                                <input type="text" id="kbCard3Item1_v" class="styled-input" style="height:24px; font-size:10px; color:#b45309; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="条款1值" />
+                                                <input type="text" id="kbCard3Item2_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="条款2键" />
+                                                <input type="text" id="kbCard3Item2_v" class="styled-input" style="height:24px; font-size:10px; color:#b45309; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="条款2值" />
+                                                <input type="text" id="kbCard3Item3_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="条款3键" />
+                                                <input type="text" id="kbCard3Item3_v" class="styled-input" style="height:24px; font-size:10px; color:#b45309; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="条款3值" />
+                                                <input type="text" id="kbCard3Item4_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="条款4键" />
+                                                <input type="text" id="kbCard3Item4_v" class="styled-input" style="height:24px; font-size:10px; color:#b45309; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="条款4值" />
+                                            </div>
+                                            <input type="text" id="kbCard3Note" class="styled-input" style="width:100%; height:24px; font-size:10px; color:#6d28d9; font-weight:700; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:4px" placeholder="法务合规避雷提示" />
+                                        </div>
+
+                                        <!-- 卡片 4 编辑器 -->
+                                        <div style="padding:10px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1">
+                                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
+                                                <span style="font-size:11px; font-weight:800; color:#6d28d9">🎯 Card 4 · 避坑工具包与私域沉淀</span>
+                                                <span style="font-size:10px; color:#64748b; font-weight:600">85%~100%</span>
+                                            </div>
+                                            <input type="text" id="kbCard4Title" class="styled-input" style="width:100%; height:28px; font-size:11px; margin-bottom:4px; font-weight:600; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="卡片主标题" />
+                                            <input type="text" id="kbCard4Sub" class="styled-input" style="width:100%; height:26px; font-size:10px; margin-bottom:6px; color:#475569; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px; font-weight:500" placeholder="交付物资料包清单" />
+                                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-bottom:4px">
+                                                <input type="text" id="kbCard4Item1_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="资料1键" />
+                                                <input type="text" id="kbCard4Item1_v" class="styled-input" style="height:24px; font-size:10px; color:#6d28d9; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="资料1值" />
+                                                <input type="text" id="kbCard4Item2_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="资料2键" />
+                                                <input type="text" id="kbCard4Item2_v" class="styled-input" style="height:24px; font-size:10px; color:#6d28d9; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="资料2值" />
+                                                <input type="text" id="kbCard4Item3_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="资料3键" />
+                                                <input type="text" id="kbCard4Item3_v" class="styled-input" style="height:24px; font-size:10px; color:#6d28d9; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="资料3值" />
+                                                <input type="text" id="kbCard4Item4_k" class="styled-input" style="height:24px; font-size:10px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:4px" placeholder="资料4键" />
+                                                <input type="text" id="kbCard4Item4_v" class="styled-input" style="height:24px; font-size:10px; color:#6d28d9; font-weight:700; background:#ffffff; border:1px solid #cbd5e1; border-radius:4px" placeholder="资料4值" />
+                                            </div>
+                                            <input type="text" id="kbCard4Cta" class="styled-input" style="width:100%; height:24px; font-size:10px; color:#047857; font-weight:700; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:4px" placeholder="评论区互动领取口令" />
+                                        </div>
+                                    </div>
+
+                                    <!-- 口播文案微调输入框 -->
+                                    <div>
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px">
+                                            <span style="font-size:11px; font-weight:800; color:#0f172a">🎙️ 语音合成与次级安全区字幕台词（按标点自适应断句切分）：</span>
+                                            <span style="font-size:11px; color:#64748b; font-weight:500">每句约12~16字，居中 y=1520 深色胶囊底条</span>
+                                        </div>
+                                        <textarea id="kbCopywritingInput" class="styled-input" rows="3" style="width:100%; font-size:11px; padding:8px 10px; line-height:1.6; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; font-weight:500" placeholder="整集口播文案..."></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- 实时合成进度条 -->
+                                <div id="kbProgressWrap" style="display:none; margin-top:10px; padding:12px 14px; border-radius:8px; background:#f8fafc; border:1px solid #c4b5fd">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; margin-bottom:6px">
+                                        <span id="kbProgressMsg" style="color:#5b21b6; font-weight:700">正在启动路径B知识视频合成引擎...</span>
+                                        <span id="kbProgressPct" style="color:#6d28d9; font-family:monospace; font-weight:800">0%</span>
+                                    </div>
+                                    <div style="height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden">
+                                        <div id="kbProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg,#8b5cf6,#6d28d9); transition:width .35s ease"></div>
+                                    </div>
+                                </div>
+
+                                <!-- 批量合集制作整体进度条 -->
+                                <div id="kbBatchProgressWrap" style="display:none; margin-top:10px; padding:14px 16px; border-radius:10px; background:#f0fdf4; border:1px solid #86efac; box-shadow:0 4px 12px rgba(5,150,105,.08)">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                                        <div style="display:flex; align-items:center; gap:8px">
+                                            <span style="font-size:13px; font-weight:800; color:#065f46">🎬 路径B工业级合集一键批量制作中</span>
+                                            <span id="kbBatchCurrentEpBadge" style="font-size:11px; font-weight:700; color:#047857; background:#dcfce7; padding:2px 8px; border-radius:4px; border:1px solid #86efac">第 1/6 集</span>
+                                        </div>
+                                        <div style="display:flex; align-items:center; gap:8px">
+                                            <span id="kbBatchProgressPct" style="color:#047857; font-family:monospace; font-weight:800; font-size:14px">0%</span>
+                                            <button id="btnResetKnowledgeBatch" onclick="resetKnowledgeVideoState(true)" style="font-size:11px; padding:2px 8px; border-radius:4px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; cursor:pointer" title="如遇网络中断或需强行终止，点击重置当前状态并释放锁">🔄 重置/解锁</button>
+                                        </div>
+                                    </div>
+                                    <div style="height:10px; background:#d1fae5; border-radius:999px; overflow:hidden; margin-bottom:8px">
+                                        <div id="kbBatchProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg,#10b981,#059669); transition:width .35s ease"></div>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px">
+                                        <span id="kbBatchProgressMsg" style="color:#065f46; font-weight:600">正在启动合集批量渲染管线...</span>
+                                        <span id="kbBatchCompletedCount" style="color:#047857; font-weight:700">已完成: 0 集</span>
+                                    </div>
+                                    <div id="kbBatchEpisodesList" style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap"></div>
+                                </div>
+
+                                <!-- 成片直出预览与质检卡片 -->
+                                <div id="kbResultWrap" style="display:none; margin-top:12px; padding:16px; border-radius:10px; background:#ffffff; border:1px solid #c4b5fd; box-shadow:0 4px 16px rgba(139,92,246,.12)">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+                                        <span style="font-size:14px; font-weight:800; color:#5b21b6">🎉 路径B工业级知识视频生成完毕</span>
+                                        <span id="kbResultMetaBadge" style="font-size:11px; color:#047857; font-weight:700; background:#d1fae5; border:1px solid #34d399; padding:3px 9px; border-radius:999px">1080×1920 · 60s+ · 已同步发布台账</span>
+                                    </div>
+                                    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start">
+                                        <!-- 9:16 播放器容器 -->
+                                        <div style="position:relative; width:200px; max-width:100%; aspect-ratio:9/16; background:#000; border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,.3); border:1px solid #cbd5e1; flex-shrink:0">
+                                            <video id="kbResultVideoPlayer" controls playsinline preload="metadata" style="width:100%; height:100%; object-fit:contain"></video>
+                                            <span id="kbResultCoverBadge" style="display:none; position:absolute; top:8px; left:8px; font-size:10px; color:#ffffff; background:rgba(109,40,217,.9); padding:2px 7px; border-radius:5px; font-weight:700; box-shadow:0 2px 6px rgba(0,0,0,.35)">🖼️ 封面已就绪</span>
+                                        </div>
+                                        <!-- 视频规格详情与操作 -->
+                                        <div style="flex:1; min-width:240px; font-size:12px">
+                                            <div id="kbResultTitle" style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:8px">【日光温室】大棚承重骨架选型</div>
+                                            <div style="color:#334155; font-size:12px; margin-bottom:10px; line-height:1.8; font-weight:500">
+                                                <div>📑 规范依据：<span id="kbResultDocNo" style="color:#0369a1; font-weight:700">NY/T 2133-2012</span></div>
+                                                <div>⏱️ 成片时长：<span id="kbResultDuration" style="color:#0f172a; font-weight:700">66.2 秒</span></div>
+                                                <div>📦 文件大小：<span id="kbResultSize" style="color:#0f172a; font-weight:700">30.0 MB</span></div>
+                                                <div>📂 存放路径：<span id="kbResultPath" style="font-family:monospace; color:#475569; font-weight:600; word-break:break-all">/output/xxx.mp4</span></div>
+                                                <div id="kbResultCoverRow" style="margin-top:2px">
+                                                    <div>🖼️ 专属封面：<span id="kbResultCoverPath" style="font-family:monospace; color:#6d28d9; font-weight:700; word-break:break-all">--</span></div>
+                                                </div>
+                                                <div id="kbResultAttachmentsRow" style="margin-top:6px; padding-top:6px; border-top:1px dashed #e2e8f0">
+                                                    <div>📁 申报附件：<span id="kbResultAttachmentsPath" style="font-family:monospace; color:#047857; font-weight:700; word-break:break-all">/output/knowledge_attachments/series_land_extension_30y_ep2</span></div>
+                                                </div>
+                                            </div>
+                                            <div style="display:flex; gap:8px; flex-wrap:wrap">
+                                                <button type="button" class="btn btn-secondary" onclick="revealCurrentKnowledgeVideo()" style="height:32px; padding:0 12px; font-size:11px; font-weight:700; background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; border-radius:6px; cursor:pointer" title="在访达中直接打开成片所在文件夹">📂 打开视频文件夹</button>
+                                                <button type="button" class="btn btn-secondary" onclick="revealCurrentKnowledgeCover()" style="height:32px; padding:0 12px; font-size:11px; font-weight:700; background:#faf5ff; border:1px solid #c4b5fd; color:#6d28d9; border-radius:6px; cursor:pointer" title="在访达中直接定位生成的专属 1080×1920 封面图片">🖼️ 打开封面图片</button>
+                                                <button type="button" id="btnRegenerateKnowledgeCover" class="btn btn-secondary" onclick="regenerateCurrentKnowledgeCover()" style="height:32px; padding:0 12px; font-size:11px; font-weight:700; background:#f8fafc; border:1px solid #cbd5e1; color:#334155; border-radius:6px; cursor:pointer" title="根据当前微调的卡片与标题，即时单独重新生成最新版封面图片">🎨 单独重成封面</button>
+                                                <a id="kbResultDownloadLink" href="#" download class="btn btn-secondary" style="height:32px; padding:0 12px; font-size:11px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; border-radius:6px">⬇️ 下载视频</a>
+                                                <a id="kbResultDownloadCoverLink" href="#" download class="btn btn-secondary" style="height:32px; padding:0 12px; font-size:11px; font-weight:700; text-decoration:none; display:none; align-items:center; background:#faf5ff; color:#6d28d9; border:1px solid #c4b5fd; border-radius:6px">⬇️ 下载封面</a>
+                                                <button type="button" class="btn btn-secondary" onclick="openCurrentKnowledgeAttachments()" style="height:32px; padding:0 12px; font-size:11px; font-weight:700; background:#f0fdf4; border:1px solid #86efac; color:#047857; border-radius:6px; cursor:pointer" title="在访达中直接打开申报与红头文件附件目录">📁 打开附件目录</button>
+                                                <button type="button" class="btn btn-primary" onclick="goToPublishingDashboard()" style="height:32px; padding:0 14px; font-size:11px; font-weight:800; background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#ffffff; border:none; box-shadow:0 2px 8px rgba(124,58,237,.35); border-radius:6px; cursor:pointer">🚀 去多平台发布</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 路径B三项铁律隔离说明条 -->
+                                <div style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; border-radius:6px; background:#faf5ff; border:1px dashed #c4b5fd">
+                                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap">
+                                        <span style="font-size:11px; color:#6d28d9; font-weight:800">🛡️ 路径B物理隔离与合规保障：</span>
+                                        <span style="font-size:11px; color:#334155; font-weight:500">严格调用 40 部高清农业通识素材库 + 纯色 Slate-800 工业级图表 + 顶栏 GB/NY 部委标准锁定 + y=1520 次级分词字幕安全区</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- 【板块四】路径 C · 需求发布（替客户找地 · 先审文案再出片）         -->
+        <!-- ============================================================== -->
+        <div id="sectionPathCDemand" style="display:none; padding:18px 20px; border-radius:14px; border:1px solid #67e8f9; background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(255,255,255,.98),#ffffff); box-shadow:0 4px 16px rgba(6,182,212,.1)">
+            <!-- 顶栏 -->
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(6,182,212,.28)">
+                <div style="flex:1; min-width:320px">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                        <span style="font-size:20px">📣</span>
+                        <span style="font-size:16px; font-weight:800; color:#0e7490">【板块四】路径 C · 需求发布（替客户找地）</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#cffafe; color:#155e75; border:1px solid #67e8f9; font-weight:700">🎯 指定需求档案 · 抖音1号 + 视频号1号</span>
+                        <span style="font-size:11px; padding:3px 9px; border-radius:6px; background:#d1fae5; color:#065f46; border:1px solid #6ee7b7; font-weight:700">✍️ 先预览手改 → 再出片 → 进核销</span>
+                    </div>
+                    <div style="font-size:12px; color:#334155; margin-top:6px; line-height:1.6; font-weight:500">
+                        指定一条求租/求购需求档案，先生成并人工微调两号文案（严格脱敏、照抄原文数字、无【实勘档案】前缀），通过硬检查后再复用板块一素材库混剪出片并进入「④ 成片与发布核销」，不自动发布。
+                    </div>
+                    <div style="font-size:11px; color:#0e7490; margin-top:4px; font-weight:700">
+                        ⚠️ 编排锁说明：路径 C 与【板块一】共用同一把编排锁，两边不能同时运行。
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-shrink:0">
+                    <span style="font-size:11px; color:#155e75; background:#ecfeff; padding:4px 10px; border-radius:6px; border:1px solid #a5f3fc; font-weight:700">业务归属：替客户找地 · 需求对接</span>
+                </div>
+            </div>
+
+            <!-- 1. 选需求档案 -->
+            <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:12px">
+                <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:10px; flex-wrap:wrap">
+                    <div style="flex:1; min-width:280px">
+                        <div style="font-size:12px; font-weight:800; color:#0f172a; margin-bottom:5px">1. 选择需求档案（已排除「已成交」「已下架」）：</div>
+                        <select id="crDemandProfileSelect" class="styled-select" onchange="crDemandRenderBrief()" style="width:100%; height:38px; font-size:12px; background:#ffffff; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; font-weight:600; padding:0 10px">
+                            <option value="">正在加载需求档案…</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+                        <button type="button" class="btn btn-secondary" onclick="crDemandLoadProfiles()" style="height:38px; padding:0 12px; font-size:12px; background:#f1f5f9; color:#1e293b; border:1px solid #cbd5e1; font-weight:700; border-radius:6px; cursor:pointer">🔄 刷新档案</button>
+                        <button type="button" class="btn btn-secondary" onclick="if(typeof switchTab==='function'){switchTab('resource-management');}else if(typeof switchSubTab==='function'){switchSubTab('resource-commodity','resource-management');}" style="height:38px; padding:0 12px; font-size:12px; background:#ecfeff; color:#0e7490; border:1px solid #67e8f9; font-weight:700; border-radius:6px; cursor:pointer">➕ 去 AR 新建需求档案</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 需求摘要卡（只读） -->
+            <div id="crDemandBriefCard" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:12px">
+                <div style="font-size:12px; color:#64748b">请先在上方选择一条需求档案，将展示只读需求摘要（不包含客户姓名与电话）。</div>
+            </div>
+
+            <!-- 3. 选发布账号 & 4. 生成文案预览操作栏 -->
+            <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:12px">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+                    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap">
+                        <span style="font-size:12px; font-weight:800; color:#0f172a">3. 选择发布账号：</span>
+                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#0f172a; cursor:pointer">
+                            <input type="checkbox" id="crDemandAcc_douyin_1" checked onchange="crDemandOnAccountToggle()"> 🎵 抖音 1 号
+                        </label>
+                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#0f172a; cursor:pointer">
+                            <input type="checkbox" id="crDemandAcc_wechat_1" checked onchange="crDemandOnAccountToggle()"> 🟧 视频号 1 号
+                        </label>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                        <button type="button" id="crDemandPreviewBtn" class="btn btn-primary" onclick="crDemandPreview()" style="height:38px; padding:0 16px; font-size:13px; font-weight:800; background:linear-gradient(135deg,#0891b2,#0e7490); color:#ffffff; border:none; border-radius:6px; cursor:pointer; box-shadow:0 2px 8px rgba(8,145,178,.3)">
+                            ✍️ 生成两号文案
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 文案编辑与实时检查卡片 -->
+            <div id="crDemandPreviewGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:12px; margin-bottom:12px">
+                <div style="padding:16px; border-radius:10px; background:#f8fafc; border:1px dashed #cbd5e1; color:#64748b; font-size:12px; text-align:center; grid-column:1/-1">
+                    点击上方「✍️ 生成两号文案」，将在此生成抖音 1 号与视频号 1 号的可编辑标题与口播卡片。
+                </div>
+            </div>
+
+            <!-- 5. 开始制作 -->
+            <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+                <div>
+                    <div style="font-size:12px; font-weight:800; color:#0f172a">5. 确认文案无误后开始制作：</div>
+                    <div id="crDemandLockHint" style="font-size:11px; color:#64748b; margin-top:3px">请先生成并确认勾选账号的文案均通过检查。</div>
+                </div>
+                <button type="button" id="crDemandStartBtn" class="btn btn-primary" onclick="crDemandStart()" disabled style="height:40px; padding:0 20px; font-size:13px; font-weight:800; background:linear-gradient(135deg,#059669,#047857); color:#ffffff; border:none; border-radius:8px; cursor:pointer; opacity:0.55">
+                    🎬 制作需求视频
+                </button>
+            </div>
+
+            <!-- 6. 精简进度条 -->
+            <div id="crDemandProgressWrap" style="display:none; background:#f8fafc; border:1px solid #67e8f9; border-radius:10px; padding:12px 14px; margin-bottom:12px">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap">
+                    <div style="display:flex; align-items:center; gap:8px">
+                        <span style="font-size:12px; font-weight:800; color:#0e7490">⚙️ 需求视频制作进度</span>
+                        <span id="crDemandStatusBadge" style="font-size:11px; padding:2px 8px; border-radius:999px; background:#cffafe; color:#155e75; font-weight:700">准备中</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                        <button type="button" id="crDemandGoAiConfirmBtn" class="btn btn-primary" onclick="goToAiMediaConfirmation()" style="display:none; height:26px; padding:0 10px; font-size:11px; font-weight:700; background:linear-gradient(135deg,#f59e0b,#d97706); border:none; color:#fff; border-radius:6px; cursor:pointer">✅ 一键去AI素材合格确认</button>
+                        <a href="javascript:void(0)" onclick="crDemandOpenLogs()" style="font-size:11px; color:#0284c7; font-weight:700; text-decoration:underline">📋 看详细日志 ↗</a>
+                    </div>
+                </div>
+                <div style="height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:6px">
+                    <div id="crDemandProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg,#06b6d4,#0891b2); transition:width .35s"></div>
+                </div>
+                <div id="crDemandProgressText" style="font-size:11px; color:#334155; font-weight:600">等待任务启动…</div>
+            </div>
+
+            <!-- 7. 结果区（不提供任何发布按钮） -->
+            <div id="crDemandResultsWrap" style="display:none; background:#ffffff; border:1px solid #6ee7b7; border-radius:10px; padding:14px">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px">
+                    <div style="font-size:13px; font-weight:800; color:#065f46">🎬 本轮需求成片结果</div>
+                    <button type="button" class="btn btn-primary" onclick="goToPublishingDashboard()" style="height:34px; padding:0 14px; font-size:12px; font-weight:800; background:linear-gradient(135deg,#0891b2,#0e7490); color:#ffffff; border:none; border-radius:6px; cursor:pointer">
+                        📺 去 ④ 成片与发布核销
+                    </button>
+                </div>
+                <div id="crDemandResultsList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px"></div>
+            </div>
+        </div>
+
+    <!-- 路径B合集文案全景审核与一键制作弹窗 (Review Modal) -->
+    <div id="kbSeriesReviewModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(15,23,42,.65); backdrop-filter:blur(4px); z-index:9999; justify-content:center; align-items:center; padding:20px; box-sizing:border-box">
+        <div style="background:#ffffff; border-radius:12px; max-width:960px; width:100%; max-height:90vh; display:flex; flex-direction:column; box-shadow:0 20px 40px rgba(0,0,0,.25); border:1px solid #cbd5e1; overflow:hidden">
+            <!-- Modal Header -->
+            <div style="padding:16px 20px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center">
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
+                        <span style="font-size:16px; font-weight:800; color:#0f172a">📑 【合集文案全景审核】</span>
+                        <span id="kbReviewSeriesTitleBadge" style="font-size:13px; font-weight:700; color:#5b21b6; background:#ede9fe; padding:2px 10px; border-radius:6px; border:1px solid #c4b5fd">--</span>
+                        <span id="kbReviewSeriesCountBadge" style="font-size:12px; font-weight:700; color:#0369a1; background:#e0f2fe; padding:2px 8px; border-radius:6px; border:1px solid #7dd3fc">共 0 集</span>
+                    </div>
+                    <div id="kbReviewSeriesDesc" style="font-size:11px; color:#64748b; margin-top:4px">审核通过后，可一键批量制作全集视频与专属封面，并直接入库发布队列</div>
+                </div>
+                <button type="button" onclick="closeKnowledgeSeriesReviewModal()" style="border:none; background:transparent; font-size:22px; cursor:pointer; color:#64748b; font-weight:700; padding:4px 8px">&times;</button>
+            </div>
+
+            <!-- Modal Content List -->
+            <div id="kbReviewEpisodesContainer" style="padding:16px 20px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:14px; background:#f1f5f9">
+                <!-- 动态注入各分集卡片 -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div style="padding:14px 20px; background:#ffffff; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px">
+                <div style="font-size:12px; color:#475569">
+                    🛡️ <span style="font-weight:700; color:#065f46">三大素材库严格排他：</span>全集合集各分集之间 100% 杜绝复用镜头
+                </div>
+                <div style="display:flex; gap:10px; align-items:center">
+                    <label style="display:inline-flex; align-items:center; gap:4px; font-size:11px; color:#065f46; font-weight:600; cursor:pointer; background:#ecfdf5; padding:4px 8px; border-radius:5px; border:1px solid #a7f3d0;" title="勾选后，已制作完成的分集直接跳过，仅制作未完成剧集">
+                        <input type="checkbox" id="kbBatchSkipExistingModal" checked style="cursor:pointer"> 跳过已生成
+                    </label>
+                    <button type="button" class="btn btn-secondary" onclick="closeKnowledgeSeriesReviewModal()" style="height:36px; padding:0 16px; font-size:12px; font-weight:600; border-radius:6px; background:#f8fafc; border:1px solid #cbd5e1; color:#334155; cursor:pointer">关闭 / 稍后制作</button>
+                    <button type="button" id="btnModalConfirmBatch" class="btn btn-primary" onclick="confirmBatchFromReviewModal()" style="height:36px; padding:0 20px; font-size:13px; font-weight:800; border-radius:6px; background:linear-gradient(135deg,#059669,#047857); color:#ffffff; border:none; box-shadow:0 2px 10px rgba(5,150,105,.35); cursor:pointer">
+                        🎬 审核通过，一键制作合集全部视频
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

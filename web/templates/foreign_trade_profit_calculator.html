@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ product_name }}利润计算表</title><style>
+:root{--ink:#0b1625;--line:#d9e2ec;--green:#047857;--amber:#b45309;--red:#be123c}*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:"PingFang SC","Noto Sans SC",sans-serif}.wrap{max-width:1280px;margin:auto;padding:22px}.hero{padding:20px;border-radius:16px;background:linear-gradient(135deg,#07111f,#0b2940);color:white}.hero h1{margin:0 0 6px;font-size:25px}.hero p{margin:0;color:#9fb5c8;font-size:12px;max-width:820px;line-height:1.55}.badge{display:inline-block;margin-top:10px;padding:7px 10px;border-radius:999px;background:#123c55;color:#67e8f9;font-size:11px}.verdict{margin:14px 0 0;padding:16px 18px;border-radius:14px;border:1px solid #d9e2ec;background:white}.verdict.do{border-color:#86efac;background:#f0fdf4}.verdict.wait{border-color:#fcd34d;background:#fffbeb}.verdict.down{border-color:#fca5a5;background:#fef2f2}.verdict .call{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;color:white;margin-right:8px}.verdict.do .call{background:#047857}.verdict.wait .call{background:#b45309}.verdict.down .call{background:#be123c}.verdict h2{display:inline;margin:0;font-size:16px}.verdict p{margin:8px 0 0;font-size:13px;line-height:1.55}.verdict ul{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.6;color:#334155}.verdict .next{margin-top:10px;font-size:12px;font-weight:600;color:#0f172a}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.kpi{padding:13px;background:white;border:1px solid var(--line);border-radius:12px}.kpi b{display:block;font-size:20px}.kpi span{font-size:10px;color:#6b7c8f}.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px;color:#607286}.panel-head strong{color:var(--ink)}.factory .panel-head{background:#ecfdf5}.target .panel-head{background:#fffbeb}.ref .panel-head{background:#fef2f2}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:10px;border-bottom:1px solid #edf1f5;text-align:left}th{background:#f7fafc;color:#637589;font-size:10px}.src{max-width:280px;color:#718297;font-size:10px;word-break:break-all}.note{padding:13px 15px;color:#68798b;font-size:11px;line-height:1.6}.warn{padding:12px;border:1px solid #fed7aa;background:#fff7ed;border-radius:11px;color:#9a3412;font-size:11px;line-height:1.6}.empty{padding:16px;color:#7b8b9c;font-size:12px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.panel{overflow:auto}table{min-width:980px}}
+</style></head><body><main class="wrap">
+<section class="hero"><h1>{{ product_name }}利润计算表</h1><p>收入¥ = FOB$ × 汇率。成本¥ = 采购 + 包装 + 物流 + 税费。毛利 = 收入 − 成本。厂价×系数 与 目标FOB 分开合计，不混比。价格带只展示已核验或标明未核验的最低 / 最高 / 均价。</p><span class="badge" id="updated">读取中</span></section>
+<section class="verdict" id="verdict" hidden></section>
+<section class="grid" id="kpis"></section>
+<section class="panel" id="bandPanel"><div class="panel-head"><strong>价格带 · 最低 / 最高 / 均价</strong><span>厂家 · 1688 · 阿里国际站 · 速卖通 · Made-in-China · Global Sources · DHgate · HKTDC · 我们批发 · Amazon / Shein / Temu。无同规格标黄不填假价；待登录才是还没搜完。</span></div><div id="bands"></div></section>
+<div id="blocks"></div>
+<div class="note" id="notes"></div>
+<div class="warn">绿灯「厂价×系数」：采购有厂家档，FOB=含税价×1.50–1.55。黄灯「目标FOB」：采购多是1688标价，售价是希望卖到的价，不是成交价。红灯仅作零售天花板，不报价。</div>
+</main>
+<script>
+const key={{ product_key|tojson }};
+const money=v=>Number.isFinite(v)?v.toFixed(2):'—';
+const KIND={
+  factory_markup:{id:'factory',title:'厂价 × 系数（可核算）',hint:'采购来自厂家书面档；FOB=含税价×1.50–1.55，含报关港杂，不是客户成交价'},
+  target:{id:'target',title:'目标 FOB（推算，未成交）',hint:'采购多为1688标价；FOB是希望卖价，有人下单前不能当拍板毛利'},
+  reference:{id:'ref',title:'仅参考（不对客报价）',hint:'零售天花板或对比行，不进入对外报价'}
+};
+function rowKind(x){
+  if(x.fob_kind) return x.fob_kind;
+  if(/蓝科|含税套价|推荐FOB/.test(x.evidence||'')) return 'factory_markup';
+  if(/零售|非B2B|天花板/.test(x.evidence||'') || x.verified===false) return 'reference';
+  return 'target';
+}
+function metrics(x){
+  const purchase=Number(x.purchase_yuan||0), sale=Number(x.sale_price_usd||0), fx=Number(x.fx_rate||0);
+  const can=purchase>0 && sale>0 && fx>0;
+  const rev=sale*fx;
+  const cost=['purchase_yuan','packaging_yuan','logistics_yuan','tax_yuan','channel_fee_yuan','other_cost_yuan'].reduce((s,k)=>s+Number(x[k]||0),0);
+  return {can, rev, profit:can?rev-cost:NaN, margin:can&&rev?(rev-cost)/rev*100:NaN};
+}
+function table(list){
+  if(!list.length) return '<div class="empty">本表没有这一类行</div>';
+  return `<table><thead><tr><th>SKU</th><th>采购¥</th><th>包装¥</th><th>物流¥</th><th>FOB$</th><th>汇率</th><th>收入¥</th><th>毛利¥</th><th>毛利率</th><th>依据</th></tr></thead><tbody>${list.map(x=>{
+    const m=metrics(x);
+    return `<tr><td><b>${x.sku||''}</b><br><small>${x.name||''}</small></td><td>${money(+x.purchase_yuan||0)}</td><td>${money(+(x.packaging_yuan||0))}</td><td>${money(+(x.logistics_yuan||0))}</td><td>${money(+x.sale_price_usd||0)}</td><td>${money(+x.fx_rate||0)}</td><td>${m.can?money(m.rev):'—'}</td><td>${m.can?money(m.profit):'—'}</td><td>${m.can?money(m.margin)+'%':'—'}</td><td class="src">${x.evidence||''}</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+async function load(){
+  const d=await (await fetch('/api/foreign-trade/profit/'+key,{cache:'no-store'})).json();
+  updated.textContent='更新 '+(d.updated_at||'未更新')+' · '+(d.source_label||'');
+  const v=d.verdict;
+  const verdictEl=document.getElementById('verdict');
+  if(v && v.call){
+    const cls=v.call==='做'?'do':(v.call==='缓'?'wait':'down');
+    verdictEl.hidden=false;
+    verdictEl.className='verdict '+cls;
+    const pts=(v.points||[]).map(x=>'<li>'+x+'</li>').join('');
+    verdictEl.innerHTML='<span class="call">'+v.call+'</span><h2>'+(v.rank||'')+'</h2><p>'+(v.one_liner||d.decision_status||'')+'</p>'+(pts?'<ul>'+pts+'</ul>':'')+(v.next?'<div class="next">下一步：'+v.next+'</div>':'');
+  } else if(d.decision_status){
+    verdictEl.hidden=false;
+    verdictEl.className='verdict wait';
+    verdictEl.innerHTML='<span class="call">结论</span><h2></h2><p>'+d.decision_status+'</p>';
+  }
+  const groups={factory_markup:[],target:[],reference:[]};
+  (d.rows||[]).forEach(x=> (groups[rowKind(x)]||groups.target).push(x));
+  const sum=kind=>{
+    let rev=0,profit=0,n=0;
+    groups[kind].forEach(x=>{const m=metrics(x); if(m.can){rev+=m.rev;profit+=m.profit;n++}});
+    return {n,rev,profit,margin:rev?profit/rev*100:NaN};
+  };
+  const a=sum('factory_markup'), b=sum('target');
+  kpis.innerHTML=[
+    [a.n?'厂价×系数 '+money(a.margin)+'%':'厂价×系数 —','可核算毛利率'],
+    [a.n?money(a.profit):'—','厂价口径毛利¥'],
+    [b.n?'目标FOB '+money(b.margin)+'%':'目标FOB —','未成交推算毛利率'],
+    [b.n?money(b.profit):'—','目标口径毛利¥']
+  ].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  blocks.innerHTML=['factory_markup','target','reference'].map(kind=>{
+    const meta=KIND[kind];
+    if(!groups[kind].length) return '';
+    return `<section class="panel ${meta.id}"><div class="panel-head"><strong>${meta.title}</strong><span>${meta.hint}</span></div>${table(groups[kind])}</section>`;
+  }).join('');
+  const bands=d.price_bands||[];
+  const bandsEl=document.getElementById('bands');
+  if(!bands.length){bandsEl.innerHTML='<div class="empty">本品尚未写入价格带</div>';}
+  else{
+    bandsEl.innerHTML=`<table><thead><tr><th>渠道</th><th>单位</th><th>最低</th><th>最高</th><th>均价</th><th>均价怎么来</th><th>核验</th><th>日期 / 来源</th></tr></thead><tbody>${bands.map(b=>{
+      const priced=b.verified===true && b.low!=null && b.high!=null;
+      const emptyOk=b.verified===true || b.band_status==='no_comparable';
+      const blocked=b.band_status==='blocked';
+      const mid=b.avg==null?'—':money(+b.avg);
+      const label=priced?'已核验':(emptyOk?'已核验·无同规格':(blocked?'待登录':'未核验'));
+      const color=priced?'#047857':(emptyOk||blocked?'#b45309':'#be123c');
+      return `<tr><td><b>${b.channel||''}</b><br><small>${b.note||''}</small></td><td>${b.unit||''}</td><td>${b.low==null?'—':money(+b.low)}</td><td>${b.high==null?'—':money(+b.high)}</td><td>${mid}</td><td class="src">${b.avg_method||''}</td><td style="font-weight:700;color:${color}">${label}</td><td class="src">${[b.as_of,b.source].filter(Boolean).join(' · ')}</td></tr>`;
+    }).join('')}</tbody></table>`;
+  }
+  notes.textContent=(d.notes||[]).join(' · ')||'';
+}
+load();
+</script></body></html>

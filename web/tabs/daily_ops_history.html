@@ -1,0 +1,22 @@
+<!-- 📜 业务统筹·小芋 · 完整运行历史与全息执行台账 -->
+<div class="workflow-container" style="padding: 16px;">
+    <div id="xiaoyu-history-ledger-mount"></div>
+</div>
+
+<script>
+window.initDailyOpsHistoryTab = function() {
+    if (typeof window.createUniversalHistoryLedger === 'function') {
+        window.XIAOYU_HISTORY_LEDGER = window.createUniversalHistoryLedger({
+            mountId: 'xiaoyu-history-ledger-mount',
+            botId: 'xiaoyu',
+            botName: '业务统筹·小芋',
+            themeColor: '#2563eb',
+            lightBg: '#eff6ff'
+        });
+    }
+};
+// 自动挂载触发
+if (document.getElementById('xiaoyu-history-ledger-mount')) {
+    window.initDailyOpsHistoryTab();
+}
+</script>

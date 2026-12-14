@@ -1,0 +1,15 @@
+{
+  "name": "agri-studio-tcb-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "芋灵辉 AI 农业运营中台 · 腾讯云 CloudBase 数据库桥接依赖（供 tcb_db_bridge.js 使用）",
+  "main": "tcb_db_bridge.js",
+  "scripts": {
+    "bridge:list": "node tcb_db_bridge.js list"
+  },
+  "dependencies": {
+    "@cloudbase/node-sdk": "^2.11.0",
+    "@google-cloud/local-auth": "^3.0.1",
+    "googleapis": "^183.0.0"
+  }
+}

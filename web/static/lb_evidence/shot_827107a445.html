@@ -1,0 +1,753 @@
+<div class="lb-container" style="padding: 10px 16px; font-family: 'PingFang SC', sans-serif;">
+    <!-- 紧凑单行导航栏：左侧标题+子页签联动，右侧操作快捷键 -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 15px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 4px; white-space: nowrap;">
+                <span>💰</span>
+                <span id="lb-current-project-title">老程·造价管理</span>
+            </span>
+            <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                <button class="btn lb-sub-tab active" onclick="switchLbTab('base', this)" style="background: var(--accent, #0f766e); color: white; border: none; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">🧱 造价数据基座</button>
+                <button class="btn lb-sub-tab" onclick="switchLbTab('drawing', this)" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">📐 图纸清单价格测算</button>
+                <button class="btn lb-sub-tab" onclick="switchLbTab('bid', this)" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">🚀 标前测算与组价</button>
+                <button class="btn lb-sub-tab" onclick="switchLbTab('visa', this)" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">📸 变更签证与索赔</button>
+                <button class="btn lb-sub-tab" onclick="switchLbTab('settle', this)" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">⚖️ 进度产值与双向结算</button>
+                <button class="btn lb-sub-tab" onclick="switchLbTab('profit', this)" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">📊 动态成本与审计复盘</button>
+                <button class="btn lb-sub-tab" onclick="switchLbTab('ai_efficiency', this)" style="background: #ecfdf5; color: #0f766e; border: 1px solid #14b8a6; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;">🤖 AI提效与广联达RPA</button>
+                <button class="btn lb-sub-tab" onclick="switchLbTab('history', this)" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;">📜 完整运行历史</button>
+            </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <select id="lb-project-selector" onchange="window.onProjectChange(this.value)" style="padding: 4px 8px; font-size: 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 500;">
+                <option value="1">当前工程项目加载中...</option>
+            </select>
+            <button class="btn btn-primary" onclick="window.openProjectModal()" style="padding: 5px 12px; font-size: 12px; border-radius: 6px; background: #0f766e; color: white; border: none; font-weight: 500; cursor: pointer;">➕ 新建工程造价项目</button>
+            <button class="btn btn-secondary" onclick="window.openVisaModal()" style="padding: 5px 12px; font-size: 12px; border-radius: 6px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-weight: 500; cursor: pointer;">📝 录入变更签证</button>
+        </div>
+    </div>
+
+    <!-- 模块 1：造价数据基座 -->
+    <div id="lb-pane-base" class="lb-pane" style="display: block;">
+        <!-- 四川定额基座库 (全宽布局) -->
+        <div class="card" style="background: #fff; padding: 12px 16px; border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f766e; padding-bottom: 6px; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                <h3 style="margin: 0; color: #1e293b; font-size: 15px; font-weight: 600; display:flex; align-items:center; gap:6px;">🔍 四川官方定额数据基座库</h3>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <select id="lb-db-selector" onchange="window.onDbKeyChange(this.value)" style="padding:3px 8px; border:1px solid #0f766e; border-radius:6px; font-size:12px; color:#0f766e; background:#f0fdf4; font-weight:600; cursor:pointer;">
+                        <option value="ALL">四川省全专业计价定额(全库)</option>
+                        <option value="SC25">四川省2025计价定额(新)</option>
+                        <option value="SC21">四川省2021计价定额</option>
+                    </select>
+                    <span style="font-size: 11px; color: #64748b; background: #f1f5f9; padding: 3px 8px; border-radius: 4px;">全量收录四川官方定额 (含施工工艺、换算规则与工料机 100% 穿透校验)</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center; flex-wrap: wrap;">
+                <div style="display: flex; gap: 8px; flex: 1.2; min-width: 300px;">
+                    <input type="text" id="lb-search-input" placeholder="输入定额名称、编号或简拼 (支持空格多词，如: 隔墙 珍珠岩, AL0028, qmmh)" class="form-control" style="flex: 1; padding: 8px 12px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                    <button class="btn btn-primary" onclick="window.searchQuota()" style="background: var(--accent, #0f766e); color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;">🔍 查询定额</button>
+                </div>
+                <div id="lb-search-history-container" style="display: flex; align-items: center; gap: 6px; flex: 1.5; min-width: 280px; padding-left: 10px; border-left: 1px solid #e2e8f0; overflow-x: auto; white-space: nowrap;">
+                    <span style="font-size: 11px; color: #64748b; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0;">🕒 历史:</span>
+                    <div id="lb-search-history-tags" style="display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; overflow-x: auto; padding: 2px 0;">
+                        <!-- 动态生成历史标签 -->
+                    </div>
+                    <button id="lb-clear-history-btn" onclick="window.clearSearchHistory()" title="清空历史" style="display: none; background: #f8fafc; border: 1px solid #cbd5e1; color: #64748b; font-size: 11px; cursor: pointer; padding: 3px 6px; border-radius: 4px; white-space: nowrap; flex-shrink: 0;">🗑️ 清空</button>
+                </div>
+            </div>
+            <div id="lb-quota-results" style="max-height: 480px; min-height: 140px; overflow-y: auto; background: #f9fbf9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+                <p style="color: #64748b; font-size: 12px; margin: 0; padding: 16px; text-align: center;">系统已正式接入四川官方工业级定额数据库，收录 30,605 项四川官方全专业定额，支持工艺说明、换算规则与工料机 100% 穿透核算。</p>
+            </div>
+        </div>
+
+        <!-- 市场询价与信息价底牌库 -->
+        <div class="card" style="background: var(--card); padding: 16px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <h3 style="margin: 0; color: #1e293b; font-size: 15px; font-weight: 600; display:flex; align-items:center; gap:6px;">📈 【市场询价与信息价底牌库】 (人工清包 / 主材设备 / 专业分包双擎库)</h3>
+                    <select id="lb-mp-type-filter" onchange="window.loadMarketPrices()" style="padding:4px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; color:#334155; background:#f8fafc; font-weight:600; cursor:pointer;">
+                        <option value="ALL">全部价格类型 (全口径)</option>
+                        <option value="人工清包">👷 人工清包底价</option>
+                        <option value="主材设备">🧱 主材/设备询价 (对标信息价)</option>
+                        <option value="专业分包">🏗️ 专业分包综合价</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="window.openMarketPriceModal()" style="font-size:12px; padding:6px 12px; border-radius:6px; background:var(--accent, #0f766e); color:white; border:none; cursor:pointer;">➕ 录入市场询价/信息价底牌</button>
+            </div>
+            
+            <div style="overflow-x:auto; border-radius:8px; border:1px solid #e2e8f0;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #475569;">
+                            <th style="padding: 10px 12px; font-weight: 600;">专业 / 类型</th>
+                            <th style="padding: 10px 12px; font-weight: 600;">项目 / 材料设备名称与规格</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center;">单位</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right;">内控人工价</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right;">主辅材/设备价</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right;">实询综合底价</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right;">信息价/定额基准 (价差率)</th>
+                            <th style="padding: 10px 12px; font-weight: 600;">来源期号 / 备注</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center;">更新时间</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lb-market-price-tbody">
+                        <tr><td colspan="10" style="text-align:center; padding: 20px; color: #94a3b8;">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块：图纸清单价格测算 (全链路7大工程步骤) -->
+    <div id="lb-pane-drawing" class="lb-pane" style="display: none;">
+        <!-- 测算控制台头部 -->
+        <div class="card" style="background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); margin-bottom: 12px; border-top: 3px solid #0f766e;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                <div>
+                    <h3 style="margin: 0; color: #1e293b; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                        <span>📐</span> 【图纸清单价格测算】智能造价工作台
+                    </h3>
+                    <p style="margin: 4px 0 0 0; font-size: 12px; color: #64748b;">
+                        图纸DWG/PDF双轨核验 ➔ 目录版本溯源 ➔ 造价敏感因子提取 ➔ 清单特征清标对比 ➔ 四川定额宏业导入表 ➔ 补充漏项色阶清单 ➔ 轴线穿透一键开图 ➔ <b>🧠 AI-Native点图对账双轨算量 (替代广联达/斯维尔)</b>
+                    </p>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button class="btn btn-primary" onclick="window.executeDrawingStep(8)" style="padding: 7px 16px; font-size: 13px; font-weight: 700; border-radius: 6px; background: linear-gradient(135deg, #047857, #0f766e); color: white; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(15,118,110,0.35);">
+                        <span>🧠</span> AI点图对账算量
+                    </button>
+                    <button class="btn btn-primary" onclick="window.runAllDrawingSteps()" style="padding: 7px 16px; font-size: 13px; font-weight: 600; border-radius: 6px; background: #0f766e; color: white; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                        <span>⚡</span> 一键全流程测算
+                    </button>
+                    <button class="btn btn-outline" onclick="window.resetDrawingSteps()" style="padding: 6px 12px; font-size: 12px; border-radius: 6px; background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; cursor: pointer;">
+                        🔄 重置测算
+                    </button>
+                </div>
+            </div>
+
+            <!-- 项目图纸卷宗选择器与输入路径 -->
+            <div style="display: flex; gap: 10px; align-items: center; background: #f8fafc; padding: 12px 14px; border-radius: 8px; border: 1px solid #cbd5e1; flex-wrap: wrap;">
+                <span style="font-size: 13px; font-weight: 700; color: #1e293b; white-space: nowrap; display: flex; align-items: center; gap: 4px;">
+                    <span>📁</span> 选择项目图纸文件夹:
+                </span>
+                
+                <!-- 原生系统文件夹选择器 (支持点击弹出 Mac Finder 选定文件夹) -->
+                <input type="file" id="lb-folder-picker-input" webkitdirectory directory multiple style="display: none;" onchange="window.onNativeFolderPicked(this)" />
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('lb-folder-picker-input').click()" style="padding: 7px 16px; font-size: 12px; font-weight: 600; border-radius: 6px; background: #0f766e; color: white; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 1px 3px rgba(15,118,110,0.2);">
+                    <span>📂</span> 本地浏览选择文件夹...
+                </button>
+
+                <!-- 快捷预设卷宗下拉菜单 -->
+                <select id="lb-drawing-folder-select" onchange="window.onDrawingFolderSelect(this.value)" style="padding: 6px 12px; font-size: 12px; border: 1px solid #0f766e; border-radius: 6px; background: #f0fdf4; color: #0f766e; font-weight: 600; cursor: pointer; max-width: 260px;">
+                    <option value="/path/to/home/Documents/造价管理（Cost Management）/03_在建项目卷宗/测试工程_天府新区精装商务中心/图纸卷宗">📂 测试工程_天府新区精装商务中心</option>
+                    <option value="/path/to/home/Documents/造价管理（Cost Management）/03_在建项目卷宗/20260925_浪潮西北总部样板房项目">📂 20260925_浪潮西北总部样板房项目</option>
+                    <option value="/path/to/home/Documents/造价管理（Cost Management）/03_在建项目卷宗/新草堂项目">📂 新草堂项目</option>
+                </select>
+
+                <!-- 当前选定的有效路径回显 -->
+                <input type="text" id="lb-drawing-folder-input" value="/path/to/home/Documents/造价管理（Cost Management）/03_在建项目卷宗/测试工程_天府新区精装商务中心/图纸卷宗" placeholder="当前选定的项目文件夹绝对路径" style="flex: 1; min-width: 280px; padding: 6px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #334155; font-family: monospace;" />
+
+                <button type="button" class="btn" onclick="window.confirmAndScanFolder()" style="padding: 7px 16px; font-size: 12px; border-radius: 6px; background: #0284c7; color: white; border: none; font-weight: 600; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 4px; box-shadow: 0 1px 3px rgba(2,132,199,0.2);">
+                    <span>✓</span> 确定并扫描图纸
+                </button>
+
+                <!-- 外部清单上传/选定按钮 -->
+                <input type="file" id="lb-boq-excel-input" accept=".xlsx,.xls" style="display: none;" onchange="window.onBoqExcelPicked(this)" />
+                <button type="button" class="btn" onclick="document.getElementById('lb-boq-excel-input').click()" style="padding: 7px 14px; font-size: 12px; border-radius: 6px; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; font-weight: 600; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 4px;">
+                    <span>📊</span> <span id="lb-boq-btn-text">选定外部清单 Excel...</span>
+                </button>
+            </div>
+            <!-- 外部清单选定路径提示 -->
+            <div id="lb-boq-selected-tip" style="display: none; margin-top: 8px; font-size: 11.5px; color: #0284c7; background: #f0f9ff; padding: 4px 10px; border-radius: 4px; border: 1px solid #bae6fd;">
+                已挂载外部招标清单: <span id="lb-boq-selected-name" style="font-weight: 600; font-family: monospace;"></span>（将在第 4 步清标与第 5 步组价中深度对碰）
+            </div>
+        </div>
+
+        <!-- 七大步骤进度条式导航 -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px;">
+            <div class="card lb-step-card" id="lb-step-card-1" onclick="window.showDrawingStepPane(1)" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; text-align: center;">
+                <div style="font-size: 11px; color: #64748b; font-weight: 600;">第 1 步</div>
+                <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin: 2px 0;">DWG/PDF双轨</div>
+                <span id="lb-step-badge-1" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #64748b;">待核验</span>
+            </div>
+            <div class="card lb-step-card" id="lb-step-card-2" onclick="window.showDrawingStepPane(2)" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; text-align: center;">
+                <div style="font-size: 11px; color: #64748b; font-weight: 600;">第 2 步</div>
+                <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin: 2px 0;">图纸目录版本</div>
+                <span id="lb-step-badge-2" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #64748b;">待比对</span>
+            </div>
+            <div class="card lb-step-card" id="lb-step-card-3" onclick="window.showDrawingStepPane(3)" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; text-align: center;">
+                <div style="font-size: 11px; color: #64748b; font-weight: 600;">第 3 步</div>
+                <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin: 2px 0;">造价敏感因子</div>
+                <span id="lb-step-badge-3" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #64748b;">待提取</span>
+            </div>
+            <div class="card lb-step-card" id="lb-step-card-4" onclick="window.showDrawingStepPane(4)" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; text-align: center;">
+                <div style="font-size: 11px; color: #64748b; font-weight: 600;">第 4 步</div>
+                <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin: 2px 0;">清单图纸清标</div>
+                <span id="lb-step-badge-4" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #64748b;">待排查</span>
+            </div>
+            <div class="card lb-step-card" id="lb-step-card-5" onclick="window.showDrawingStepPane(5)" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; text-align: center;">
+                <div style="font-size: 11px; color: #64748b; font-weight: 600;">第 5 步</div>
+                <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin: 2px 0;">宏业导入表</div>
+                <span id="lb-step-badge-5" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #64748b;">待生成</span>
+            </div>
+            <div class="card lb-step-card" id="lb-step-card-6" onclick="window.showDrawingStepPane(6)" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; text-align: center;">
+                <div style="font-size: 11px; color: #64748b; font-weight: 600;">第 6 步</div>
+                <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin: 2px 0;">色阶补充清单</div>
+                <span id="lb-step-badge-6" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #64748b;">待标注</span>
+            </div>
+            <div class="card lb-step-card" id="lb-step-card-7" onclick="window.showDrawingStepPane(7)" style="background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer; text-align: center;">
+                <div style="font-size: 11px; color: #64748b; font-weight: 600;">第 7 步</div>
+                <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin: 2px 0;">轴线穿透算量</div>
+                <span id="lb-step-badge-7" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #64748b;">待开图</span>
+            </div>
+            <div class="card lb-step-card" id="lb-step-card-8" onclick="window.showDrawingStepPane(8)" style="background: #fff; padding: 10px; border-radius: 8px; border: 1.5px solid #0f766e; cursor: pointer; text-align: center; box-shadow: 0 2px 8px rgba(15,118,110,0.12);">
+                <div style="font-size: 11px; color: #0f766e; font-weight: 700;">第 8 步 🌟</div>
+                <div style="font-size: 12px; font-weight: 700; color: #0f766e; margin: 2px 0;">AI点图对账算量</div>
+                <span id="lb-step-badge-8" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #ccfbf1; color: #0f766e; font-weight: 600;">已就绪 4168项</span>
+            </div>
+        </div>
+
+        <!-- 详细内容面板容器 -->
+        <div id="lb-drawing-content-box" class="card" style="background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); min-height: 420px;">
+            <!-- 动态渲染各步详情 -->
+            <div id="lb-step-pane-view" style="color: #475569; font-size: 13px;">
+                <div style="text-align: center; padding: 50px 0; color: #94a3b8;">
+                    <div style="font-size: 32px; margin-bottom: 10px;">📐</div>
+                    <div>点击上方【一键全流程测算】或各步卡片，开始深度测算与清标核算</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块 2：标前测算与组价 -->
+    <div id="lb-pane-bid" class="lb-pane" style="display: none;">
+        <!-- 标前测算与一键导出 -->
+        <div class="card" style="background: var(--card); padding: 16px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                <h3 style="margin: 0; color: #1e293b; font-size: 15px; font-weight: 600; display:flex; align-items:center; gap:6px;">🚀 【标前测算与投标报价】 (一案双价引擎)</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-outline" onclick="window.exportCurrentBudget('bid')" style="font-size:12px; padding:6px 12px; border-radius:6px; background:#f0fdf4; border:1px solid #16a34a; color:#15803d; font-weight:600; cursor:pointer;">📄 导出投标版(对上清单)</button>
+                    <button class="btn btn-primary" onclick="window.exportCurrentBudget('control')" style="font-size:12px; padding:6px 12px; border-radius:6px; background:#0f766e; color:white; border:none; font-weight:600; cursor:pointer;">🎯 导出内控版(对下发包单)</button>
+                </div>
+            </div>
+            <div style="font-size: 12px; color: #64748b; padding: 8px 12px; background: #f8fafc; border-radius: 6px; border-left: 3px solid var(--accent, #0f766e); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <span>💡 <strong>一案双价全口径造价管控：</strong>对上按四川清单计价定额组出全费用综合单价（人+材+机+管+利）；对下同步测算目标责任成本（内控人工+主辅材集采+机械措施），精准锁定分项毛利与造价红线。</span>
+                <span style="color:#0f766e; font-weight:600;">严守GB50500/2024清单标准与四川2025定额计算规则</span>
+            </div>
+        </div>
+
+        <!-- 清单项切换栏 + 宏业式组价台 -->
+        <div class="card" style="background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f766e; padding-bottom: 8px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <h3 style="margin: 0; color: #1e293b; font-size: 15px; font-weight: 600;">🧱 宏业式：清单定额组价台</h3>
+                    <select id="lb-boq-item-selector" onchange="window.onBoqItemChange(this.value)" style="padding: 4px 10px; font-size: 13px; font-weight: 600; border: 1px solid #0f766e; border-radius: 6px; color: #0f766e; background: #f0fdf4; cursor: pointer;">
+                        <!-- 动态载入清单项列表 -->
+                    </select>
+                    <button onclick="window.openBoqItemModal()" class="btn" style="padding: 3px 8px; font-size: 11px; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 4px; cursor: pointer;">➕ 新增清单项</button>
+                    <button onclick="window.deleteCurrentBoqItem()" class="btn" style="padding: 3px 8px; font-size: 11px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 4px; cursor: pointer;">🗑️ 删除此项</button>
+                </div>
+                <button class="btn btn-outline" onclick="window.toggleBoqAiRecommendations()" style="font-size: 12px; padding: 5px 12px; border-radius: 6px; background: #f0fdf4; border: 1px solid #16a34a; color: #15803d; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+                    🤖 宏业智能组价推荐
+                </button>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; background: #f8fafc; padding: 8px 12px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                <div id="lb-current-boq-info" style="font-size: 13px; color: #1e293b; font-weight: 600;">
+                    当前工程项：载入中...
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span id="lb-realtime-price" style="background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: 600;">综合单价: ¥0.00</span>
+                    <span id="lb-realtime-total-price" style="background: #ecfdf5; color: #047857; padding: 4px 10px; border-radius: 4px; font-size: 13px; font-weight: 700;">分项总合价: ¥0.00</span>
+                </div>
+            </div>
+
+            <!-- 智能推荐抽屉面板 -->
+            <div id="lb-boq-ai-recom-box" style="display: none; margin-bottom: 15px; background: #f8fafc; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 8px; padding: 14px 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <div style="font-size: 13px; font-weight: 600; color: #15803d; display: flex; align-items: center; gap: 6px;">
+                        <span>💡 宏业 39.6万条规则智能匹配推荐：</span>
+                        <span id="lb-ai-recom-tip" style="font-size: 12px; color: #64748b; font-weight: normal;">(根据当前清单项自动匹配官方标准定额)</span>
+                    </div>
+                    <button onclick="window.toggleBoqAiRecommendations(false)" style="background: none; border: none; font-size: 14px; color: #94a3b8; cursor: pointer;">✕</button>
+                </div>
+                <div id="lb-ai-recom-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px;">
+                    <!-- 动态注入推荐定额卡片 -->
+                </div>
+            </div>
+            
+            <div style="overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #334155;">
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0;">层级</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0;">定额编号</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0;">项目名称</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0; text-align:center;">定额单位</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0; text-align:right;">折算量</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0; text-align:right;">换算人工(元)</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0; text-align:right;">换算材料(元)</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0; text-align:right;">换算机械(元)</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0; text-align:right;">定额单价(元)</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0; text-align:center;">工料机明细</th>
+                            <th style="padding: 10px; border-bottom: 1px solid #e2e8f0; text-align:center;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lb-assembly-tbody">
+                        <tr><td colspan="11" style="text-align:center; padding: 20px; color: #94a3b8;">加载中...</td></tr>
+                    </tbody>
+                    <tfoot id="lb-assembly-tfoot" style="background: #f8fafc; font-weight: 600; border-top: 2px solid #cbd5e1;">
+                    </tfoot>
+                </table>
+            </div>
+            
+            <div style="margin-top: 15px; padding: 12px 16px; background: #f0fdf4; border: 1px dashed #0f766e; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="color: #0f766e; font-weight: bold; display: flex; align-items: center; gap: 4px;">📊 清单综合单价与目标成本盈亏分析：</span>
+                <span id="lb-profit-calc" style="color: #1e293b; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <!-- 动态测算注入 -->
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块 3：变更签证与索赔管控 -->
+    <div id="lb-pane-visa" class="lb-pane" style="display: none;">
+        <div class="card" style="background: var(--card); padding: 16px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
+                <div>
+                    <h3 style="margin: 0; color: #1e293b; font-size: 15px; font-weight: 600; display:flex; align-items:center; gap:6px;">📸 【设计变更、现场签证与索赔管控】 (双向金额联动与三拍影像证据链)</h3>
+                    <div style="font-size:11.5px; color:#64748b; margin-top:3px;">严防“对下分包已认账、对上业主漏签证”：每一笔变更均须关联单据编号、对上主张索赔额与对下实际发生额</div>
+                </div>
+                <button class="btn btn-primary" onclick="window.openVisaModal()" style="font-size:12px; padding:6px 12px; border-radius:6px; background:var(--accent, #0f766e); color:white; border:none; cursor:pointer;">➕ 录入变更 / 签证 / 认质认价单</button>
+            </div>
+            <div style="overflow-x:auto; border-radius:8px; border:1px solid #e2e8f0;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #475569;">
+                            <th style="padding: 10px 12px; font-weight: 600; width:95px;">日期</th>
+                            <th style="padding: 10px 12px; font-weight: 600; width:115px;">单据编号</th>
+                            <th style="padding: 10px 12px; font-weight: 600; width:110px;">变更/签证类型</th>
+                            <th style="padding: 10px 12px; font-weight: 600;">标题 / 部位与造价依据说明</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right; width:125px;">对上索赔额(元)</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right; width:125px;">对下发生额(元)</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center; width:95px;">签认状态</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center; width:100px;">关联附件</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center; width:70px;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lb-visas-tbody">
+                        <tr><td colspan="9" style="text-align:center; padding: 20px; color: #94a3b8;">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块 4：进度产值与双向结算台账 -->
+    <div id="lb-pane-settle" class="lb-pane" style="display: none;">
+        <div class="card" style="background: var(--card); padding: 16px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
+                <div>
+                    <h3 style="margin: 0; color: #1e293b; font-size: 15px; font-weight: 600; display:flex; align-items:center; gap:6px;">⚖️ 【进度产值与双向结算台账】 (对上产值审定 / 对下分包材料核准与资金支付控制)</h3>
+                    <div style="font-size:11.5px; color:#64748b; margin-top:3px;">统筹管理对上月度进度款与竣工结算送审、对下劳务/专业分包/主材采购结算核准、已付比例及质保金预留</div>
+                </div>
+                <div style="display:flex; gap: 8px; flex-wrap:wrap;">
+                    <button class="btn btn-outline" onclick="window.openSettlementModal('对上')" style="font-size:12px; padding:6px 12px; border-radius:6px; background:#f0fdf4; border:1px solid #16a34a; color:#15803d; font-weight:600; cursor:pointer;">➕ 录入对上产值/送审结算</button>
+                    <button class="btn btn-outline" onclick="window.openSettlementModal('对下')" style="font-size:12px; padding:6px 12px; border-radius:6px; background:#fef2f2; border:1px solid #ef4444; color:#b91c1c; font-weight:600; cursor:pointer;">➕ 录入对下分包/材料结算</button>
+                </div>
+            </div>
+            <div style="overflow-x:auto; border-radius:8px; border:1px solid #e2e8f0;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #475569;">
+                            <th style="padding: 10px 12px; font-weight: 600; width:85px;">结算方向</th>
+                            <th style="padding: 10px 12px; font-weight: 600; width:130px;">造价业务类别</th>
+                            <th style="padding: 10px 12px; font-weight: 600;">分部分项 / 合同标段与相对方</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right;">申报/送审额(元)</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right;">审定/核准额(元)</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right;">审减/核减率</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right;">累计已付(支付率)</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center;">质保金率</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center;">状态</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center; width:70px;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lb-settlements-tbody">
+                        <tr><td colspan="10" style="text-align:center; padding: 20px; color: #94a3b8;">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块 5：动态成本与审计复盘 -->
+    <div id="lb-pane-profit" class="lb-pane" style="display: none;">
+        <div class="card" style="background: var(--card); padding: 16px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px; flex-wrap:wrap; gap:8px;">
+                <div>
+                    <h3 style="margin: 0; color: #1e293b; font-size: 15px; font-weight: 600; display:flex; align-items:center; gap:6px;">📊 【项目动态造价总盘与工程审计避坑库】 (四算对比与防核减资产沉淀)</h3>
+                    <div style="font-size:11.5px; color:#64748b; margin-top:3px;">实时汇总对上审定总造价、对下分包与主材动态成本、措施管理费及产值利润率，沉淀审计争议排坑铁律</div>
+                </div>
+                <button class="btn btn-primary" onclick="window.openPitfallModal()" style="font-size:12px; padding:6px 12px; border-radius:6px; background:#ef4444; color:white; border:none; cursor:pointer;">⚠️ 录入审计核减/造价避坑案例</button>
+            </div>
+            
+            <div style="display:flex; gap: 16px; margin-bottom: 16px; flex-wrap:wrap;">
+                <div style="flex: 1; min-width: 180px; background: #f0fdf4; padding: 12px; border-radius: 8px; border: 1px solid #bbf7d0; text-align:center;">
+                    <div style="font-size: 12px; color: #166534; margin-bottom: 4px; font-weight:600;">对上结算总造价 (审定收入)</div>
+                    <div id="lb-stat-income" style="font-size: 18px; font-weight: bold; color: #15803d;">¥ 0.00</div>
+                </div>
+                <div style="flex: 1; min-width: 180px; background: #fef2f2; padding: 12px; border-radius: 8px; border: 1px solid #fecaca; text-align:center;">
+                    <div style="font-size: 12px; color: #991b1b; margin-bottom: 4px; font-weight:600;">对下分包与材料总成本 (审定支出)</div>
+                    <div id="lb-stat-cost" style="font-size: 18px; font-weight: bold; color: #b91c1c;">¥ 0.00</div>
+                </div>
+                <div style="flex: 1; min-width: 180px; background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe; text-align:center;">
+                    <div style="font-size: 12px; color: #1e40af; margin-bottom: 4px; font-weight:600;">措施/现场管理费及规税匡算</div>
+                    <div id="lb-stat-overhead" style="font-size: 18px; font-weight: bold; color: #1d4ed8;">¥ 0.00</div>
+                </div>
+                <div style="flex: 1; min-width: 180px; background: #fffbeb; padding: 12px; border-radius: 8px; border: 1px solid #fde68a; text-align:center;">
+                    <div style="font-size: 12px; color: #92400e; margin-bottom: 4px; font-weight:600;">动态造价净利 (产值利润率)</div>
+                    <div id="lb-stat-net" style="font-size: 18px; font-weight: bold; color: #b45309;">¥ 0.00</div>
+                </div>
+            </div>
+
+            <div style="overflow-x:auto; border-radius:8px; border:1px solid #e2e8f0;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #475569;">
+                            <th style="padding: 10px 12px; font-weight: 600; width: 140px;">定额/图集部位</th>
+                            <th style="padding: 10px 12px; font-weight: 600;">复盘血泪教训（关联红字警告）</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:right; width: 110px;">亏损/核减额</th>
+                            <th style="padding: 10px 12px; font-weight: 600; text-align:center; width: 70px;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lb-pitfalls-tbody">
+                        <tr><td colspan="4" style="text-align:center; padding: 20px; color: #94a3b8;">加载中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块 6：AI 提效与广联达 RPA 协同中心（第一优先级 + 第二优先级） -->
+    <div id="lb-pane-ai_efficiency" class="lb-pane" style="display: none;">
+        <!-- 顶部优先级导航条 -->
+        <div class="card" style="background:#fff; padding:14px 16px; border-radius:12px; box-shadow:0 1px 6px rgba(0,0,0,0.04); margin-bottom:12px; border-top:3px solid #0f766e;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                <div>
+                    <h3 style="margin:0; font-size:15.5px; color:#1e293b; font-weight:700;">🤖 造价咨询 AI 提效与广联达 RPA 协同中心</h3>
+                    <div style="font-size:12px; color:#64748b; margin-top:3px;">把广联达 GTJ/GQI/GCCP 当底层计算引擎，用 AI + RPA 接管审图提取、历史库组价、甲乙对量体检、CAD 洗图与多单体批处理</div>
+                </div>
+                <span id="lb-aieff-kb-count" style="font-size:11.5px; background:#f0fdf4; color:#0f766e; border:1px solid #86efac; padding:4px 10px; border-radius:6px; font-weight:600;">企业历史造价库：载入中...</span>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <span style="font-size:11px; font-weight:700; color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; padding:3px 8px; border-radius:4px;">🔥 第一优先级</span>
+                <button class="lb-aieff-pill" onclick="window.switchLbAiEffPanel('p1_spec', this)" style="padding:6px 12px; border-radius:6px; border:1px solid #0f766e; background:#0f766e; color:#fff; font-size:12px; font-weight:700; cursor:pointer;">📄 AI审图提取做法表</button>
+                <button class="lb-aieff-pill" onclick="window.switchLbAiEffPanel('p1_match', this)" style="padding:6px 12px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-size:12px; font-weight:500; cursor:pointer;">🧠 历史库+定额AI组价</button>
+                <button class="lb-aieff-pill" onclick="window.switchLbAiEffPanel('p1_compare', this)" style="padding:6px 12px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-size:12px; font-weight:500; cursor:pointer;">⚖️ 甲乙双版AI对量体检</button>
+
+                <span style="font-size:11px; font-weight:700; color:#0369a1; background:#e0f2fe; border:1px solid #bae6fd; padding:3px 8px; border-radius:4px; margin-left:8px;">⚙️ 第二优先级</span>
+                <button class="lb-aieff-pill" onclick="window.switchLbAiEffPanel('p2_cad', this)" style="padding:6px 12px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-size:12px; font-weight:500; cursor:pointer;">🧹 CAD自动拆图洗图</button>
+                <button class="lb-aieff-pill" onclick="window.switchLbAiEffPanel('p2_rpa', this)" style="padding:6px 12px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#334155; font-size:12px; font-weight:500; cursor:pointer;">🤖 广联达RPA与多单体汇总</button>
+            </div>
+        </div>
+
+        <!-- P1-1: AI审图提取做法表与建模前参数 -->
+        <div id="lb-aieff-panel-p1_spec" class="lb-aieff-subpanel card" style="background:#fff; padding:16px; border-radius:12px; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+            <h4 style="margin:0 0 8px; font-size:14.5px; color:#1e293b;">📄 第一优先级①：AI 审图提取做法表与广联达建模前参数</h4>
+            <p style="margin:0 0 12px; font-size:12px; color:#64748b;">上传设计总说明 / 做法表 / 招标文件（PDF、DOCX、TXT），或直接扫描项目卷宗目录 / 粘贴文本，一键提取 GTJ/GQI 建模参数、建筑装饰做法表及招标答疑风险清单。</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+                <input type="text" id="lb-aieff-spec-folder" value="/path/to/home/Documents/造价管理（Cost Management）/03_在建项目卷宗/20260925_浪潮西北总部样板房项目" placeholder="可选：项目图纸/说明文件夹路径" style="flex:1; min-width:260px; padding:7px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; font-family:monospace;" />
+                <input type="file" id="lb-aieff-spec-files" multiple accept=".pdf,.docx,.txt,.md,.xlsx" style="font-size:12px;" />
+                <label style="font-size:12px; color:#334155; display:flex; align-items:center; gap:4px; cursor:pointer;">
+                    <input type="checkbox" id="lb-aieff-spec-llm" checked /> 启用大模型深度解析
+                </label>
+                <button onclick="window.lbAiEffRunSpecExtract()" style="padding:7px 16px; background:#0f766e; color:#fff; border:none; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">⚡ 开始 AI 审图提取</button>
+            </div>
+            <textarea id="lb-aieff-spec-text" rows="3" placeholder="也可直接粘贴设计总说明 / 装修做法表文本（例如：地1：20厚1:3干硬性水泥砂浆找平，800×800防滑地砖... 抗震等级三级，柱混凝土C35，保护层25mm...）" style="width:100%; box-sizing:border-box; padding:8px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; margin-bottom:12px;"></textarea>
+            <div id="lb-aieff-spec-result" style="min-height:80px;"></div>
+        </div>
+
+        <!-- P1-2: 历史造价库RAG + 四川定额AI辅助组价 -->
+        <div id="lb-aieff-panel-p1_match" class="lb-aieff-subpanel card" style="display:none; background:#fff; padding:16px; border-radius:12px; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+            <h4 style="margin:0 0 8px; font-size:14.5px; color:#1e293b;">🧠 第一优先级②：企业历史造价库 (RAG) + 四川官方定额 AI 辅助套清单/组价</h4>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:10px 12px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:12px;">
+                <span style="font-size:12px; font-weight:700; color:#0369a1;">📥 沉淀公司历史资产：</span>
+                <input type="text" id="lb-aieff-kb-proj" placeholder="历史项目名称（可选）" style="padding:5px 8px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; width:180px;" />
+                <input type="file" id="lb-aieff-kb-upload" accept=".xlsx,.xls" style="font-size:12px;" />
+                <button onclick="window.lbAiEffImportHistoryKb()" style="padding:5px 12px; background:#0284c7; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer;">入库历史审结清单</button>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+                <span style="font-size:12px; font-weight:700; color:#1e293b;">📊 上传待组价清单 Excel：</span>
+                <input type="file" id="lb-aieff-match-file" accept=".xlsx,.xls" style="font-size:12px;" />
+                <button onclick="window.lbAiEffRunMatchBoq()" style="padding:7px 16px; background:#0f766e; color:#fff; border:none; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">🤖 一键 AI 匹配定额与参考单价</button>
+            </div>
+            <textarea id="lb-aieff-match-lines" rows="3" placeholder="或者直接粘贴待组价清单行（每行格式：项目名称, 单位, 工程量, 特征描述），例如：&#10;轻钢龙骨纸面石膏板吊顶, ㎡, 320, 双层9.5mm耐潮石膏板&#10;800x800玻化砖楼地面铺贴, ㎡, 450, 1:3干硬性水泥砂浆结合层" style="width:100%; box-sizing:border-box; padding:8px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; margin-bottom:12px;"></textarea>
+            <div id="lb-aieff-match-result" style="min-height:80px;"></div>
+        </div>
+
+        <!-- P1-3: 甲乙双版 AI 自动对量 & 指标体检 -->
+        <div id="lb-aieff-panel-p1_compare" class="lb-aieff-subpanel card" style="display:none; background:#fff; padding:16px; border-radius:12px; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+            <h4 style="margin:0 0 8px; font-size:14.5px; color:#1e293b;">⚖️ 第一优先级③：甲乙双版 AI 自动对量、指标体检与审核报告初稿</h4>
+            <p style="margin:0 0 12px; font-size:12px; color:#64748b;">上传甲方（控制价/审定版）与乙方（送审/投标版）两份广联达/宏业导出的 Excel，自动对齐名称、标红 Top 争议项、核查增漏项与单方造价基准预警。</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-bottom:12px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+                <div>
+                    <div style="font-size:12px; font-weight:600; color:#0f766e; margin-bottom:4px;">A版：甲方控制价 / 审定版 Excel</div>
+                    <input type="text" id="lb-aieff-cmp-label-a" value="甲方控制价/审定版" style="width:100%; box-sizing:border-box; padding:5px 8px; font-size:12px; border:1px solid #cbd5e1; border-radius:5px; margin-bottom:6px;" />
+                    <input type="file" id="lb-aieff-cmp-a" accept=".xlsx,.xls" style="font-size:12px; width:100%;" />
+                </div>
+                <div>
+                    <div style="font-size:12px; font-weight:600; color:#b91c1c; margin-bottom:4px;">B版：乙方送审 / 投标版 Excel</div>
+                    <input type="text" id="lb-aieff-cmp-label-b" value="乙方送审/投标版" style="width:100%; box-sizing:border-box; padding:5px 8px; font-size:12px; border:1px solid #cbd5e1; border-radius:5px; margin-bottom:6px;" />
+                    <input type="file" id="lb-aieff-cmp-b" accept=".xlsx,.xls" style="font-size:12px; width:100%;" />
+                </div>
+                <div>
+                    <div style="font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">指标体检参数（可选）</div>
+                    <div style="display:flex; gap:6px; margin-bottom:6px;">
+                        <input type="number" id="lb-aieff-cmp-area" placeholder="建筑面积(㎡)" style="flex:1; padding:5px 8px; font-size:12px; border:1px solid #cbd5e1; border-radius:5px;" />
+                        <select id="lb-aieff-cmp-type" style="padding:5px 8px; font-size:12px; border:1px solid #cbd5e1; border-radius:5px;">
+                            <option value="精装办公">精装办公</option>
+                            <option value="高层住宅">高层住宅</option>
+                            <option value="标准厂房">标准厂房</option>
+                            <option value="商业公建">商业公建</option>
+                        </select>
+                    </div>
+                    <button onclick="window.lbAiEffRunCompare()" style="width:100%; padding:7px 14px; background:#0f766e; color:#fff; border:none; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">⚖️ 开始 AI 自动对量与指标体检</button>
+                </div>
+            </div>
+            <div id="lb-aieff-compare-result" style="min-height:80px;"></div>
+        </div>
+
+        <!-- P2-1: CAD 自动拆图洗图 -->
+        <div id="lb-aieff-panel-p2_cad" class="lb-aieff-subpanel card" style="display:none; background:#fff; padding:16px; border-radius:12px; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+            <h4 style="margin:0 0 8px; font-size:14.5px; color:#1e293b;">🧹 第二优先级①：CAD 自动拆图洗图 & 广联达 GTJ/GQI 导图准备包</h4>
+            <p style="margin:0 0 12px; font-size:12px; color:#64748b;">自动扫描图纸目录或上传 DXF/DWG/PDF：隔离外部参照/图框/旧版杂图、按专业分目录拆图归档、对 DXF 执行真实矢量杂线过滤与广联达标准图层重命名（GLD_AXIS/WALL/COL/BEAM），大幅提升广联达原生 CAD 识别率。</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+                <input type="text" id="lb-aieff-cad-folder" value="/path/to/home/Documents/造价管理（Cost Management）/03_在建项目卷宗/20260925_浪潮西北总部样板房项目" placeholder="项目图纸文件夹路径" style="flex:1; min-width:260px; padding:7px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; font-family:monospace;" />
+                <input type="file" id="lb-aieff-cad-files" multiple accept=".dxf,.dwg,.pdf" style="font-size:12px;" />
+                <label style="font-size:12px; color:#334155;"><input type="checkbox" id="lb-aieff-cad-junk" checked /> 过滤填充/家具/图框杂项</label>
+                <label style="font-size:12px; color:#334155;"><input type="checkbox" id="lb-aieff-cad-rename" checked /> 映射广联达标准图层</label>
+                <button onclick="window.lbAiEffRunCadWash()" style="padding:7px 16px; background:#0f766e; color:#fff; border:none; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer;">🧹 执行洗图拆图并生成导图包</button>
+            </div>
+            <div id="lb-aieff-cad-result" style="min-height:80px;"></div>
+        </div>
+
+        <!-- P2-2: 广联达 RPA 批处理中心与多单体汇总 -->
+        <div id="lb-aieff-panel-p2_rpa" class="lb-aieff-subpanel card" style="display:none; background:#fff; padding:16px; border-radius:12px; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+            <h4 style="margin:0 0 8px; font-size:14.5px; color:#1e293b;">🤖 第二优先级②：广联达 GTJ/GQI/GCCP RPA 批处理中心 & 多单体导出表一键汇总</h4>
+            <p style="margin:0 0 12px; font-size:12px; color:#64748b;">编排广联达桌面端 RPA 批处理流程，一键导出可在 Windows 正版加密锁主机运行的 Python + 影刀 RPA 脚本包；并在本机直接将广联达导出的多单体 Excel 一键清洗合并为项目总控表。</p>
+
+            <!-- RPA 任务创建 -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:12px;">
+                <input type="text" id="lb-aieff-rpa-name" placeholder="任务名称（如：1-5#楼夜间批量出量）" style="padding:6px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px;" />
+                <select id="lb-aieff-rpa-sw" style="padding:6px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px;">
+                    <option value="GTJ2026">GTJ2026 (广联达BIM土建计量)</option>
+                    <option value="GQI2026">GQI2026 (广联达BIM安装计量)</option>
+                    <option value="GDQ2026">GDQ2026 (广联达BIM装饰计量)</option>
+                    <option value="GJG2026">GJG2026 (广联达BIM钢结构计量)</option>
+                    <option value="GMA2026">GMA2026 (广联达BIM市政计量)</option>
+                    <option value="BIMMAKE2026">BIMMAKE2026 (钢筋翻样)</option>
+                    <option value="四川GCCP6.0">四川GCCP6.0 (云计价平台)</option>
+                    <option value="西藏GCCP7.0">西藏GCCP7.0 (云计价平台)</option>
+                </select>
+                <select id="lb-aieff-rpa-tpl" style="padding:6px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px;">
+                    <option value="GTJ_BATCH_EXPORT_EXCEL">GTJ 夜间批量汇总 + 导出标准化 Excel</option>
+                    <option value="GTJ_BATCH_IMPORT_RECOGNIZE">GTJ 批量导入洗净图纸 + 自动识别构件</option>
+                    <option value="GCCP_BATCH_PRICE_UPDATE">GCCP 批量载入成都信息价 + 重算导出</option>
+                    <option value="GQI_MEP_BATCH_COUNT">GQI 安装点位图例识别 + 导出设备材料表</option>
+                </select>
+                <input type="text" id="lb-aieff-rpa-src" placeholder="图纸来源目录（如 /Users/.../31、竣工图纸）" style="padding:6px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; font-family:monospace;" />
+                <input type="text" id="lb-aieff-rpa-out" placeholder="工程总文件夹路径 (output_folder，可选)" style="padding:6px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; font-family:monospace;" />
+                <button onclick="window.lbAiEffCreateRpaJob()" style="padding:6px 14px; background:#0f766e; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer;">➕ 生成 RPA 批处理脚本包</button>
+            </div>
+
+            <div style="overflow-x:auto; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:16px;">
+                <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                    <thead><tr style="background:#f1f5f9; color:#475569; text-align:left;">
+                        <th style="padding:8px;">任务名称</th><th style="padding:8px; text-align:center;">软件</th>
+                        <th style="padding:8px;">工程目录</th><th style="padding:8px;">脚本状态</th>
+                        <th style="padding:8px;">创建时间</th><th style="padding:8px; text-align:center;">操作</th>
+                    </tr></thead>
+                    <tbody id="lb-aieff-rpa-tbody"><tr><td colspan="6" style="text-align:center; padding:16px; color:#94a3b8;">加载中...</td></tr></tbody>
+                </table>
+            </div>
+
+            <!-- 本机闭环：多单体导出表一键汇总 -->
+            <div style="padding:12px 14px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px;">
+                <div style="font-size:13px; font-weight:700; color:#0369a1; margin-bottom:8px;">📊 本机闭环：多单体广联达导出 Excel 一键清洗汇总（生成总控表）</div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+                    <input type="text" id="lb-aieff-merge-proj" value="多单体总控工程" placeholder="总控项目名" style="padding:6px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; width:170px;" />
+                    <input type="number" id="lb-aieff-merge-area" placeholder="总建筑面积(㎡，可选)" style="padding:6px 10px; font-size:12px; border:1px solid #cbd5e1; border-radius:6px; width:150px;" />
+                    <input type="file" id="lb-aieff-merge-files" multiple accept=".xlsx,.xls" style="font-size:12px;" />
+                    <button onclick="window.lbAiEffMergeExports()" style="padding:6px 14px; background:#0284c7; color:#fff; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer;">⚡ 一键合并多单体报表</button>
+                </div>
+                <div id="lb-aieff-merge-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块 7：完整运行历史 (对标外贸作战台 5 列高密度全息执行台账) -->
+    <div id="lb-pane-history" class="lb-pane" style="display: none;">
+        <div class="card" style="background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f766e; padding-bottom: 8px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <h3 style="margin: 0; color: #1e293b; font-size: 15px; font-weight: 600; display:flex; align-items:center; gap:6px;">📜 造价管理 · 完整运行历史与全息执行台账</h3>
+                    <span id="lb-history-stats" style="font-size: 11px; color: #0f766e; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 3px 8px; border-radius: 4px; font-weight: 600;">载入中...</span>
+                </div>
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <select id="lb-history-module-filter" onchange="window.filterLbHistory()" style="padding: 5px 10px; font-size: 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 500;">
+                        <option value="">全部专业模块</option>
+                    </select>
+                    <select id="lb-history-stage-filter" onchange="window.filterLbHistory()" style="padding: 5px 10px; font-size: 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 500;">
+                        <option value="">全部动作阶段</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="window.loadLbHistory(true)" style="padding: 5px 12px; font-size: 12px; border-radius: 6px; background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; cursor: pointer; font-weight: 500;">🔄 刷新台账</button>
+                </div>
+            </div>
+
+            <!-- 5列高密度表头 -->
+            <div class="uhl-head">
+                <div>时间 / 操作者</div>
+                <div>专业分类</div>
+                <div>动作节点 (Stage)</div>
+                <div>核心主题原话 · 证据链拆解 (①②③④) · 下一步动作</div>
+                <div style="text-align: right;">物理凭证 / 底稿</div>
+            </div>
+
+            <!-- 5列高密度流水列表 -->
+            <div id="lb-history-records-container" style="max-height: 580px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px;">
+                <div style="text-align: center; color: #94a3b8; padding: 24px; font-size: 13px;">正在载入台账记录...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全屏文件直接打开/预览模态框 (彻底杜绝下载，所有截图/表格/规范直接在浏览器展开) -->
+    <div id="lb-file-preview-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(15,23,42,0.85); z-index:1200; justify-content:center; align-items:center; backdrop-filter:blur(5px);">
+        <div id="lb-file-preview-window" style="background:#fff; border-radius:12px; width:94vw; max-width:1320px; height:88vh; max-height:900px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5); display:flex; flex-direction:column; overflow:hidden; border:1px solid #cbd5e1;">
+            <!-- 头部栏 -->
+            <div style="padding:10px 18px; background:#0f172a; color:#f8fafc; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; flex-shrink:0;">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <span id="lb-preview-icon" style="font-size:20px;">📄</span>
+                    <span id="lb-preview-title" style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:680px; color:#f1f5f9;">文件预览</span>
+                    <span id="lb-preview-tag" style="font-size:11px; background:rgba(15,118,110,0.4); border:1px solid #0f766e; color:#5eead4; padding:2px 8px; border-radius:4px; font-weight:600;">直接打开</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span id="lb-preview-meta" style="font-size:12px; color:#94a3b8;"></span>
+                    <button onclick="window.closeLbFilePreview()" style="background:rgba(255,255,255,0.15); border:none; color:white; width:30px; height:30px; border-radius:6px; font-size:16px; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s;" onmouseover="this.style.background='rgba(239,68,68,0.8)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'" title="关闭预览 (Esc)">✕</button>
+                </div>
+            </div>
+            <!-- 工作表选项卡 (针对 Excel 多 Sheet) -->
+            <div id="lb-preview-sheet-tabs" style="display:none; background:#f1f5f9; padding:6px 14px; border-bottom:1px solid #cbd5e1; gap:6px; align-items:center; overflow-x:auto; flex-shrink:0;">
+            </div>
+            <!-- 内容主体 -->
+            <div id="lb-preview-body" style="flex:1; overflow:auto; position:relative; background:#f8fafc;">
+                <!-- 动态注入预览组件 (表格/图片/PDF/文本) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 业务模态框 (通用交互) ==================== -->
+    <div id="lb-modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1100; justify-content:center; align-items:center;">
+        <div id="lb-modal-content" style="background:#fff; border-radius:12px; width:520px; max-width:92%; padding:20px; box-shadow:0 20px 40px rgba(0,0,0,0.2); max-height:90vh; overflow-y:auto;">
+            <!-- 动态注入模态框表单 -->
+        </div>
+    </div>
+    <script>
+    (function() {
+        const overlay = document.getElementById('lb-modal-overlay');
+        if (overlay && !overlay._lbDirectCloseBound) {
+            overlay._lbDirectCloseBound = true;
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay || e.target.closest('#lb-modal-close-x-btn') || e.target.closest('#lb-modal-cancel-btn') || e.target.closest('[data-lb-action="modal-close"]')) {
+                    overlay.style.display = 'none';
+                }
+            });
+        }
+        if (!window._lbDirectEscBound) {
+            window._lbDirectEscBound = true;
+            window.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' || e.keyCode === 27) {
+                    const ov = document.getElementById('lb-modal-overlay');
+                    if (ov && ov.style.display !== 'none') {
+                        ov.style.display = 'none';
+                    }
+                }
+            });
+        }
+    })();
+    </script>
+
+    <!-- AI 老程助手浮动按钮 + 居中浮动对话窗口 -->
+    <button id="lb-ai-fab" onclick="window.toggleAiChatDrawer(true)"
+        style="position:fixed; bottom:12px; right:12px; width:40px; height:40px; border-radius:50%;
+               background:linear-gradient(135deg,#0f766e,#059669); color:white; border:none;
+               box-shadow:0 3px 10px rgba(15,118,110,0.32); cursor:pointer; font-size:18px;
+               display:flex; align-items:center; justify-content:center; z-index:999; opacity:0.86;
+               transition:transform 0.2s,box-shadow 0.2s,opacity 0.2s;"
+        title="问老程 — AI工程造价助手">🧑‍🏫</button>
+
+    <div id="lb-ai-chat-drawer"
+        style="position:fixed; top:50%; left:50%; transform:translate(-50%, -50%);
+               width:680px; max-width:calc(100vw - 32px); height:620px; max-height:calc(100vh - 48px);
+               background:#ffffff; box-shadow:0 16px 48px rgba(0,0,0,0.22), 0 2px 10px rgba(0,0,0,0.08);
+               border:1px solid #cbd5e1; border-radius:12px; z-index:1000;
+               display:none; flex-direction:column; overflow:hidden;">
+
+        <!-- 聊天头部 (可拖拽) -->
+        <div id="lb-ai-chat-header"
+            style="padding:12px 16px; background:linear-gradient(135deg,#0f766e,#059669); color:white;
+                   display:flex; justify-content:space-between; align-items:center; flex-shrink:0; cursor:move; user-select:none;">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:18px;">🧑‍🏫</span>
+                <div>
+                    <div style="font-size:14px; font-weight:700; display:flex; align-items:center; gap:6px;">
+                        <span>造价老程 · AI造价管理助手</span>
+                        <span style="font-size:10px; background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:8px; font-weight:normal;">四川官方定额数据底座 · 100%穿透</span>
+                    </div>
+                    <div style="font-size:11px; opacity:0.85; margin-top:1px;">全过程工程造价 / 定额组价 / 工料机分析 / 信息价调差 / 结算审计避坑</div>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+                <button id="lb-ai-min-btn" onclick="window.toggleAiChatMinimize()" title="最小化/还原窗口"
+                    style="background:rgba(255,255,255,0.2); border:none; color:white; width:26px; height:26px;
+                           border-radius:4px; font-size:12px; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center;">一</button>
+                <button onclick="window.toggleAiChatDrawer(false)" title="关闭窗口"
+                    style="background:rgba(255,255,255,0.2); border:none; color:white; width:26px; height:26px;
+                           border-radius:4px; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center;">✕</button>
+            </div>
+        </div>
+
+        <!-- 聊天消息区域 -->
+        <div id="lb-ai-chat-messages"
+            style="flex:1; overflow-y:auto; padding:14px 16px; background:#f8faf8; font-size:13px; line-height:1.6;">
+            <div style="background:#e0f2fe; color:#0c4a6e; padding:10px 14px; border-radius:10px; margin-bottom:12px; max-width:92%;">
+                辉哥你好，我是造价老程。关于四川官方定额套用、工料机组成、信息价调差、目标成本控制与结算审计防核减，随时问我。<br>
+                <span style="font-size:11px; color:#64748b; margin-top:4px; display:inline-block;">💡 试试: "分析轻钢龙骨窗帘盒组合定额组价" / "主材超±5%信息价如何调差" / "AL0028工料机溯源"</span>
+            </div>
+        </div>
+
+        <!-- 当前上下文提示条 -->
+        <div id="lb-ai-chat-context-bar"
+            style="padding:6px 16px; background:#f0fdf4; border-top:1px solid #e2e8f0; font-size:11px; color:#166534; flex-shrink:0; display:none;">
+            📌 当前关联: <span id="lb-ai-chat-context-label">-</span>
+            <button onclick="window.clearAiChatContext()" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:11px; margin-left:4px;">✕清除</button>
+        </div>
+
+        <!-- 输入区域 -->
+        <div id="lb-ai-chat-footer" style="padding:12px 14px; border-top:1px solid #e2e8f0; background:#fff; flex-shrink:0;">
+            <div style="display:flex; gap:8px;">
+                <input type="text" id="lb-ai-chat-input" placeholder="问老程：定额套用、人工费限额、签证防核减..."
+                    style="flex:1; padding:10px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; outline:none;"
+                    onkeypress="if(event.key==='Enter')window.sendAiChatMessage()">
+                <button onclick="window.sendAiChatMessage()"
+                    style="background:#0f766e; color:white; border:none; padding:10px 16px; border-radius:8px;
+                           font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap;">发送</button>
+            </div>
+            <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+                <button onclick="window.sendAiQuickQuestion('帮我分析当前定额的人工费限额及劳务分包注意事项')" class="lb-ai-quick-btn" style="background:#f1f5f9; border:1px solid #e2e8f0; color:#475569; padding:3px 8px; border-radius:12px; font-size:11px; cursor:pointer;">人工费分包红线</button>
+                <button onclick="window.sendAiQuickQuestion('该定额在总包审计中常被核减的要点有哪些？')" class="lb-ai-quick-btn" style="background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:3px 8px; border-radius:12px; font-size:11px; cursor:pointer; font-weight:600;">审计防核减避坑</button>
+                <button onclick="window.sendAiQuickQuestion('帮我分析材料费构成和主材辅材占比')" class="lb-ai-quick-btn" style="background:#f1f5f9; border:1px solid #e2e8f0; color:#475569; padding:3px 8px; border-radius:12px; font-size:11px; cursor:pointer;">材料费辅材测算</button>
+                <button onclick="window.sendAiQuickQuestion('这个定额的换算规则和工程内容是什么？')" class="lb-ai-quick-btn" style="background:#f0fdf4; border:1px solid #86efac; color:#166534; padding:3px 8px; border-radius:12px; font-size:11px; cursor:pointer;">工艺与换算规则</button>
+            </div>
+        </div>
+    </div>
+</div>

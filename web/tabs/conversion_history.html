@@ -1,0 +1,21 @@
+<!-- 📜 微信客户维护 (客户成交官) · 完整运行历史与全息执行台账 -->
+<div class="workflow-container" style="padding: 16px;">
+    <div id="conversion-history-ledger-mount"></div>
+</div>
+
+<script>
+window.initConversionHistoryTab = function() {
+    if (typeof window.createUniversalHistoryLedger === 'function') {
+        window.CONVERSION_HISTORY_LEDGER = window.createUniversalHistoryLedger({
+            mountId: 'conversion-history-ledger-mount',
+            botId: 'conversion-officer',
+            botName: '微信客户维护 (客户成交官)',
+            themeColor: '#0d9488',
+            lightBg: '#f0fdfa'
+        });
+    }
+};
+if (document.getElementById('conversion-history-ledger-mount')) {
+    window.initConversionHistoryTab();
+}
+</script>

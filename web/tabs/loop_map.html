@@ -1,0 +1,47 @@
+<div class="step" data-loop-map-root>
+  <div class="step-header">
+    <div class="step-num">🔁</div>
+    <span class="step-title">Loop 全景视图</span>
+    <span class="step-desc" style="margin-left:10px; color:var(--dim); font-size:12px">工作台按 7 大自动化闭环分类管理</span>
+    <button class="btn btn-secondary btn-small" onclick="loopMapDownloadDoc()" style="margin-left:auto; padding:6px 12px">📄 打开 LOOPS.md</button>
+  </div>
+
+  <div class="step-body" style="padding-left:0; display:flex; flex-direction:column; gap:12px">
+
+    <div class="section-card">
+      <div class="section-header">
+        <span class="section-icon">📊</span>
+        <span class="section-label">整体闭环度</span>
+      </div>
+      <div class="section-body">
+        <div class="metric-row" style="display:grid; grid-template-columns:repeat(7, 1fr); gap:10px">
+          <div class="metric-card" data-loop-card="0" onclick="switchSubTab('content-acquisition','content-planning-hub')" style="cursor:pointer">
+            <div class="metric-label">Loop 0</div><div class="metric-value" data-loop-score="0" style="color:#f87171">—</div><div class="metric-sub">情报输入</div>
+          </div>
+          <div class="metric-card" data-loop-card="1" onclick="switchSubTab('content-acquisition','ai-fast-mix')" style="cursor:pointer">
+            <div class="metric-label">Loop 1</div><div class="metric-value" data-loop-score="1" style="color:#fb923c">—</div><div class="metric-sub">内容生产</div>
+          </div>
+          <div class="metric-card" data-loop-card="2" onclick="switchSubTab('advanced-tools','exposure-automation')" style="cursor:pointer">
+            <div class="metric-label">Loop 2</div><div class="metric-value" data-loop-score="2" style="color:#fbbf24">—</div><div class="metric-sub">曝光互动</div>
+          </div>
+          <div class="metric-card" data-loop-card="3" onclick="switchSubTab('resource-commodity','resource-management')" style="cursor:pointer">
+            <div class="metric-label">Loop 3</div><div class="metric-value" data-loop-score="3" style="color:#a3e635">—</div><div class="metric-sub">客户转化</div>
+          </div>
+          <div class="metric-card" data-loop-card="4" onclick="switchSubTab('advanced-tools','knowledge-base')" style="cursor:pointer">
+            <div class="metric-label">Loop 4</div><div class="metric-value" data-loop-score="4" style="color:#34d399">—</div><div class="metric-sub">知识沉淀</div>
+          </div>
+          <div class="metric-card" data-loop-card="5" onclick="switchSubTab('daily-ops','ops-cockpit')" style="cursor:pointer">
+            <div class="metric-label">Loop 5</div><div class="metric-value" data-loop-score="5" style="color:#22d3ee">—</div><div class="metric-sub">指挥调度</div>
+          </div>
+          <div class="metric-card" data-loop-card="6" onclick="switchSubTab('advanced-tools','audit-qa')" style="cursor:pointer">
+            <div class="metric-label">Loop 6</div><div class="metric-value" data-loop-score="6" style="color:#a78bfa">—</div><div class="metric-sub">审计横切</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="loopMapList" style="display:flex; flex-direction:column; gap:10px"></div>
+
+  </div>
+</div>
+

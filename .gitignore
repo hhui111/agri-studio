@@ -1,0 +1,72 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.cert
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Node / Remotion
+node_modules/
+dist/
+build/
+out/
+.next/
+
+# Runtime, Logs, Databases & Local Data
+data/
+db/
+runtime/
+logs/
+logs_archive/
+backup/
+backups/
+scratch/
+tmp/
+tmp_test/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl
+*.pid
+*.gz
+*.bak
+*.bak*
+
+# Media & Large Local Assets
+models/
+voice_lib/
+voice_cache/
+driving_videos/
+screenshots/
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# Business / Audit / Private Config
+finance/
+reports/
+audit_reports/
+.audit_reports/
+foreign_trade_notes/
+personal_ai_archive/
+*.plist
+*.xlsx
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/

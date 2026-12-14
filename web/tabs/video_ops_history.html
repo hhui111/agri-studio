@@ -1,0 +1,21 @@
+<!-- 📜 短视频运营助手 (运营助手) · 完整运行历史与全息执行台账 -->
+<div class="workflow-container" style="padding: 16px;">
+    <div id="video-ops-history-ledger-mount"></div>
+</div>
+
+<script>
+window.initVideoOpsHistoryTab = function() {
+    if (typeof window.createUniversalHistoryLedger === 'function') {
+        window.VIDEO_OPS_HISTORY_LEDGER = window.createUniversalHistoryLedger({
+            mountId: 'video-ops-history-ledger-mount',
+            botId: 'video-operator',
+            botName: '短视频运营助手 (运营助手)',
+            themeColor: '#ea580c',
+            lightBg: '#fff7ed'
+        });
+    }
+};
+if (document.getElementById('video-ops-history-ledger-mount')) {
+    window.initVideoOpsHistoryTab();
+}
+</script>

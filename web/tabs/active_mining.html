@@ -1,0 +1,250 @@
+<div id="active-mining" class="tab-content">
+    <div class="am-page" style="display:grid; grid-template-columns:minmax(0,1fr); gap:15px; align-items:stretch; width:100%; max-width:100%; min-width:0; box-sizing:border-box">
+
+        <!-- ═══ ① 控制区：标题 + 主操作 ═══ -->
+        <div class="step active" style="margin:0; padding:15px; min-width:0; max-width:100%; overflow:hidden; box-sizing:border-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:15px; flex-wrap:wrap; gap:12px; min-width:0">
+                <div style="min-width:0; flex:1 1 220px">
+                    <div style="display:flex; align-items:center; gap:10px">
+                        <span style="width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,rgba(251,146,60,0.25),rgba(251,146,60,0.05)); border:1px solid rgba(251,146,60,0.35); display:flex; align-items:center; justify-content:center; font-size:17px">⚡</span>
+                        <div>
+                            <div style="font-size:18px; font-weight:700; color:var(--accent)">主动获客 · 评论掘客</div>
+                            <div style="font-size:12px; color:var(--dim); margin-top:2px">各大短视频平台评论区挖掘高意向客户 → 业主/同行识别 → 私信草稿队列（默认 dry-run 不实发）</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; flex:0 1 auto">
+                    <span id="activeMiningHealth" class="status info" style="padding:8px 12px; align-self:center">状态检查中</span>
+                    <button class="btn btn-primary" onclick="startActiveMining()" style="padding:8px 16px">▶️ 启动主动获客</button>
+                    <button class="btn btn-danger" onclick="stopActiveMining()" style="padding:8px 16px">🛑 停止</button>
+                    <button class="btn btn-secondary" onclick="processActiveMiningDmQueue()" style="padding:8px 12px">📨 处理私信队列</button>
+                    <button class="btn btn-secondary" onclick="refreshActiveMiningAll()" style="padding:8px 12px">🔄 刷新</button>
+                </div>
+            </div>
+
+            <!-- ═══ 配置区：运行模式 + 采集渠道 分区 ═══ -->
+            <div style="border:1px solid rgba(255,255,255,0.08); border-radius:12px; background:rgba(0,0,0,0.15); overflow:hidden; margin-bottom:14px; min-width:0">
+                <!-- 运行模式组 -->
+                <div style="padding:12px 14px; border-bottom:1px solid rgba(255,255,255,0.06)">
+                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px">
+                        <span style="font-size:12px; font-weight:700; color:#94a3b8; letter-spacing:0.5px">运行模式</span>
+                        <span style="flex:1; height:1px; background:rgba(255,255,255,0.06)"></span>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer">
+                            <input type="checkbox" id="amCfgDryRun" checked onchange="saveActiveMiningConfigFromUI()">
+                            <span>🔒 Dry-run（不实发私信）</span>
+                        </label>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer">
+                            <input type="checkbox" id="amCfgAutoDm" onchange="saveActiveMiningConfigFromUI()">
+                            <span>📨 自动处理私信队列</span>
+                        </label>
+                        <span id="amLiveLockHint" style="font-size:11px; color:#f59e0b">实发未验收，服务端强制 Dry-run</span>
+                        <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--dim)">
+                            <span>每轮私信上限</span>
+                            <input id="amCfgMaxDm" type="number" min="1" max="30" value="5" onchange="saveActiveMiningConfigFromUI()" style="width:64px; padding:4px 6px; border-radius:6px; background:rgba(0,0,0,0.3); border:1px solid var(--border); color:var(--text)">
+                        </div>
+                    </div>
+                </div>
+                <!-- 采集渠道组 -->
+                <div style="padding:12px 14px">
+                    <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px">
+                        <span style="font-size:12px; font-weight:700; color:#94a3b8; letter-spacing:0.5px">采集渠道</span>
+                        <span style="flex:1; height:1px; background:rgba(255,255,255,0.06)"></span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:10px">
+                        <!-- 浏览器掘客 -->
+                        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.03)">
+                            <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; min-width:220px">
+                                <input type="checkbox" id="amCfgBrowser" onchange="saveActiveMiningConfigFromUI()">
+                                <span>🌐 浏览器搜索掘客（抖音）</span>
+                            </label>
+                            <span style="font-size:11px; color:var(--dim)">搜索关键词 → 视频评论区 → 意向客户</span>
+                        </div>
+                        <!-- 评论区蹲守 -->
+                        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.03)">
+                            <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; min-width:220px" title="锚定头部资源账号（土流/中介/合作社）主页，定时扫其最新视频评论区，专吃提问式高意向评论">
+                                <input type="checkbox" id="amCfgAmbush" onchange="saveActiveMiningConfigFromUI()">
+                                <span>🎯 评论区蹲守</span>
+                            </label>
+                            <span style="font-size:11px; color:var(--dim)">蹲守账号：</span>
+                            <input id="amCfgAmbushAccounts" type="text" value="" onchange="saveActiveMiningConfigFromUI()" style="flex:1; min-width:180px; max-width:420px; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,0.3); border:1px solid var(--border); color:var(--text); font-size:12px" placeholder="https://www.douyin.com/user/xxx,https://...">
+                        </div>
+                        <!-- 需求池 -->
+                        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.03)">
+                            <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; min-width:220px" title="启用后启动主动获客时自动拉起需求池采集进程（土流网挂牌 + 58土地频道）">
+                                <input type="checkbox" id="amCfgDemandPool" onchange="saveActiveMiningConfigFromUI()">
+                                <span>🗂️ 需求池掘客（土流/58 挂牌单）</span>
+                            </label>
+                            <span style="font-size:11px; color:var(--dim)">平台：</span>
+                            <input id="amCfgDemandPlatforms" type="text" value="" onchange="saveActiveMiningConfigFromUI()" style="width:150px; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,0.3); border:1px solid var(--border); color:var(--text); font-size:12px" placeholder="留空=仅本地语料">
+                            <span style="font-size:11px; color:#64748b">土流/58 挂牌多为中介统一号，默认留空仅跑本地需求单</span>
+                        </div>
+                        <!-- 多平台 -->
+                        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.03)">
+                            <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; min-width:220px" title="启动时自动拉起 B站/快手/小红书评论掘客进程，搜索农业关键词→视频评论区→意向客户">
+                                <input type="checkbox" id="amCfgMultiPlatformsOn" onchange="saveActiveMiningConfigFromUI()">
+                                <span>📺 多平台评论掘客（B站/快手/小红书）</span>
+                            </label>
+                            <span style="font-size:11px; color:var(--dim)">平台：</span>
+                            <input id="amCfgMultiPlatforms" type="text" value="bilibili,kuaishou,xhs" onchange="saveActiveMiningConfigFromUI()" style="width:200px; padding:4px 8px; border-radius:6px; background:rgba(0,0,0,0.3); border:1px solid var(--border); color:var(--text); font-size:12px" placeholder="bilibili,kuaishou,xhs">
+                            <span style="font-size:11px; color:#64748b">逗号分隔，默认三平台全开</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="amConfigHint" style="padding:8px 14px; font-size:11px; color:#94a3b8; background:rgba(255,255,255,0.02); border-top:1px solid rgba(255,255,255,0.05)">配置保存后，下次「启动」生效。Live 发送需关闭 Dry-run 并开启自动私信。</div>
+            </div>
+
+            <!-- ═══ 状态区：4 采集端统一卡片 ═══ -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(230px,100%), 1fr)); gap:12px; min-width:0">
+
+                <div style="background:rgba(251,146,60,0.07); border:1px solid rgba(251,146,60,0.18); border-radius:10px; padding:12px; min-width:0; transition:all 0.2s ease" onmouseover="this.style.borderColor='rgba(251,146,60,0.45)'" onmouseout="this.style.borderColor='rgba(251,146,60,0.18)'">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px; flex-wrap:wrap">
+                        <div style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:13px">🎵 抖音账号</div>
+                        <div id="activeMiningDouyinStatus" class="status warning" style="padding:3px 8px; font-size:11px; display:inline-block">等待启动</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:4px">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 2px; border-bottom:1px dashed rgba(255,255,255,0.06)">
+                            <span style="font-size:12px; color:#cbd5e0">账号 1</span>
+                            <span id="activeDouyinStatus1" class="status info" style="font-size:11px">等待</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 2px; border-bottom:1px dashed rgba(255,255,255,0.06)">
+                            <span style="font-size:12px; color:#cbd5e0">账号 2</span>
+                            <span id="activeDouyinStatus2" class="status info" style="font-size:11px">等待</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 2px">
+                            <span style="font-size:12px; color:#cbd5e0">账号 3</span>
+                            <span id="activeDouyinStatus3" class="status info" style="font-size:11px">等待</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background:rgba(16,185,129,0.07); border:1px solid rgba(16,185,129,0.18); border-radius:10px; padding:12px; min-width:0; transition:all 0.2s ease" onmouseover="this.style.borderColor='rgba(16,185,129,0.45)'" onmouseout="this.style.borderColor='rgba(16,185,129,0.18)'">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px; flex-wrap:wrap">
+                        <div style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:13px">💚 视频号账号</div>
+                        <div id="activeMiningWechatStatus" class="status warning" style="padding:3px 8px; font-size:11px; display:inline-block">等待启动</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:4px">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 2px; border-bottom:1px dashed rgba(255,255,255,0.06)">
+                            <span style="font-size:12px; color:#cbd5e0">账号 1</span>
+                            <span id="activeWechatStatus1" class="status info" style="font-size:11px">等待</span>
+                        </div>
+                        <div style="font-size:11px; color:var(--dim); margin-top:8px; line-height:1.5">视频号评论需微信生态，当前以本地语料/人工跟进出单</div>
+                    </div>
+                </div>
+
+                <div style="background:rgba(139,92,246,0.07); border:1px solid rgba(139,92,246,0.18); border-radius:10px; padding:12px; min-width:0; transition:all 0.2s ease" onmouseover="this.style.borderColor='rgba(139,92,246,0.45)'" onmouseout="this.style.borderColor='rgba(139,92,246,0.18)'">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px; flex-wrap:wrap">
+                        <div style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:13px">🗂️ 需求池（土流/58）</div>
+                        <div id="activeMiningDemandStatus" class="status warning" style="padding:3px 8px; font-size:11px; display:inline-block">等待启动</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:4px">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 2px; border-bottom:1px dashed rgba(255,255,255,0.06)">
+                            <span style="font-size:12px; color:#cbd5e0">采集进程</span>
+                            <span id="activeDemandStatus1" class="status info" style="font-size:11px">等待</span>
+                        </div>
+                        <div style="font-size:11px; color:var(--dim); margin-top:8px; line-height:1.5">土流首页挂牌采集「出租/转让」→ 探询式话术 → 商机落库（脱敏电话+详情链接）</div>
+                    </div>
+                </div>
+
+                <div style="background:rgba(16,185,129,0.07); border:1px solid rgba(16,185,129,0.18); border-radius:10px; padding:12px; min-width:0; transition:all 0.2s ease" onmouseover="this.style.borderColor='rgba(16,185,129,0.45)'" onmouseout="this.style.borderColor='rgba(16,185,129,0.18)'">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px; flex-wrap:wrap">
+                        <div style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:13px">📺 多平台（B站/快手/小红书）</div>
+                        <div id="activeMiningMultiStatus" class="status warning" style="padding:3px 8px; font-size:11px; display:inline-block">等待启动</div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:4px">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 2px; border-bottom:1px dashed rgba(255,255,255,0.06)">
+                            <span style="font-size:12px; color:#cbd5e0">B站</span>
+                            <span id="activeMultiStatus_bilibili" class="status info" style="font-size:11px">等待</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 2px; border-bottom:1px dashed rgba(255,255,255,0.06)">
+                            <span style="font-size:12px; color:#cbd5e0">快手</span>
+                            <span id="activeMultiStatus_kuaishou" class="status info" style="font-size:11px">等待</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 2px">
+                            <span style="font-size:12px; color:#cbd5e0">小红书</span>
+                            <span id="activeMultiStatus_xhs" class="status info" style="font-size:11px">等待</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ═══ ② 今日统计 + 商机列表 + 日志 ═══ -->
+        <div class="step active" style="margin:0; padding:15px; min-width:0; max-width:100%; overflow:hidden; box-sizing:border-box">
+
+            <!-- 统计卡：顶部渐变装饰条 + hover 上浮 -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(150px,100%), 1fr)); gap:10px; margin-bottom:15px; min-width:0">
+                <div class="metric-card" style="position:relative; text-align:center; padding:14px 12px 12px; border:1px solid rgba(255,255,255,0.06); border-radius:10px; background:rgba(0,0,0,0.15); min-width:0; overflow:hidden; transition:transform 0.2s ease, box-shadow 0.2s ease" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 18px rgba(251,146,60,0.12)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                    <span style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#fb923c,#fbbf24)"></span>
+                    <div id="activeMiningComments" style="font-size:24px; font-weight:700; color:#fb923c">0</div>
+                    <div id="activeMiningCommentsLabel" style="font-size:11px; color:var(--dim); margin-top:4px">处理评论</div>
+                </div>
+                <div class="metric-card" style="position:relative; text-align:center; padding:14px 12px 12px; border:1px solid rgba(255,255,255,0.06); border-radius:10px; background:rgba(0,0,0,0.15); min-width:0; overflow:hidden; transition:transform 0.2s ease, box-shadow 0.2s ease" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 18px rgba(74,222,128,0.12)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                    <span style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#4ade80,#22c55e)"></span>
+                    <div id="activeMiningDms" style="font-size:24px; font-weight:700; color:#4ade80">0</div>
+                    <div id="activeMiningDmsLabel" style="font-size:11px; color:var(--dim); margin-top:4px">已发私信</div>
+                </div>
+                <div class="metric-card" style="position:relative; text-align:center; padding:14px 12px 12px; border:1px solid rgba(255,255,255,0.06); border-radius:10px; background:rgba(0,0,0,0.15); min-width:0; overflow:hidden; transition:transform 0.2s ease, box-shadow 0.2s ease" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 18px rgba(96,165,250,0.12)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                    <span style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#60a5fa,#3b82f6)"></span>
+                    <div id="activeMiningLeads" style="font-size:24px; font-weight:700; color:#60a5fa">0</div>
+                    <div id="activeMiningLeadsLabel" style="font-size:11px; color:var(--dim); margin-top:4px">新增商机</div>
+                </div>
+                <div class="metric-card" style="position:relative; text-align:center; padding:14px 12px 12px; border:1px solid rgba(255,255,255,0.06); border-radius:10px; background:rgba(0,0,0,0.15); min-width:0; overflow:hidden; transition:transform 0.2s ease, box-shadow 0.2s ease" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 18px rgba(251,191,36,0.12)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                    <span style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#fbbf24,#f59e0b)"></span>
+                    <div id="activeMiningSkipped" style="font-size:24px; font-weight:700; color:#fbbf24">0</div>
+                    <div id="activeMiningSkippedLabel" style="font-size:11px; color:var(--dim); margin-top:4px">同行跳过</div>
+                </div>
+            </div>
+
+            <!-- 商机列表 -->
+            <div style="border:1px solid rgba(255,255,255,0.06); border-radius:10px; overflow:hidden; margin-bottom:15px; max-width:100%; min-width:0">
+                <div style="padding:12px 15px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.06); gap:10px; flex-wrap:wrap; min-width:0">
+                    <div style="font-size:15px; font-weight:700">💼 商机列表</div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+                        <select id="amLeadDmFilter" onchange="refreshActiveMiningLeads()" style="padding:4px 8px; border-radius:6px; background:rgba(0,0,0,0.3); border:1px solid var(--border); color:var(--text); font-size:12px">
+                            <option value="">全部私信状态</option>
+                            <option value="pending">pending 待发</option>
+                            <option value="dry_run">dry_run 已模拟</option>
+                            <option value="sent">sent 已发送</option>
+                            <option value="failed">failed 失败</option>
+                            <option value="skipped">skipped 跳过</option>
+                        </select>
+                        <button class="btn btn-secondary" onclick="refreshActiveMiningLeads()" style="padding:4px 10px; font-size:12px">🔄 刷新列表</button>
+                    </div>
+                </div>
+                <div style="overflow-x:auto; overflow-y:auto; max-height:320px; max-width:100%; min-width:0; -webkit-overflow-scrolling:touch">
+                    <table class="data-table" style="width:100%; border-collapse:collapse; font-size:12px; min-width:960px">
+                        <thead>
+                            <tr style="color:var(--accent); background:#232738">
+                                <th style="padding:8px; text-align:left">时间</th>
+                                <th style="padding:8px; text-align:left">平台</th>
+                                <th style="padding:8px; text-align:left">昵称</th>
+                                <th style="padding:8px; text-align:left">标签</th>
+                                <th style="padding:8px; text-align:left">评论/线索</th>
+                                <th style="padding:8px; text-align:left">私信草稿</th>
+                                <th style="padding:8px; text-align:left">状态</th>
+                                <th style="padding:8px; text-align:left">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activeMiningLeadsBody">
+                            <tr><td colspan="8" style="padding:20px; color:var(--dim); text-align:center">暂无商机，启动掘客后自动出现</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 实时日志 -->
+            <div style="border:1px solid rgba(255,255,255,0.06); border-radius:10px; overflow:hidden; max-width:100%; min-width:0">
+                <div style="padding:12px 15px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.06); gap:10px; flex-wrap:wrap">
+                    <div style="font-size:15px; font-weight:700">📜 运行日志</div>
+                    <button class="btn btn-secondary" onclick="refreshActiveMiningLogs()" style="padding:4px 10px; font-size:12px">🔄 刷新日志</button>
+                </div>
+                <div id="activeMiningConsole" class="log-panel" style="display:block; height:220px; background:#000; font-size:12px; color:#cbd5e0; white-space:pre-wrap; word-break:break-word; padding:10px; overflow:auto; max-width:100%">
+等待启动主动获客...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

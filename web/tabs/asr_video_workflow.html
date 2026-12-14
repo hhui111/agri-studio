@@ -1,0 +1,262 @@
+<div class="tab-content active" id="asrVideoWorkflowContent">
+    <div style="margin-bottom:20px; padding:15px; background:rgba(34,211,238,0.05); border-radius:12px; border:1px solid rgba(34,211,238,0.1)">
+        <p style="color:var(--accent2); font-weight:600; margin-bottom:4px">🎬 模式：ASR 智能口播策划 + Grok 自动素材生成</p>
+        <p style="color:var(--dim); font-size:13px">流程：ASR/主题文本 → 生成 N 条高密度口播与 4 分镜 → Grok 自动生图、图生视频 → 前往「④ 成片发布」合成。六账号日更的 36 分镜槽在 ① 高级面板。</p>
+    </div>
+
+    <!-- Step 1: Input from Exposure or paste -->
+    <div class="step active" id="asrStep1">
+        <div class="step-header">
+            <div class="step-num">1</div>
+            <div class="step-title">输入 ASR / 政策 / 文章文本</div>
+            <button class="btn btn-secondary" onclick="loadExposureAsrList()" style="font-size:12px; padding:6px 12px; height:32px">🔄 刷新列表</button>
+        </div>
+        <div class="step-body">
+            <div style="margin-bottom:15px;">
+                <label style="color:var(--dim); font-size:13px; margin-bottom:8px; display:block">方式一 · 从近期监控 ASR 记录中选择（按视频真实发布时间倒序）：</label>
+                <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap">
+                    <select id="asrCategoryFilter" style="flex:1; min-width:140px; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px" onchange="renderAsrOptions()">
+                        <option value="">全部分类</option>
+                    </select>
+                    <select id="asrPlatformFilter" style="flex:1; min-width:120px; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px" onchange="renderAsrOptions()">
+                        <option value="">全部平台</option>
+                        <option value="抖音">抖音</option>
+                        <option value="视频号">视频号</option>
+                    </select>
+                </div>
+                <select id="exposureAsrSelect" style="width:100%; padding:8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; margin-bottom:10px" onchange="onSelectExposureAsr()">
+                    <option value="">-- 请选择 --</option>
+                </select>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px">
+                <label style="color:var(--dim); font-size:13px">方式二 · 直接粘贴文本（ASR / 政策全文 / 新闻 / 一句主题关键词都可以）：</label>
+                <textarea id="asrInputText" rows="6" placeholder="粘贴大段文本，或者只写一句主题如「水稻晒种催芽技巧」..." style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); background:rgba(0,0,0,0.2); color:var(--text); resize:vertical"></textarea>
+
+                <!-- 🛤️ 生成路径（必须先选，再生成对应提示词）辉哥 2026-07-24 -->
+                <div style="padding:12px; border-radius:10px; border:1px solid rgba(34,211,238,0.28); background:linear-gradient(135deg,rgba(16,185,129,0.06),rgba(34,211,238,0.05))">
+                    <div style="font-weight:700; color:var(--text); font-size:13px; margin-bottom:8px">🛤️ 先选生成路径（决定后面生成哪种提示词/素材）</div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px; font-size:12px">
+                        <label id="genPathCardA" style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; padding:10px; border-radius:8px; border:1px solid rgba(52,211,153,0.75); background:rgba(16,185,129,0.12)">
+                            <input type="radio" name="asrGenPath" value="grok_only" checked onchange="onAsrGenPathChange()" style="margin-top:2px; accent-color:#34d399">
+                            <div><div style="color:var(--text); font-weight:700">A · Grok 全自动 <span style="color:#34d399">（推荐）</span></div><div style="color:var(--dim); margin-top:3px">先生成 4 张分镜图 → 再图生视频。生成「生图+运镜」提示词。</div></div>
+                        </label>
+                        <label id="genPathCardB" style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; padding:10px; border-radius:8px; border:1px solid var(--border); background:rgba(255,255,255,0.025)">
+                            <input type="radio" name="asrGenPath" value="comfy_grok" onchange="onAsrGenPathChange()" style="margin-top:2px; accent-color:#22d3ee">
+                            <div><div style="color:var(--text); font-weight:700">B · Grok 直接文生视频</div><div style="color:var(--dim); margin-top:3px">跳过生图，直接文生 3 段视频。生成「纯文生视频」提示词。</div></div>
+                        </label>
+                        <label id="genPathCardC" style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; padding:10px; border-radius:8px; border:1px solid var(--border); background:rgba(255,255,255,0.025)">
+                            <input type="radio" name="asrGenPath" value="grok_digital_human" onchange="onAsrGenPathChange()" style="margin-top:2px; accent-color:#a78bfa">
+                            <div><div style="color:var(--text); font-weight:700">C · 主播实景口播 <span style="color:#a78bfa">（新）</span></div><div style="color:var(--dim); margin-top:3px">用真实场地图+主播三视图，按口播文案生成实景介绍视频。<b style="color:#c4b5fd">不生成 AI 分镜提示词</b>。</div></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+                    <div style="display:flex; align-items:center; gap:8px; color:var(--dim); font-size:12px">
+                        <span>视频数量：</span>
+                        <select id="asrVideoCount" style="padding:4px 8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:4px">
+                            <option value="1">1 个</option>
+                            <option value="2">2 个</option>
+                            <option value="3" selected>3 个</option>
+                            <option value="4">4 个</option>
+                            <option value="5">5 个</option>
+                            <option value="6">6 个</option>
+                        </select>
+                        <span style="color:var(--dim2); font-size:11px; margin-left:8px">（每个视频 4 分镜，视频越多耗时越长）</span>
+                    </div>
+                    <button class="btn btn-primary" id="btnGenAsrScript" onclick="generateAsrScript()">✨ 按所选路径生成分镜与提示词</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2: Generated Scripts & Prompts (手动流工作台) -->
+    <div class="step locked" id="asrStep2">
+        <div class="step-header">
+            <div class="step-num">2</div>
+            <div class="step-title">分镜文案与提示词工作台（可编辑 · 一键复制）</div>
+        </div>
+        <div class="step-body">
+            <div id="asrGenLoading" style="display:none; color:var(--warn); margin-bottom:15px">⏳ 正在调用大模型重写文案，提取分镜画面...</div>
+            <div id="asrScriptArea" style="display:none">
+                <!-- Video selector tabs (动态生成) -->
+                <div id="asrStep2Tabs" style="display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap"></div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:15px">
+                    <div>
+                        <div class="label" style="display:flex; justify-content:space-between; align-items:center">
+                            <span>📌 视频标题</span>
+                            <button class="btn btn-secondary" onclick="copyFieldById('newVideoTitle')" style="font-size:11px; padding:2px 8px; height:22px">📋 复制</button>
+                        </div>
+                        <input type="text" id="newVideoTitle" style="width:100%; padding:8px; background:var(--bg); border:1px solid var(--border); border-radius:6px; color:var(--text); font-weight:bold" oninput="syncCurrentVideoField('title', this.value)">
+                    </div>
+                    <div>
+                        <div class="label" style="display:flex; justify-content:space-between; align-items:center">
+                            <span>🏷️ 视频话题</span>
+                            <button class="btn btn-secondary" onclick="copyFieldById('newVideoHashtags')" style="font-size:11px; padding:2px 8px; height:22px">📋 复制</button>
+                        </div>
+                        <input type="text" id="newVideoHashtags" style="width:100%; padding:8px; background:var(--bg); border:1px solid var(--border); border-radius:6px; color:var(--accent)" oninput="syncCurrentVideoField('hashtags_raw', this.value)">
+                    </div>
+                </div>
+
+                <div class="label" style="display:flex; justify-content:space-between; align-items:center">
+                    <span>📝 口播文案（可编辑）</span>
+                    <button class="btn btn-secondary" onclick="copyFieldById('newVoiceoverText')" style="font-size:11px; padding:2px 8px; height:22px">📋 复制</button>
+                </div>
+                <textarea id="newVoiceoverText" rows="5" style="width:100%; margin-bottom:15px; padding:8px; background:var(--bg); border:1px solid var(--border); border-radius:6px; color:var(--text)" oninput="syncCurrentVideoField('voiceover_text', this.value)"></textarea>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+                    <div class="label" style="margin:0">🎨 分镜提示词（4 分镜 · 图片 + 视频运镜）</div>
+                    <button class="btn btn-primary" onclick="copyCurrentVideoAll()" style="font-size:11px; padding:4px 12px; height:26px">📋 复制该视频全部</button>
+                </div>
+                <div id="asrPromptsList" style="display:grid; gap:10px; margin-bottom:15px"></div>
+
+                <div style="margin-bottom: 15px; padding: 12px; background: rgba(34,211,238,0.06); border: 1px solid rgba(34,211,238,0.2); border-radius: 8px;">
+                    <div style="color:var(--dim); font-size:12px; margin-bottom:8px">📎 手动出图 / 生视频 参考（把上面的 prompt 复制到这些平台）：</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:12px;">
+                        <a href="https://grok.com/imagine" target="_blank" style="color:var(--accent); text-decoration:none; padding:4px 10px; background:rgba(34,211,238,0.08); border-radius:4px; border:1px solid rgba(34,211,238,0.2)">🔗 Grok Imagine</a>
+                        <a href="https://jimeng.jianying.com/" target="_blank" style="color:var(--accent); text-decoration:none; padding:4px 10px; background:rgba(34,211,238,0.08); border-radius:4px; border:1px solid rgba(34,211,238,0.2)">🔗 即梦</a>
+                        <a href="https://www.doubao.com/chat/create-image" target="_blank" style="color:var(--accent); text-decoration:none; padding:4px 10px; background:rgba(34,211,238,0.08); border-radius:4px; border:1px solid rgba(34,211,238,0.2)">🔗 豆包图片</a>
+                        <a href="https://klingai.com/" target="_blank" style="color:var(--accent); text-decoration:none; padding:4px 10px; background:rgba(34,211,238,0.08); border-radius:4px; border:1px solid rgba(34,211,238,0.2)">🔗 可灵</a>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px">
+                    <button class="btn btn-secondary" onclick="exportAsrExcel()">📊 导出全部到 Excel（离线保存）</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2.5: 真实性 & 科学性硬审证（Step 2 与 导入混剪 之间的门禁） -->
+    <div class="step locked" id="asrStepVerify">
+        <div class="step-header">
+            <div class="step-num">2.5</div>
+            <div class="step-title">🔬 真实性 & 科学性审证（未通过不得导入混剪）</div>
+            <button class="btn btn-primary" id="btnVerifyAsr" onclick="verifyAsrScripts()" style="font-size:12px; padding:6px 12px; height:32px">🧪 一键审证</button>
+        </div>
+        <div class="step-body">
+            <!-- 🧠 自主进化 badge -->
+            <div id="asrEvolutionBar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:8px 12px; background:rgba(147,51,234,0.08); border:1px solid rgba(147,51,234,0.25); border-radius:6px; font-size:12px">
+                <div style="color:var(--dim)">
+                    🧠 <b>自主进化</b>：<span id="evoRejects">0</span> 条反面 · <span id="evoPasses">0</span> 条正面 · <span id="evoLessonsHint">未积累避雷通则</span>
+                </div>
+                <div style="display:flex; gap:6px">
+                    <button class="btn btn-secondary" onclick="showEvolutionLessons()" style="font-size:11px; padding:2px 8px; height:22px">📖 查看通则</button>
+                    <button class="btn btn-secondary" onclick="refreshEvolutionLessons()" style="font-size:11px; padding:2px 8px; height:22px" title="用最新 reject 案例重炼避雷通则">🔄 立即重炼</button>
+                </div>
+            </div>
+            <div style="color:var(--dim); font-size:12px; margin-bottom:10px">
+                对 Step 2 里编辑后的每集口播，做「真实性 · 科学性 · 合规」逐集稽核。
+                <b style="color:#f87171">reject 直接拦截</b>，
+                <b style="color:#f59e0b">warn 需二次确认</b>，
+                <b style="color:#22c55e">pass 可直接导入</b>。
+                可一键采用 AI 修订版覆盖回 Step 2 的口播文案。
+            </div>
+
+            <!-- 🔁 自动闭环开关 -->
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px; padding:8px 12px; background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.2); border-radius:6px; font-size:12px">
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--text)">
+                    <input type="checkbox" id="asrAutoLoopEnabled" checked>
+                    🔁 <b>自动闭环审证</b>：reject 自动采纳修订版并重审
+                </label>
+                <span style="color:var(--dim)">最多</span>
+                <input type="number" id="asrAutoLoopMaxRounds" value="3" min="1" max="6" style="width:50px; padding:2px 4px; background:var(--bg); border:1px solid var(--border); border-radius:4px; color:var(--text); text-align:center">
+                <span style="color:var(--dim)">轮 · 达上限仍失败则人工介入</span>
+                <div id="asrAutoLoopLog" style="flex:1; text-align:right; color:var(--dim); font-family:monospace; font-size:11px"></div>
+            </div>
+
+            <div id="asrVerifySummary" style="margin-bottom:10px; font-size:12px; color:var(--dim)">
+                尚未审证。点击右上「🧪 一键审证」开始。
+            </div>
+            <div id="asrVerifyCards" style="display:grid; gap:10px"></div>
+
+            <div id="asrSourcingArea" style="display:none; margin-top:16px; padding-top:12px; border-top:1px dashed var(--border)">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                    <div style="color:var(--accent2); font-weight:600">📚 溯源检索（审证通过项：政策/知识点/数据 来源核实）</div>
+                    <button class="btn btn-secondary" id="btnSourcingAsr" onclick="sourcingAsrScripts()" style="font-size:12px; padding:4px 12px; height:26px">🔎 一键溯源</button>
+                </div>
+                <div id="asrSourcingSummary" style="font-size:12px; color:var(--dim); margin-bottom:8px">
+                    等待触发。审证通过（pass/warn）后可点右侧「🔎 一键溯源」拉取来源与依据。
+                </div>
+                <div id="asrSourcingCards" style="display:grid; gap:10px"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3 独立操作条：素材目录 & 前往手工出片（永不灰锁） -->
+    <div class="step active" id="asrStepMaterial" style="display:block">
+        <div class="step-header">
+            <div class="step-num">3</div>
+            <div class="step-title">📦 素材操作台（永远可用）</div>
+        </div>
+        <div class="step-body">
+            <div style="color:var(--dim); font-size:12px; margin-bottom:14px">
+                选择自动生成路径后直接启动；路径 A 已打通并设为默认。建议第一次只生成 1 条视频验证效果。
+            </div>
+
+            <div id="asrAutoPipelinePanel" style="padding:16px; margin-bottom:14px; border-radius:12px; border:1px solid rgba(34,211,238,0.32); background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(34,211,238,0.07))">
+                <!-- 路径已在 Step1 定好，这里只读展示当前路径，不再重复选择（辉哥 2026-07-24）。
+                     隐藏的 radio 仅供 triggerMediaGeneration / togglePipelineHint 读取当前路径值，与 Step1 保持同步。 -->
+                <div style="display:none">
+                    <label id="pipelineGrokCard"><input type="radio" name="pipelineMode" value="grok_only" checked></label>
+                    <label id="pipelineComfyCard"><input type="radio" name="pipelineMode" value="comfy_grok"></label>
+                    <label id="pipelineDigitalHumanCard"><input type="radio" name="pipelineMode" value="grok_digital_human"></label>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:4px">
+                    <div style="font-weight:700; color:var(--text)">🛤️ 当前生成路径</div>
+                    <span id="asrStep3PathBadge" style="padding:3px 9px; border-radius:999px; font-size:11px; color:#6ee7b7; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.3)">A · Grok 全自动</span>
+                </div>
+                <div id="asrStep3PathDesc" style="color:var(--dim); font-size:12px; margin-bottom:6px">Grok 文生图 → 720P/10秒图生视频。</div>
+                <div style="color:var(--dim2); font-size:11px; margin-bottom:8px">路径在第 1 步已选定；如需更换，请回到第 1 步重新选择并生成。</div>
+                <div id="avatarSceneConfigRow" style="margin-top:12px; padding:12px; border-radius:8px; border:1px dashed rgba(167,139,250,0.5); background:rgba(139,92,246,0.06); display:none">
+                    <div style="font-size:13px; font-weight:700; color:#c4b5fd; margin-bottom:10px">🎬 主播实景口播 · 参考图设置（Grok 一次最多 7 张）</div>
+                    <div style="display:flex; flex-direction:column; gap:12px">
+                        <div>
+                            <div style="font-size:12px; color:var(--text); margin-bottom:6px">① 实景场地图（可多张，真实农业场地照片）</div>
+                            <input type="file" id="avatarSceneImages" accept="image/*" multiple onchange="onAvatarSceneImagesPicked()" style="font-size:12px; color:var(--dim)">
+                            <div id="avatarSceneImagesPreview" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px"></div>
+                        </div>
+                        <div>
+                            <div style="font-size:12px; color:var(--text); margin-bottom:6px">② 选择主播（三视图形象，来自素材库）</div>
+                            <select id="avatarSceneAvatar" style="width:100%; max-width:320px; padding:7px 10px; font-size:13px; border-radius:6px; background:var(--bg); border:1px solid var(--border); color:var(--text)">
+                                <option value="">加载中...</option>
+                            </select>
+                            <div style="font-size:11px; color:var(--dim); margin-top:5px">主播若有多视图，命名 &lt;主播&gt;_v2 / _side / _back 放同目录，会自动一起上传。</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="comfyModeConfigRow" style="display:none"></div>
+                <button class="btn btn-primary" id="btnTriggerMedia" onclick="triggerMediaGeneration()" style="width:100%; margin-top:12px; padding:12px 18px; font-size:14px; font-weight:700; background:linear-gradient(135deg,#22c55e,#06b6d4)">🚀 按所选路径一键生成全部图片和视频</button>
+            </div>
+
+            <div style="color:var(--dim); font-size:12px; margin:4px 0 10px">已有素材或需要离线处理时，可直接使用下面两个入口：</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+                <button class="btn btn-secondary" onclick="openAsrFolder()">📁 打开素材目录</button>
+                <button class="btn btn-primary" onclick="goToFastMixWithAsrJob()">🚀 素材就绪，前往「④ 成片发布」自动带入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3.5: Media Generation Status (自动化流程用；手动流可忽略) -->
+    <div class="step locked" id="asrStep3">
+        <div class="step-header">
+            <div class="step-num">3.5</div>
+            <div class="step-title">Grok 自动生成进度</div>
+            <button class="btn btn-secondary" onclick="checkMediaStatus()" style="font-size:12px; padding:6px 12px; height:32px">🔄 刷新状态</button>
+            <button class="btn btn-secondary" onclick="asrRunVisionQA()" style="font-size:12px; padding:6px 12px; height:32px; margin-left:6px; border-color:rgba(139,92,246,.4); color:#a78bfa" title="随机抽 6 张 scene_XX_selected.jpg 调 vision 审计模型，输出打分与违规提示">👁️ Vision 帧检</button>
+        </div>
+        <div class="step-body">
+            <div id="mediaGenStatusLog" style="background:#0f172a; border:1px solid #334155; padding:12px; border-radius:8px; font-family:monospace; font-size:12px; color:#94a3b8; height:100px; overflow-y:auto; margin-bottom:15px">
+                等待任务启动...
+            </div>
+            <div id="asrVisionQAResult" style="display:none; background:rgba(139,92,246,0.06); border:1px solid rgba(139,92,246,0.3); padding:10px 12px; border-radius:8px; font-size:12px; color:var(--text); margin-bottom:12px"></div>
+
+            <!-- Video selector tabs for preview (动态生成) -->
+            <div id="asrStep3Tabs" style="display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap"></div>
+
+            <div class="label">🎥 分镜生成对照（左图右镜，一键复制）</div>
+            <div id="asrMediaPreviews" style="display:grid; gap:15px; margin-bottom:15px"></div>
+        </div>
+    </div>
+</div>

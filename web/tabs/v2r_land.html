@@ -1,0 +1,110 @@
+<div id="v2r-land" class="tab-content">
+    <div style="margin-bottom:20px; padding:15px; background:rgba(34,197,94,0.08); border-radius:12px; border:1px solid rgba(34,197,94,0.2)">
+        <p style="color:#22c55e; font-weight:600; margin-bottom:4px">🌾 模式：V2R 土地直联与成交全流程工作台 (吸收自 8900 商业闭环)</p>
+        <p style="color:var(--dim); font-size:13px">包含：<b>双轨真实地块档案（求真+筑梦）</b> + <b>需求线索与四阶状态机</b> + <b>人工核对收款与直联权益防泄密门禁</b> + <b>小程序公开交付包导出</b>。严控线下防飞单与合规交易留痕。</p>
+    </div>
+
+    <!-- 顶部四项核心经营指标卡 -->
+    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:15px; margin-bottom:20px">
+        <div class="step active" style="margin:0; padding:15px; text-align:center">
+            <div style="font-size:11px; color:var(--dim); margin-bottom:4px">真实建档地块</div>
+            <div style="font-size:24px; font-weight:700; color:#38bdf8" id="v2rMetricProps">0</div>
+            <div style="font-size:11px; color:var(--dim); margin-top:2px">宗地 (双轨验真)</div>
+        </div>
+        <div class="step active" style="margin:0; padding:15px; text-align:center">
+            <div style="font-size:11px; color:var(--dim); margin-bottom:4px">需求意向线索</div>
+            <div style="font-size:24px; font-weight:700; color:#4ade80" id="v2rMetricLeads">0</div>
+            <div style="font-size:11px; color:var(--dim); margin-top:2px">条有效买家/老乡</div>
+        </div>
+        <div class="step active" style="margin:0; padding:15px; text-align:center">
+            <div style="font-size:11px; color:var(--dim); margin-bottom:4px">已核款服务订单</div>
+            <div style="font-size:24px; font-weight:700; color:#f59e0b" id="v2rMetricOrders">0</div>
+            <div style="font-size:11px; color:var(--dim); margin-top:2px">笔人工实收留痕</div>
+        </div>
+        <div class="step active" style="margin:0; padding:15px; text-align:center">
+            <div style="font-size:11px; color:var(--dim); margin-bottom:4px">有效直联权益</div>
+            <div style="font-size:24px; font-weight:700; color:#a78bfa" id="v2rMetricEntitlements">0</div>
+            <div style="font-size:11px; color:var(--dim); margin-top:2px">份未过期授权</div>
+        </div>
+    </div>
+
+    <!-- 导航切换栏 -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px">
+        <div style="display:flex; gap:10px" id="v2rNavButtons">
+            <button class="btn btn-secondary active" onclick="switchV2RView('properties')" id="btnV2RNavProps" style="background:rgba(16,185,129,0.15); color:#10b981; font-weight:700">📋 地块档案与求真证据</button>
+            <button class="btn btn-secondary" onclick="switchV2RView('leads_orders')" id="btnV2RNavLeads">🤝 需求线索与成交订单</button>
+            <button class="btn btn-secondary" onclick="switchV2RView('dreams')" id="btnV2RNavDreams">✨ 筑梦方案与 1:1 激活</button>
+        </div>
+        <div style="display:flex; gap:8px">
+            <button class="btn btn-primary" onclick="openCreatePropertyModal()" style="background:linear-gradient(135deg,#059669,#10b981); padding:6px 14px; font-size:12px">＋ 新建真实地块草稿</button>
+            <button class="btn btn-secondary" onclick="refreshV2RData()" style="padding:6px 12px; font-size:12px">🔄 刷新台账</button>
+        </div>
+    </div>
+
+    <!-- 视图 1：地块档案列表与证据复核 -->
+    <div id="v2rViewProperties" class="v2r-subview">
+        <div id="v2rPropertyList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap:15px">
+            <!-- 动态渲染地块卡片 -->
+            <div style="padding:20px; text-align:center; color:var(--dim)">正在加载地块台账...</div>
+        </div>
+    </div>
+
+    <!-- 视图 2：需求线索、订单与直联权益防泄密 -->
+    <div id="v2rViewLeadsOrders" class="v2r-subview" style="display:none">
+        <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:20px; align-items:start">
+            <!-- 左侧：需求线索流水与四阶状态 -->
+            <div class="step active" style="margin:0; padding:15px">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:8px">
+                    <span style="font-weight:700; color:#4ade80">🎯 意向需求线索 (Lead Lifecycle)</span>
+                    <button class="btn btn-secondary" onclick="openCreateLeadModal()" style="padding:3px 8px; font-size:11px">＋ 登记新线索</button>
+                </div>
+                <div id="v2rLeadsContainer" style="display:flex; flex-direction:column; gap:8px; max-height:550px; overflow-y:auto">
+                    <div style="padding:15px; text-align:center; color:var(--dim)">暂无线索数据</div>
+                </div>
+            </div>
+
+            <!-- 右侧：服务订单与直联权益门禁 -->
+            <div style="display:flex; flex-direction:column; gap:15px">
+                <div class="step active" style="margin:0; padding:15px">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:8px">
+                        <span style="font-weight:700; color:#f59e0b">💰 会员/咨询订单 (人工核款流水)</span>
+                        <button class="btn btn-secondary" onclick="openCreateOrderModal()" style="padding:3px 8px; font-size:11px">＋ 登记订单</button>
+                    </div>
+                    <div id="v2rOrdersContainer" style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto">
+                        <div style="padding:15px; text-align:center; color:var(--dim)">暂无订单记录</div>
+                    </div>
+                </div>
+
+                <!-- 直联防泄密门禁卡片 -->
+                <div class="step active" style="margin:0; padding:15px; background:rgba(167,139,250,0.05); border:1px solid rgba(167,139,250,0.2)">
+                    <div style="font-weight:700; color:#a78bfa; margin-bottom:8px; display:flex; justify-content:space-between">
+                        <span>🔒 业主直联防泄密门禁 (Access Gate)</span>
+                        <span style="font-size:11px; color:#10b981">仅限 Paid 订单核验</span>
+                    </div>
+                    <p style="font-size:11px; color:var(--dim); line-height:1.5; margin-bottom:10px">只有确认收款（状态为已核对收款）且在有效期内的订单，才允许调取业主真实手机与证件原件，杜绝跳单与未经授权泄露。</p>
+                    <div style="display:flex; gap:8px">
+                        <input id="inputAccessOrderId" type="text" placeholder="输入订单编号 (如 ord_...)" style="flex:2; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:6px 10px; color:#fff; font-size:12px">
+                        <button class="btn btn-primary" onclick="verifyOrderAccess()" style="flex:1; background:#a78bfa; color:#0f172a; font-weight:700; font-size:12px">🔑 核验直联权益</button>
+                    </div>
+                    <div id="v2rAccessResult" style="margin-top:10px; font-size:12px; display:none"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视图 3：筑梦方案与 1:1 空间激活 -->
+    <div id="v2rViewDreams" class="v2r-subview" style="display:none">
+        <div id="v2rDreamsList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap:15px">
+            <!-- 动态渲染筑梦卡片 -->
+        </div>
+    </div>
+
+    <!-- 模态弹窗注入容器 -->
+    <dialog id="v2rModalDialog" style="background:#1e293b; color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:20px; width:540px; max-width:90vw; box-shadow:0 25px 50px -12px rgba(0,0,0,0.7)">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:8px">
+            <span id="v2rModalTitle" style="font-weight:700; font-size:16px; color:#22c55e">弹窗标题</span>
+            <button onclick="document.getElementById('v2rModalDialog').close()" style="background:none; border:none; color:var(--dim); font-size:16px; cursor:pointer">✕</button>
+        </div>
+        <div id="v2rModalBody" style="font-size:13px"></div>
+    </dialog>
+</div>

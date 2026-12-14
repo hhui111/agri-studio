@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四社媒只读巡检 · Jack 外贸出海部</title>
+<style>
+:root{
+  --bg:#070d18; --panel:rgba(13,22,38,.86); --line:rgba(125,211,252,.16);
+  --txt:#e6f1fb; --sub:#8297ac; --cyan:#22d3ee; --blue:#38bdf8;
+  --green:#4ade80; --amber:#fbbf24; --red:#fb7185; --purple:#c084fc;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#eef3ef;--panel:#fff;--line:#d7e2d9;--txt:#13202b;--sub:#5c6b63;--cyan:#0e7490;--blue:#0284c7;--green:#15803d;--amber:#b45309;--red:#e11d48;--pur:#7e22ce;--purple:#7e22ce}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.55 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;padding:14px}
+h1{font-size:16px;margin:0}.eyebrow{font-size:10px;letter-spacing:.14em;color:var(--cyan);font-weight:800}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.dot.ok{background:var(--green);box-shadow:0 0 0 4px rgba(74,222,128,.12)}.dot.dead{background:var(--red);box-shadow:0 0 0 4px rgba(251,113,133,.12)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:9px;margin-bottom:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;line-height:1.1}.kpi span{font-size:10px;color:var(--sub);letter-spacing:.05em}
+.kpi.hot b{color:var(--red)}.kpi.ind b{color:var(--cyan)}.kpi.bad b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.plat{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.plat.dead{border-color:rgba(251,113,133,.55)}
+.plat-h{display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.plat-h .nm{font-weight:800;font-size:14px}.plat-h .id{font-size:11px;color:var(--sub)}
+.plat-b{padding:11px 14px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.chip{font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(125,211,252,.08);border:1px solid var(--line);color:var(--sub)}
+.item{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:11.5px;align-items:flex-start}
+.item:last-child{border-bottom:0}
+.tag{flex:0 0 54px;font-size:9.5px;font-weight:800;text-align:center;padding:2px 0;border-radius:6px;height:fit-content}
+.tag.hot{background:rgba(251,113,133,.16);color:var(--red)}.tag.industry{background:rgba(34,211,238,.12);color:var(--cyan)}
+.tag.junk{background:rgba(148,163,184,.14);color:var(--sub)}.tag.neutral,.tag.noise{background:rgba(148,163,184,.1);color:var(--sub)}
+.item .body{min-width:0}.item .who{font-weight:700}.item .tx{color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item.new:after{content:"NEW";font-size:8.5px;background:var(--amber);color:#1a1300;padding:1px 5px;border-radius:5px;margin-left:6px;font-weight:900;vertical-align:middle}
+.shots{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 12px}
+.shots a{font-size:10px;color:var(--blue);text-decoration:none;border:1px solid var(--line);padding:3px 8px;border-radius:7px}
+.shots a:hover{border-color:var(--cyan)}
+.muted{color:var(--sub);font-size:11px}
+.empty{padding:18px 14px;color:var(--sub);font-size:11px;text-align:center}
+.redbox{background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.4);color:#fda4af;border-radius:10px;padding:10px 13px;font-size:12px;margin-bottom:11px}
+.foot{margin-top:12px;font-size:10.5px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+details.sum{margin:6px 0 2px}summary{cursor:pointer;font-size:10.5px;color:var(--sub)}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <div class="eyebrow">JACK · READ-ONLY SOCIAL RADAR</div>
+    <h1>🤖 四社媒自动巡检 <span class="badge">🔒 全程只读 · 不通过/不删除/不回复</span></h1>
+  </div>
+  <span class="badge" id="updated">读取中…</span>
+  <span class="badge">⏰ 每日 08:30 自动 · launchd</span>
+</div>
+
+<div id="deadBanner"></div>
+<div class="kpis">
+  <div class="kpi hot"><b id="kHot">–</b><span>新增高意向（询价/私信）</span></div>
+  <div class="kpi ind"><b id="kInd">–</b><span>新增行业线索（液冷/数据中心圈）</span></div>
+  <div class="kpi"><b id="kItems">–</b><span>本轮抓取互动总条数</span></div>
+  <div class="kpi bad"><b id="kSess">–</b><span>登录态失效平台（需重登）</span></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="foot">
+  <span>证据：每条线索附平台原文与截图存档（08_自动化/social_patrol/screenshots）。高意向/会话失效自动写台账 + macOS 通知。</span>
+  <span id="hist"></span>
+</div>
+
+<script>
+const PLAT_META = {
+  facebook:['📘','Facebook'], linkedin:['💼','LinkedIn'], x:['🐦','X (@YulinghuiUQD)'], tiktok:['🎵','TikTok 企业号']
+};
+const GRADE_LABEL = {hot:'高意向',industry:'行业',junk:'垃圾',neutral:'一般',noise:'噪声'};
+const esc = s => (s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function load(){
+  try{
+    const r = await fetch('/api/foreign-trade/social-patrol/report',{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d = await r.json();
+    render(d);
+  }catch(e){
+    document.getElementById('updated').textContent = '报告读取失败：'+e.message+'（先跑一次巡检）';
+  }
+  try{
+    const h = await (await fetch('/api/foreign-trade/social-patrol/history',{cache:'no-store'})).json();
+    if(h.files && h.files.length){
+      document.getElementById('hist').textContent = '历史报告 '+h.files.length+' 份，最早 '+h.files[h.files.length-1].stamp;
+    }
+  }catch(e){}
+}
+function render(d){
+  document.getElementById('updated').textContent = '🕐 末次巡检 ' + (d.generated_at||'?').replace('T',' ').slice(0,16) + ' (UTC+8)';
+  const t = d.totals||{};
+  kHot.textContent = t.new_hot ?? 0; kInd.textContent = t.new_industry ?? 0;
+  kSess.textContent = t.platforms_session_bad ?? 0;
+  let totalItems = 0;
+  const grid = document.getElementById('grid'); grid.innerHTML='';
+  let deadHtml='';
+  Object.keys(PLAT_META).forEach(name=>{
+    const pl = (d.platforms||{})[name];
+    const [icon,label]=PLAT_META[name];
+    const card=document.createElement('div'); card.className='plat';
+    if(!pl){
+      card.innerHTML=`<div class="plat-h"><span class="dot dead"></span><span class="nm">${icon} ${label}</span></div><div class="empty">本轮无数据（脚本未跑到该平台）</div>`;
+      grid.appendChild(card); return;
+    }
+    if(!pl.session_valid){
+      card.classList.add('dead');
+      card.innerHTML=`<div class="plat-h"><span class="dot dead"></span><span class="nm">${icon} ${label}</span>
+        <span class="badge" style="color:var(--red);border-color:rgba(251,113,133,.5)">🔴 登录态失效</span></div>
+        <div class="plat-b"><div class="redbox">原因：${esc(pl.error||'unknown')}。已自动停止该平台只读动作——请辉哥在浏览器亲自重登后重导 storageState，脚本不碰密码/验证码。</div></div>`;
+      grid.appendChild(card); return;
+    }
+    totalItems += (pl.items||[]).length;
+    const checks = Object.entries(pl.checks||{}).map(([k,v])=>`<span class="chip">${esc(k)}: <b>${esc(String(v))}</b></span>`).join('');
+    const groups={hot:[],industry:[],junk:[],neutral:[],noise:[]};
+    (pl.items||[]).forEach(it=>(groups[it.grade]||groups.neutral).push(it));
+    const itemHtml = g => g.map(it=>`
+      <div class="item ${it.is_new?'new':''}">
+        <span class="tag ${it.grade}">${GRADE_LABEL[it.grade]||it.grade}</span>
+        <span class="body">${it.who?`<span class="who">${esc(it.who)}</span><br>`:''}<span class="tx">${esc(it.text)}</span></span>
+      </div>`).join('');
+    const shotsHtml = (pl.screenshots||[]).map(s=>{
+      const bn = s.split('/').pop();
+      return `<a href="/ft-patrol-shot/${encodeURIComponent(bn)}" target="_blank">📷 ${bn.split('_').slice(2).join('_').replace('.png','')}</a>`;
+    }).join('');
+    card.innerHTML=`
+      <div class="plat-h"><span class="dot ok"></span><span class="nm">${icon} ${label}</span>
+        <span class="id" style="margin-left:auto">${esc(pl.identity||'')}</span></div>
+      <div class="plat-b">
+        <div class="checks">${checks}</div>
+        ${groups.hot.length?`<div>${itemHtml(groups.hot)}</div>`:''}
+        ${groups.industry.length?`<details class="sum" ${groups.hot.length?'':'open'}><summary>🏭 行业线索 ${groups.industry.length} 条（NEW ${groups.industry.filter(x=>x.is_new).length}）</summary>${itemHtml(groups.industry)}</details>`:''}
+        ${groups.junk.length?`<details class="sum"><summary>🚫 垃圾/营销 ${groups.junk.length} 条（只标记，不自动删）</summary>${itemHtml(groups.junk)}</details>`:''}
+        ${groups.neutral.length?`<details class="sum"><summary>一般互动 ${groups.neutral.length} 条</summary>${itemHtml(groups.neutral)}</details>`:''}
+        ${!pl.items||!pl.items.length?'<div class="empty">零互动 / 零待处理 ✅</div>':''}
+      </div>
+      ${shotsHtml?`<div class="shots">${shotsHtml}</div>`:''}`;
+    grid.appendChild(card);
+  });
+  kItems.textContent = totalItems;
+}
+load();
+setInterval(load, 300000);
+</script>
+</body>
+</html>

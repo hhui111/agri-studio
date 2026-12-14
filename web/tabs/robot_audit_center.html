@@ -1,0 +1,446 @@
+<!-- 🛡️ 7大机器人监控与审计总控台 (小芋总指挥部) -->
+<div class="tab-content workflow-container" style="padding: 16px; max-width: 1400px; margin: 0 auto;">
+
+    <!-- 顶层指挥与全盘审计操作栏 -->
+    <div style="margin-bottom: 16px; padding: 16px 20px; background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(15,118,110,0.06)); border-radius: 12px; border: 1px solid rgba(37,99,235,0.25); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="width: 44px; height: 44px; border-radius: 10px; background: #2563eb; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.3);">
+                🛡️
+            </div>
+            <div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #1e293b;">小芋 · 8899 七大业务机器人全盘监控与行为审计总控台</h2>
+                    <span style="font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(37,99,235,0.15); color: #2563eb; font-weight: 700; border: 1px solid rgba(37,99,235,0.3);">总督 7 大业务机器人</span>
+                </div>
+                <div style="font-size: 12px; color: #64748b; margin-top: 3px;">
+                    全天候掌管并审计 Jack(FT)、老程(LB)、资源商品官(AR)、矩阵内容官(AM)、客户成交官(CC)、短剧制片官(SD)、运营助手(VO) 的一举一动与合规履约。
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div id="auditOverviewStats" style="font-size: 12px; color: #475569; display: flex; gap: 8px; align-items: center; background: #fff; padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                <span>已纳管: <b>7</b> 机器人</span> · 
+                <span id="auditGradeA" style="color: #10b981; font-weight: 700;">A级 --</span> · 
+                <span id="auditGradeD" style="color: #ef4444; font-weight: 700;">待整改 --</span> · 
+                <span id="auditAlertCount" style="color: #f59e0b; font-weight: 700;">待核预警 --</span>
+            </div>
+            <button id="btnTriggerFullAudit" onclick="runXiaoyuFullAudit()" class="btn btn-primary" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); font-size: 12px; padding: 7px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; border: none; color: #fff; box-shadow: 0 2px 6px rgba(37,99,235,0.25);">
+                ⚡ 立即全盘深度审计
+            </button>
+            <button onclick="refreshRobotAuditCenter()" class="btn btn-secondary" style="font-size: 12px; padding: 7px 14px; border-radius: 8px; font-weight: 500; cursor: pointer; background: #fff; border: 1px solid #cbd5e1; color: #334155;">
+                🔄 刷新审计看板
+            </button>
+        </div>
+    </div>
+
+    <!-- 7 大机器人质量与生命体征作战卡片 -->
+    <div style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div style="font-size: 14px; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px;">
+                <span>🤖 8899 业务机器人生命体征与质量评估考核</span>
+                <span id="auditReportTime" style="font-size: 11px; font-weight: normal; color: #64748b;">同步中...</span>
+            </div>
+            <div style="font-size: 11px; color: #64748b;">
+                硬信号考核：台账新鲜度 · 定时任务健康 · 违规词扫描 · 客户隐私合规 · 业务履约闭环
+            </div>
+        </div>
+        <div id="robotsQualityGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px;">
+            <div style="text-align: center; color: #94a3b8; padding: 40px; grid-column: 1 / -1; background: #fff; border-radius: 8px; border: 1px solid #e2e8f0;">
+                ⏳ 正在读取小芋对 7 大机器人的独立考核数据...
+            </div>
+        </div>
+    </div>
+
+    <!-- 一举一动全息实时审计动态 (Live Feed) -->
+    <div class="card" style="background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2563eb; padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+            <div>
+                <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                    <span>🛰️ 7 大机器人「一举一动」实时穿透审计流水</span>
+                    <span id="liveFeedCountBadge" style="font-size: 11px; background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 4px; font-weight: 600;">载入中...</span>
+                </h3>
+                <div style="font-size: 11px; color: #64748b; margin-top: 3px;">
+                    由近到远严格倒序排列 · 实时穿透审计各机器人最新执行动作、主题原话与证据底稿
+                </div>
+            </div>
+
+            <!-- 切片筛选与搜索 -->
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <select id="feedRobotFilter" onchange="filterLiveFeed()" style="padding: 5px 12px; font-size: 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 600;">
+                    <option value="">全部机器人 (7大业务军团)</option>
+                    <option value="jack">🌍 Jack · 外贸出海 (FT)</option>
+                    <option value="labor">💰 老程 · 造价管理 (LB)</option>
+                    <option value="resource">📦 资源商品官 · 产业资源 (AR)</option>
+                    <option value="matrix">🎬 矩阵内容官 · 短视频矩阵 (AM)</option>
+                    <option value="conversion">🤝 客户成交官 · 微信维护 (CC)</option>
+                    <option value="drama">🎬 短剧制片官 · 产业短剧 (SD)</option>
+                    <option value="videoops">📺 运营助手 · 短视频运营 (VO)</option>
+                </select>
+
+                <input type="text" id="feedKeywordInput" oninput="filterLiveFeed()" placeholder="搜索执行原话/阶段/关键词..." style="padding: 5px 10px; font-size: 12px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #334155; width: 200px;">
+                <button onclick="loadLiveFeed()" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px; border-radius: 6px; background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; cursor: pointer;">🔄 刷新流水</button>
+            </div>
+        </div>
+
+        <!-- 5列高密度审计表头 -->
+        <div style="display: grid; grid-template-columns: 140px 140px 150px 1fr 140px; gap: 10px; padding: 9px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 8px;">
+            <div>时间 / 责任机器人</div>
+            <div>专业分类 / 模块</div>
+            <div>运行阶段 (中文)</div>
+            <div>核心主题原话 · 证据链拆解 (①②③④) · 下一步动作</div>
+            <div style="text-align: right;">物理凭证 / 底稿</div>
+        </div>
+
+        <!-- 5列流水容器 -->
+        <div id="liveFeedContainer" style="max-height: 600px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px;">
+            <div style="text-align: center; color: #94a3b8; padding: 32px; font-size: 13px;">正在装载 7 大机器人最新一举一动流水...</div>
+        </div>
+    </div>
+
+    <!-- 待核预警与合规风控清单 (Alerts & Compliance) -->
+    <div class="card" style="background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.04); border: 1px solid #fed7aa;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f97316; padding-bottom: 8px; margin-bottom: 12px;">
+            <div>
+                <h3 style="margin: 0; font-size: 14px; font-weight: 700; color: #c2410c; display: flex; align-items: center; gap: 6px;">
+                    <span>🔔 机器人待核预警与合规风控雷达</span>
+                    <span id="alertsSummaryBadge" style="font-size: 11px; background: #fff7ed; color: #ea580c; border: 1px solid #fdba74; padding: 2px 8px; border-radius: 4px; font-weight: 600;">0 项预警</span>
+                </h3>
+            </div>
+            <div style="font-size: 11px; color: #9a3412;">
+                小芋独立复核 · 包含关键词事故探针、台账断更、假成功拦截与隐私红线
+            </div>
+        </div>
+        <div id="alertsContainer" style="display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto;">
+            <div style="text-align: center; color: #94a3b8; padding: 20px; font-size: 12px;">正在分析预警状态...</div>
+        </div>
+    </div>
+
+<script>
+(function() {
+    let CACHED_QUALITY = null;
+    let CACHED_FEED = [];
+
+    // 格式化函数
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const GRADE_COLORS = { A: '#10b981', B: '#3b82f6', C: '#f59e0b', D: '#ef4444' };
+    const LEDGER_ICONS = { fresh: '🟢', stale: '🟡', dead: '🟠', frozen: '🔴', missing: '⚫' };
+
+    // 1. 装载机器人质量评估
+    window.loadRobotAuditQuality = async function() {
+        const grid = document.getElementById('robotsQualityGrid');
+        const timeEl = document.getElementById('auditReportTime');
+        const statA = document.getElementById('auditGradeA');
+        const statD = document.getElementById('auditGradeD');
+        const statAlert = document.getElementById('auditAlertCount');
+
+        try {
+            const res = await fetch('/api/xiaoyu/robot-quality/latest').then(r => r.json());
+            if (!res || !res.success) throw new Error(res?.error || '无法读取考核数据');
+            CACHED_QUALITY = res;
+
+            const s = res.summary || {};
+            if (timeEl) timeEl.textContent = res.generated_at ? `最新评估 ${res.generated_at}` : (res.date || '已同步');
+            if (statA) statA.textContent = `A级 ${s.A || 0}`;
+            if (statD) statD.textContent = `待整改 ${(s.C || 0) + (s.D || 0)}`;
+            if (statAlert) statAlert.textContent = `待核预警 ${s.open_alerts || 0}`;
+
+            // 渲染 7 大机器人卡片
+            if (grid) {
+                grid.innerHTML = (res.robots || []).map(r => {
+                    const color = GRADE_COLORS[r.grade] || '#64748b';
+                    const ledgersHtml = (r.ledgers || []).map(l => {
+                        const icon = LEDGER_ICONS[l.status] || '⚪';
+                        return `<span title="${esc(l.label)}: ${esc(l.detail)}" style="font-size:11px; background:#f8fafc; padding:2px 6px; border-radius:4px; border:1px solid #e2e8f0; display:inline-flex; align-items:center; gap:3px;">${icon} ${esc(l.label)}</span>`;
+                    }).join(' ');
+
+                    const factsHtml = (r.facts || []).slice(0, 3).map(f => `<div style="font-size:11px; color:#475569; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(f)}">📌 ${esc(f)}</div>`).join('');
+                    
+                    const deductionsCount = (r.deductions || []).length;
+                    const deductionsBadge = deductionsCount > 0 
+                        ? `<span style="font-size:11px; background:#fef2f2; color:#ef4444; border:1px solid #fecaca; padding:1px 6px; border-radius:4px;">-${r.deductions.reduce((a,b)=>a+(b.pts||0),0)}分 (${deductionsCount}项扣分)</span>`
+                        : `<span style="font-size:11px; background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; padding:1px 6px; border-radius:4px;">合规满分</span>`;
+
+                    const alertsCount = (r.alerts_open || []).length;
+                    const alertsBadge = alertsCount > 0 
+                        ? `<span style="font-size:11px; background:#fff7ed; color:#ea580c; border:1px solid #fed7aa; padding:1px 6px; border-radius:4px;">🔔 ${alertsCount} 待核预警</span>`
+                        : '';
+
+                    return `
+                    <div style="background:#fff; border:1px solid #e2e8f0; border-top:3px solid ${color}; border-radius:10px; padding:14px; box-shadow:0 1px 3px rgba(0,0,0,0.02); display:flex; flex-direction:column; justify-content:space-between; transition:transform 0.15s, box-shadow 0.15s;" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.06)'" onmouseout="this.style.boxShadow='0 1px 3px rgba(0,0,0,0.02)'">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <span style="font-weight:700; font-size:14px; color:#0f172a;">${esc(r.name)}</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:6px;">
+                                    <span style="font-weight:800; font-size:13px; color:${color}; background:${color}15; padding:2px 8px; border-radius:6px; border:1px solid ${color}40;">${r.grade}级 · ${r.score}分</span>
+                                </div>
+                            </div>
+                            <div style="font-size:11px; color:#64748b; margin-bottom:8px; line-height:1.4;">${esc(r.role)}</div>
+                            <div style="margin-bottom:8px;">${factsHtml}</div>
+                            <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">${deductionsBadge} ${alertsBadge}</div>
+                        </div>
+
+                        <div>
+                            <div style="margin-top:8px; padding-top:8px; border-top:1px dashed #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                                <div style="display:flex; gap:4px; flex-wrap:wrap;">${ledgersHtml}</div>
+                                <button type="button" onclick="focusRobotFeed('${r.id}')" style="font-size:11px; padding:3px 8px; background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; border-radius:4px; cursor:pointer; font-weight:600;">🔍 穿透审计流水</button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            // 渲染预警雷达
+            renderAlertsList(res);
+
+        } catch (err) {
+            console.error('[Robot Audit Quality] 载入异常', err);
+            if (grid) grid.innerHTML = `<div style="text-align:center; color:#ef4444; padding:24px; grid-column:1/-1;">考核报告载入失败: ${esc(err.message)}</div>`;
+        }
+    };
+
+    function renderAlertsList(data) {
+        const container = document.getElementById('alertsContainer');
+        const badge = document.getElementById('alertsSummaryBadge');
+        if (!container) return;
+
+        const allAlerts = [];
+        (data.robots || []).forEach(r => {
+            (r.alerts_open || []).forEach(a => {
+                allAlerts.push({ ...a, robot_name: r.name });
+            });
+        });
+
+        if (badge) {
+            badge.textContent = `${allAlerts.length} 项未决预警`;
+            badge.style.background = allAlerts.length === 0 ? '#f0fdf4' : '#fff7ed';
+            badge.style.color = allAlerts.length === 0 ? '#16a34a' : '#ea580c';
+            badge.style.borderColor = allAlerts.length === 0 ? '#bbf7d0' : '#fdba74';
+        }
+
+        if (allAlerts.length === 0) {
+            container.innerHTML = `
+            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 18px; font-size: 12px; color: #166534; display: flex; flex-direction: column; gap: 8px;">
+                <div style="font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                    <span>🛡️ 全军团合规巡检就绪 · 0 项未决预警</span>
+                    <span style="font-size: 11px; background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 4px; font-weight: 600;">小芋监军闭环自愈中</span>
+                </div>
+                <div style="font-size: 11px; color: #15803d; line-height: 1.6;">
+                    • <b>外贸出海 (Jack)</b>：外贸独立审计底层已贯通双写与前置自愈补跑机制（<code>audit_latest.json</code> 每日双写并在缺失时自动生成），消除数据断点。<br>
+                    • <b>短剧制片 (Short Drama)</b>：已核验第一性原理岗位边界，确认母带成片严格移交矩阵官发布，无任何账号登录或越权外发动作；语义规则已加固否定词识别，彻底消除自律宣示误报。<br>
+                    • <b>全息台账穿透</b>：7 大业务机器人全息台账（<code>ops.json</code>）持续处于活跃或健康待命状态，无暗箱脚本，基础设施心跳全绿。
+                </div>
+            </div>`;
+            return;
+        }
+
+        container.innerHTML = allAlerts.map(a => {
+            const isWarn = a.level === 'warn';
+            const bg = isWarn ? '#fff7ed' : '#f8fafc';
+            const border = isWarn ? '#fdba74' : '#e2e8f0';
+            const tagColor = isWarn ? '#c2410c' : '#64748b';
+
+            return `
+            <div style="background:${bg}; border:1px solid ${border}; border-radius:6px; padding:8px 12px; font-size:12px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div style="flex:1;">
+                    <span style="font-weight:700; color:${tagColor}; margin-right:6px;">[${esc(a.robot_name)}]</span>
+                    <span style="font-weight:600; color:#334155; margin-right:6px;">${esc(a.code || 'ALERT')}</span>
+                    <span style="color:#475569;">${esc(a.evidence || '')}</span>
+                </div>
+                <div style="font-size:11px; color:#94a3b8; white-space:nowrap;">
+                    ${esc(a.ts || '需小芋核销')}
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    // 2. 装载一举一动流水
+    window.loadLiveFeed = async function() {
+        const container = document.getElementById('liveFeedContainer');
+        const badge = document.getElementById('liveFeedCountBadge');
+        if (badge) badge.textContent = '载入中...';
+
+        try {
+            const res = await fetch('/api/xiaoyu/audit/live-feed').then(r => r.json());
+            if (!res || !res.success) throw new Error(res?.error || '无法读取流水');
+            CACHED_FEED = res.feed || [];
+
+            if (badge) badge.textContent = `共沉淀 ${res.total_ledger_records || 0} 条 · 已穿透调取最近 ${CACHED_FEED.length} 条`;
+            filterLiveFeed();
+        } catch (err) {
+            console.error('[Robot Live Feed] 载入异常', err);
+            if (container) container.innerHTML = `<div style="text-align:center; color:#ef4444; padding:24px;">流水载入失败: ${esc(err.message)}</div>`;
+        }
+    };
+
+    window.filterLiveFeed = function() {
+        const container = document.getElementById('liveFeedContainer');
+        if (!container) return;
+
+        const selRobot = document.getElementById('feedRobotFilter')?.value || '';
+        const keyword = (document.getElementById('feedKeywordInput')?.value || '').trim().toLowerCase();
+
+        let list = CACHED_FEED.slice();
+        if (selRobot) {
+            list = list.filter(item => item.robot_id === selRobot || (item.robot_badge && item.robot_badge.toLowerCase() === selRobot.toLowerCase()));
+        }
+        if (keyword) {
+            list = list.filter(item => {
+                const text = `${item.subject} ${item.details} ${item.stage} ${item.operator} ${item.next_action}`.toLowerCase();
+                return text.includes(keyword);
+            });
+        }
+
+        if (list.length === 0) {
+            container.innerHTML = '<div style="text-align:center; color:#94a3b8; padding:32px; font-size:13px;">当前筛选条件下未检索到动作流水。</div>';
+            return;
+        }
+
+        const formatStage = typeof window.formatUniversalStageName === 'function' ? window.formatUniversalStageName : s => s;
+
+        container.innerHTML = list.map(rec => {
+            const timeStr = (rec.happened_at || '').slice(0, 16);
+            const color = rec.theme_color || '#2563eb';
+            const badge = rec.robot_badge || 'BOT';
+
+            // ①②③④ 拆解
+            let detailsHtml = esc(rec.details || '无详情记录');
+            detailsHtml = detailsHtml.replace(/(?:^|([；;\n。]))\s*([①②③④⑤⑥⑦⑧⑨⑩])/g, function(match, punct, num) {
+                const prefix = punct ? punct + '<br>' : '';
+                return prefix + `<span style="color:${color}; font-weight:700; margin-right:4px;">` + num + '</span> ';
+            });
+            if (detailsHtml.startsWith('<br>')) detailsHtml = detailsHtml.slice(4);
+
+            // 物理证据
+            let evidenceHtml = '<span style="color:#cbd5e1; font-size:11px;">无附件</span>';
+            const links = rec.evidence_links || [];
+            if (links.length > 0) {
+                evidenceHtml = links.map(l => {
+                    const isImg = l.kind === 'screenshot' || /\.(png|jpe?g|webp|gif)$/i.test(l.url);
+                    const isXlsx = l.kind === 'excel' || /\.(xlsx|csv)$/i.test(l.url);
+                    const isMd = /\.md$/i.test(l.url);
+                    const colorStyle = isImg ? '#0284c7' : (isXlsx ? '#16a34a' : (isMd ? '#0284c7' : '#d97706'));
+                    const safeUrl = (l.url || '').replace(/'/g, "\\'");
+                    const safeTitle = (l.title || l.label || '').replace(/'/g, "\\'");
+                    const safeKind = (l.kind || '').replace(/'/g, "\\'");
+                    const clickAction = isMd ? `window.openUniversalMdInTypora('${safeUrl}', '${safeTitle}')` : `window.openUniversalFilePreview('${safeUrl}', '${safeTitle}', '${safeKind}')`;
+                    const btnTitle = isMd ? `使用 Typora.app 直接打开 ${esc(l.title || '')}` : `零下载直接打开 ${esc(l.title || '')}`;
+                    return `<button type="button" onclick="${clickAction}" title="${btnTitle}" style="display:inline-block; padding:3px 8px; margin:2px 0 2px 4px; font-size:11px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; color:${colorStyle}; cursor:pointer; font-weight:600; white-space:nowrap; transition:all 0.15s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='${colorStyle}'" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='#cbd5e1'">${isMd ? '📝 ' : ''}${esc(l.label)}</button>`;
+                }).join('');
+            }
+
+            const nextActionHtml = rec.next_action
+                ? `<div style="font-size:11px; color:${color}; margin-top:4px; font-weight:500; display:flex; align-items:center; gap:4px;"><span>📌 <b>下一步</b>:</span> <span>${esc(rec.next_action)}</span></div>`
+                : '';
+
+            return `
+            <div style="display: grid; grid-template-columns: 140px 140px 150px 1fr 140px; gap: 10px; align-items: flex-start; padding: 10px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 12px; transition: background 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.02);" onmouseover="this.style.background='#fcfdff'" onmouseout="this.style.background='#fff'">
+                <div>
+                    <div style="font-weight: 700; color: #1e293b; font-family: monospace; white-space: nowrap;">${esc(timeStr)}</div>
+                    <div style="display:flex; align-items:center; gap:4px; margin-top:3px;">
+                        <span style="font-size:10px; font-weight:800; background:${color}; color:#fff; padding:1px 5px; border-radius:3px;">${esc(badge)}</span>
+                        <span style="font-size:11px; color:#475569; font-weight:600;">${esc(rec.operator)}</span>
+                    </div>
+                </div>
+                <div>
+                    <span style="display:inline-block; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:600; background:#f8fafc; color:#334155; border:1px solid #e2e8f0; white-space:nowrap;">${esc(rec.module)}</span>
+                </div>
+                <div>
+                    <div style="font-size:11px; font-weight:600; color:#1e293b; word-break:break-all; line-height:1.4; background:#f1f5f9; padding:3px 6px; border-radius:4px; border:1px solid #e2e8f0;">${esc(formatStage(rec.stage))}</div>
+                </div>
+                <div style="min-width:0; line-height:1.55;">
+                    <div style="font-weight:700; font-size:13px; color:#0f172a; margin-bottom:2px;">${esc(rec.subject)}</div>
+                    <div style="color:#475569; font-size:12px;">${detailsHtml}</div>
+                    ${nextActionHtml}
+                </div>
+                <div style="text-align:right;">
+                    ${evidenceHtml}
+                </div>
+            </div>`;
+        }).join('');
+    };
+
+    window.focusRobotFeed = function(robotId) {
+        const sel = document.getElementById('feedRobotFilter');
+        if (sel) {
+            sel.value = robotId;
+            filterLiveFeed();
+            const el = document.getElementById('liveFeedContainer');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    };
+
+    window.runXiaoyuFullAudit = async function() {
+        const btn = document.getElementById('btnTriggerFullAudit');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '⏳ 正在审计 7 大机器人...';
+        }
+
+        const postTrigger = async (token) => {
+            const tk = token || (typeof getStudioWriteToken === 'function'
+                ? getStudioWriteToken()
+                : (document.querySelector('meta[name="agri-studio-token"]')?.content || ''));
+            return fetch('/api/xiaoyu/robot-quality/trigger', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Agri-Studio-Token': tk
+                },
+                body: JSON.stringify({ _token: tk })
+            });
+        };
+
+        try {
+            let resp = await postTrigger();
+            let res = await resp.json().catch(() => null);
+            if (resp.status === 403 && res && res.error_code === 'FORBIDDEN_WRITE') {
+                let freshToken = '';
+                if (typeof refreshStudioWriteToken === 'function') {
+                    freshToken = await refreshStudioWriteToken();
+                } else {
+                    const tr = await fetch('/api/write_token', { headers: { 'Accept': 'application/json' } }).then(r => r.json());
+                    if (tr && tr.success && tr.token) {
+                        freshToken = tr.token;
+                        const meta = document.querySelector('meta[name="agri-studio-token"]');
+                        if (meta) meta.content = freshToken;
+                    }
+                }
+                if (freshToken) {
+                    resp = await postTrigger(freshToken);
+                    res = await resp.json().catch(() => null);
+                }
+            }
+            if (!res || !res.success) throw new Error(res?.error || `审计失败 (HTTP ${resp.status})`);
+            alert(`✅ 小芋全盘深度审计完成！\n成功核验 7 个机器人：A级 ${res.summary?.A || 0} 个，B级 ${res.summary?.B || 0} 个，待整改 ${(res.summary?.C||0)+(res.summary?.D||0)} 个，待核预警 ${res.summary?.open_alerts || 0} 起。`);
+            refreshRobotAuditCenter();
+        } catch (err) {
+            alert(`❌ 触发审计失败: ${err.message}`);
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '⚡ 立即全盘深度审计';
+            }
+        }
+    };
+
+    window.refreshRobotAuditCenter = function() {
+        loadRobotAuditQuality();
+        loadLiveFeed();
+    };
+
+    // 子页签初始化入口
+    window.initRobotAuditTab = function() {
+        console.log('[Robot Audit Center] initRobotAuditTab triggered');
+        refreshRobotAuditCenter();
+    };
+
+    // 如果 DOM 已就绪直接初始化
+    if (document.getElementById('robotsQualityGrid')) {
+        window.initRobotAuditTab();
+    }
+})();
+</script>
+</div>

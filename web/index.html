@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="agri-studio-token" content="{{ studio_write_token }}">
+  <meta name="theme-color" content="#f3f6f3">
+  <title>🌾 芋灵辉 · Agri Tech视频工作台</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <style>
+    body { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    @media (max-width: 1120px) {
+      #assistantHeaderRow { flex-wrap: wrap; justify-content: space-between !important; height: auto !important; gap: 8px !important; }
+      #assistantHeaderRow > div { position: static !important; transform: none !important; flex-wrap: wrap; }
+      #assistantHeaderRow > p { width: 100%; order: -1; text-align: center; margin-bottom: 4px !important; }
+      .sub-tab-nav.compact-flow { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    }
+    .workflow-sub-tab-btn { overflow: hidden; text-overflow: ellipsis; }
+  </style>
+  <link rel="stylesheet" href="/static/css/style.css?v=20261106_contrast_fix">
+  <script src="/static/js/purify.min.js?v=3.2.6"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🌾 芋灵辉 · Agri Tech视频工作台</h1>
+      <div id="assistantHeaderRow" style="margin-top:10px; min-height:36px; display:flex; justify-content:center; align-items:center; gap:12px; position:relative">
+          <div style="position:absolute; left:0; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:8px;">
+            <button class="tab-btn" data-tab="brainstorm-ai" style="padding:5px 12px; font-size:12px; font-weight:600; border-radius:7px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.4); color:#0284c7; cursor:pointer; display:flex; align-items:center; gap:4px;">🌩️ 风暴AI</button>
+            <button class="tab-btn" data-tab="advanced-tools" style="padding:5px 12px; font-size:12px; font-weight:600; border-radius:7px; background:rgba(15,118,110,0.1); border:1px solid rgba(15,118,110,0.35); color:#0f766e; cursor:pointer; display:flex; align-items:center; gap:4px;">⚙️ 高级工具</button>
+          </div>
+          <p style="margin:0; font-weight:500;">您的全流程 AI Agri Tech生产工作台</p>
+          <div style="position:absolute; right:0; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:8px;">
+            <button type="button" id="accountHealthBadgeBtn" onclick="toggleAccountHealthModal()" style="font-size:12px; padding:6px 12px; border-radius:6px; display:flex; align-items:center; gap:6px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; cursor:pointer; font-weight:600; transition:all 0.2s ease;">
+              <span id="accountHealthIcon">🟢</span> <span id="accountHealthText">矩阵账号正常 (6/6)</span>
+            </button>
+            <button type="button" id="securityGateBadgeBtn" onclick="toggleSecurityGateModal()" style="font-size:12px; padding:6px 12px; border-radius:6px; display:flex; align-items:center; gap:6px; background:#f8fafc; border:1px solid #cbd5e1; color:#64748b; cursor:pointer;">
+              🚨 安全水闸待批 <span id="gatePendingBadge" style="background:#dc2626; color:#fff; border-radius:10px; padding:1px 6px; font-size:11px; font-weight:bold;">0</span>
+            </button>
+            <button type="button" id="globalRefreshCurrentTabBtn" class="btn btn-secondary btn-small" onclick="refreshCurrentActiveTab()" style="font-size:12px; padding:6px 12px; border-radius:6px; display:flex; align-items:center; gap:6px; background:var(--card); border:1px solid var(--border); color:var(--text); cursor:pointer;">
+              🔄 仅刷新当前页签
+            </button>
+          </div>
+      </div>
+    </div>
+
+    <div class="tab-nav">
+      <div class="tab-nav-row">
+        <button class="tab-btn active" data-tab="daily-ops">📊 业务统筹（XY）</button>
+        <button class="tab-btn" data-tab="resource-commodity">📦 产业资源管理（AR）</button>
+        <button class="tab-btn" data-tab="content-acquisition">🎬 短视频矩阵（AM）</button>
+        <button class="tab-btn" data-tab="client-conversion">🤝 微信客户维护（CC）</button>
+        <button class="tab-btn" data-tab="video-ops-assistant">📺 短视频运营助手（VO）</button>
+      </div>
+      <div class="tab-nav-row">
+        <button class="tab-btn" data-tab="foreign-trade-growth">🌍 外贸经营管理（FT）</button>
+        <button class="tab-btn" data-tab="short-drama-studio">🎬 产业短剧平台（SD）</button>
+        <button class="tab-btn" data-tab="old-photo-studio">🎞️ 老照片工坊（OP）</button>
+        <button class="tab-btn" data-tab="emoji-custom-studio">😺 表情包定制（EM）</button>
+      </div>
+    </div>
+
+    <!-- Tab Content Containers -->
+    <div id="tab-container">
+      <div id="daily-ops" class="tab-content active"></div>
+      <div id="resource-commodity" class="tab-content"></div>
+      <div id="content-acquisition" class="tab-content"></div>
+      <div id="client-conversion" class="tab-content"></div>
+      <div id="foreign-trade-growth" class="tab-content"></div>
+      <div id="short-drama-studio" class="tab-content"></div>
+      <div id="video-ops-assistant" class="tab-content"></div>
+      <div id="old-photo-studio" class="tab-content"></div>
+      <div id="emoji-custom-studio" class="tab-content"></div>
+      <div id="brainstorm-ai" class="tab-content"></div>
+      <div id="advanced-tools" class="tab-content"></div>
+    </div>
+  </div>
+
+  <!-- Load Core Logic First -->
+  <script src="/static/js/sanitize.js?v=20261207_regex_fix"></script>
+  <script src="/static/js/modal.js?v=20261012_agri_modal_centered"></script>
+  <script src="/static/js/core.js?v=20261207_moments16"></script>
+
+  <!-- Load Tab Specific Logic -->
+  <script src="/static/js/tabs/daily_ops.js?v=20261211_autoheal_btn2"></script>
+  <script src="/static/js/tabs/old_photo.js?v=20261109b"></script>
+  <script src="/static/js/tabs/emoji_custom.js?v=20261112_documents_v3"></script>
+  <!-- 选题二创/农技/策划收拢于 ② 选题脚本 (planning_hub.js 动态调度) -->
+  <script src="/static/js/tabs/agri.js?v=20260626_workflow_tabs"></script>
+  <script src="/static/js/tabs/topic.js?v=20260930_syntax_fix"></script>
+  <script src="/static/js/tabs/promo.js?v=20260930_syntax_fix"></script>
+  <script src="/static/js/tabs/planning.js?v=20260930_syntax_fix"></script>
+  <script src="/static/js/tabs/hotspot.js?v=20260630_grok_package"></script>
+  <script src="/static/js/tabs/exposure.js?v=20261021_surface"></script>
+  <script src="/static/js/tabs/asr_video_workflow.js?v=20260917_matrix_ia"></script>
+  <script src="/static/js/tabs/content_router.js?v=20261111_pathc_fix"></script>
+  <script src="/static/js/tabs/planning_hub.js?v=20260917_matrix_ia"></script>
+  <script src="/static/js/tabs/social.js?v=20261112_lead_context"></script>
+  <script src="/static/js/tabs/v2r_land.js?v=20261012_agri_modal_centered"></script>
+  <script src="/static/js/tabs/resource_loop.js?v=20260921_fw_v8"></script>
+  <script src="/static/js/tabs/matrix_accounts.js?v=20260917_matrix_ia"></script>
+  <script src="/static/js/tabs/matrix_publish.js?v=20261207_lihua_scene"></script>
+  <script src="/static/js/tabs/wechat.js?v=20261104_cc_metric"></script>
+  <script src="/static/js/tabs/resource_management.js?v=20261207_moments_pool"></script>
+  <script src="/static/js/tabs/active_mining.js?v=20261007_ar_fixes"></script>
+  <script src="/static/js/tabs/creator.js?v=20261012_agri_modal_centered"></script>
+  <script src="/static/js/tabs/creator_assistant.js?v=20261004_narrative"></script>
+  <script src="/static/js/tabs/watermark.js?v=20260603"></script>
+  <script src="/static/js/tabs/policy.js?v=20260603"></script>
+  <script src="/static/js/tabs/knowledge.js?v=20261127_cost_mgmt"></script>
+  <script src="/static/js/tabs/miniprogram.js?v=20260930_syntax_fix"></script>
+  <script src="/static/js/tabs/cover_outro.js?v=20261010_cover_outro_tab_stay_fix"></script>
+  <script src="/static/js/tabs/audit_center.js?v=20261127_cost_mgmt"></script>
+  <script src="/static/js/tabs/loop_map.js?v=20260917_hermes_duty"></script>
+  <script src="/static/js/tabs/foreign_trade_growth.js?v=20261112_money"></script>
+  <script src="/static/js/tabs/brainstorm.js?v=20260729_provenance_links"></script>
+  <script src="/static/js/tabs/short_drama.js?v=20261207_consistency"></script>
+  <script src="/static/js/tabs/short_drama_gates.js?v=20261128_sd_audit_fix"></script>
+  <script src="/static/js/universal_history_ledger.js?v=20261128_sd_audit_fix"></script>
+  <script src="/static/js/contrast_guard.js?v=20261010_contrast2"></script>
+  <script src="/static/js/security_gate.js?v=20261009_v1"></script>
+  <script src="/static/js/account_health.js?v=20261108_v4_fresh"></script>
+
+  <script>
+    function findTabConfig(tabId) {
+      for (const tab of TABS_CONFIG) {
+        if (tab.id === tabId) return tab;
+        const sub = tab.subtabs?.find(item => item.id === tabId);
+        if (sub) return sub;
+      }
+      return null;
+    }
+
+    function findParentTabConfig(tabId) {
+      return TABS_CONFIG.find(tab => tab.id === tabId || tab.subtabs?.some(item => item.id === tabId)) || null;
+    }
+
+    // 单个页签刷新逻辑
+    function getCurrentActiveTabId() {
+      const activeParent = document.querySelector('.tab-content.active');
+      const activeSubBtn = activeParent?.querySelector('.workflow-sub-tab-btn.active');
+      const activeBtn = document.querySelector('.tab-btn.active');
+      return activeSubBtn?.getAttribute('data-subtab') || activeParent?.id || activeBtn?.getAttribute('data-tab') || 'daily-ops';
+    }
+
+    async function refreshCurrentActiveTab() {
+      const activeTabId = getCurrentActiveTabId();
+      await refreshSingleTab(activeTabId);
+    }
+
+    async function refreshSingleTab(tabId) {
+      const parent = findParentTabConfig(tabId);
+      let tab = findTabConfig(tabId);
+      if (tab?.subtabs?.length) {
+        const activeSubBtn = document.querySelector(`#${tab.id} .workflow-sub-tab-btn.active`);
+        const subId = activeSubBtn?.getAttribute('data-subtab') || tab.subtabs[0].id;
+        tab = findTabConfig(subId);
+      }
+      if (!tab) {
+        console.warn(`[Tab Warning] Config for ${tabId} not found`);
+        return;
+      }
+
+      // 如果属于 sharedSubtabContent（例如短剧平台或外贸闭环），实际挂载 HTML 容器的是 sharedContentId
+      const containerId = (parent?.sharedSubtabContent) ? (parent.sharedContentId || parent.subtabs[0].id) : tab.id;
+      const target = document.getElementById(containerId);
+      if (!target) {
+        console.warn(`[Tab Warning] Container for ${tab.id} (${containerId}) not found`);
+        return;
+      }
+
+      const btn = document.getElementById('globalRefreshCurrentTabBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '⏳ 正在刷新页签...';
+      }
+
+      if (typeof showToast === 'function') {
+        showToast(`正在重新装载【${tab.label || tab.id}】...`, 'info');
+      }
+
+      try {
+        LOADED_TABS.delete(containerId);
+        LOADED_TABS.delete(tab.id);
+
+        await loadSingleTabHtml(containerId, true);
+        
+        if (parent?.id) {
+          if (parent.subtabs?.length && typeof switchSubTab === 'function') {
+            await switchSubTab(parent.id, tab.id);
+          } else if (typeof switchTab === 'function') {
+            switchTab(parent.id);
+          }
+        }
+
+        // 短剧平台特别自愈：若在短剧平台内刷新，重新触发生命周期
+        if (parent?.id === 'short-drama-studio') {
+          if (typeof window.refreshDramaStatus === 'function') await window.refreshDramaStatus();
+          if (typeof window.loadDramaScript === 'function') await window.loadDramaScript();
+          if (typeof window.loadDramaAssets === 'function') await window.loadDramaAssets();
+          if (typeof window.loadDramaStoryboards === 'function') await window.loadDramaStoryboards();
+        }
+
+        if (typeof showToast === 'function') {
+          showToast(`页签【${tab.label || tab.id}】重载成功！已拉取最新数据。`, 'success');
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '🔄 仅刷新当前页签';
+        }
+      } catch (e) {
+        console.error(`[Tab Error] Failed to refresh tab: ${tab.id}`, e);
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '❌ 刷新失败，重试';
+        }
+        if (typeof showToast === 'function') {
+          showToast(`页签刷新失败: ${e.message}`, 'error');
+        }
+      }
+    }
+
+    window.refreshCurrentActiveTab = refreshCurrentActiveTab;
+    window.refreshSingleTab = refreshSingleTab;
+
+    function renderTabShells() {
+      TABS_CONFIG.forEach((tab) => {
+        const parent = document.getElementById(tab.id);
+        if (!parent) return;
+        if (!tab.subtabs?.length) return;
+
+        const visibleSubtabs = tab.subtabs.filter(sub => !sub.hidden);
+        const subCount = visibleSubtabs.length;
+        const navClass = tab.sharedSubtabContent ? `sub-tab-nav compact-flow cols-${subCount} compact-8` : 'sub-tab-nav';
+        const navStyle = tab.sharedSubtabContent ? `style="display: grid; grid-template-columns: repeat(${subCount}, minmax(0, 1fr)); gap: 8px; white-space: nowrap !important;"` : '';
+        const buttons = visibleSubtabs.map((sub, index) => (
+          tab.sharedSubtabContent
+            ? `<button id="btnSub_${sub.id}" class="workflow-sub-tab-btn ${index === 0 ? 'active' : ''}" data-subtab="${sub.id}" onclick="switchSubTab('${tab.id}', '${sub.id}')"><span class="sub-tab-num">${index + 1}</span>${sub.label}</button>`
+            : `<button id="btnSub_${sub.id}" class="workflow-sub-tab-btn ${index === 0 ? 'active' : ''}" data-subtab="${sub.id}" onclick="switchSubTab('${tab.id}', '${sub.id}')">${sub.label}</button>`
+        )).join('');
+        const contents = tab.sharedSubtabContent
+          ? `<div id="${tab.sharedContentId || tab.subtabs[0].id}" class="subtab-content active"></div>`
+          : tab.subtabs.map((sub, index) => (
+              `<div id="${sub.id}" class="subtab-content ${index === 0 ? 'active' : ''}"></div>`
+            )).join('');
+
+        let extraNav = '';
+        if (tab.id === 'content-acquisition') {
+          extraNav = `<div id="crSubtabNavActions" style="margin-left:auto; display:flex; gap:6px; background:var(--card2); padding:4px; border-radius:10px; border:1px solid var(--border); flex-shrink:0;">
+            <button id="crBtnPipeline" type="button" class="btn" onclick="crSwitchView('pipeline')" style="padding:6px 14px; border-radius:8px; font-size:12px; font-weight:600; background:var(--card); color:var(--text); border:1px solid rgba(139,92,246,0.3); cursor:pointer">📊 总控视图</button>
+            <button type="button" class="btn btn-secondary" onclick="crToggleAdvancedPanels()" style="padding:6px 12px; font-size:12px; border-radius:8px; cursor:pointer">⚙️ 高级日志与维护</button>
+          </div>`;
+        }
+
+        parent.innerHTML = `<div class="${navClass}" ${navStyle}>${buttons}${extraNav}</div><div class="sub-tab-container">${contents}</div>`;
+      });
+    }
+
+    async function loadSingleTabHtml(tabId, force = false) {
+      const tab = findTabConfig(tabId);
+      if (!tab?.url) return;
+
+      // 容器如果已经拉取并注入过 HTML，跳过重复 fetch 避免闪屏和 DOM 状态丢失，
+      // 但必须重新调用 initName 唤醒业务数据拉取、定时器与活跃状态。
+      if (!force && LOADED_TABS.has(tab.id)) {
+        if (tab.initName && typeof window[tab.initName] === 'function') {
+          try {
+            console.log(`[Tab Reactivate] Calling ${tab.initName} for ${tab.id}`);
+            await window[tab.initName]();
+          } catch (e) {
+            console.warn(`[Tab Reactivate Error] ${tab.initName} failed`, e);
+          }
+        }
+        // 触发窗口 resize 修复隐藏容器中 ECharts/表格计算尺寸为 0 的问题
+        try { window.dispatchEvent(new Event('resize')); } catch (_) {}
+        return;
+      }
+
+      const target = document.getElementById(tab.id);
+      if (!target) {
+        console.warn(`[Tab Warning] Container #${tab.id} not found`);
+        return;
+      }
+
+      try {
+        console.log(`[Loading Tab] ${tab.id} from ${tab.url}`);
+        const sep = tab.url.includes('?') ? '&_t=' : '?v=';
+        const res = await fetch(tab.url + sep + Date.now());
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+        const html = await res.text();
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        const content = doc.querySelector('.tab-content') || doc.body;
+        target.innerHTML = content.innerHTML || html;
+        LOADED_TABS.add(tab.id);
+
+        // 关键自愈：浏览器通过 innerHTML 注入的 script 标签默认不被执行，此处将其替换为 fresh 节点执行
+        target.querySelectorAll('script').forEach(oldScript => {
+          const newScript = document.createElement('script');
+          Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+          newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+          oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+        if (tab.initName && typeof window[tab.initName] === 'function') {
+          console.log(`[Tab Init] Calling ${tab.initName}`);
+          await window[tab.initName]();
+        }
+        // 初次加载渲染后立即触发自适应，确保图表和表格尺寸准确
+        try { window.dispatchEvent(new Event('resize')); } catch (_) {}
+      } catch (e) {
+        console.error(`[Tab Error] Failed to load tab: ${tab.id}`, e);
+        // 加载失败时不保留锁死标记，允许用户再次切换时自愈重试
+        LOADED_TABS.delete(tab.id);
+        target.innerHTML = `<div class=\"status error\">页签加载失败：${escapeHtml(e.message)} <button class=\"btn primary\" style=\"margin-left:8px;\" onclick=\"loadSingleTabHtml('${tab.id}', true)\">🔄 重试</button></div>`;
+      }
+    }
+
+    window.loadSingleTabHtml = loadSingleTabHtml;
+
+    async function loadTabs() {
+      renderTabShells();
+      initTabs();
+    }
+
+    loadTabs();
+  </script>
+</body>
+</html>
